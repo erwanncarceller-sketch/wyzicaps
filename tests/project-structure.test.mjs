@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { access, readFile } from "node:fs/promises";
+import { access, readFile, readdir } from "node:fs/promises";
 import test from "node:test";
 
 test("le projet reste noindex par défaut", async () => {
@@ -75,3 +75,33 @@ test("aucun jeton de génération ne subsiste", async () => {
   }
 });
 
+
+test("la CSP n'est pas élargie et n'autorise aucune origine externe", async () => {
+  const config = await readFile("next.config.ts", "utf8");
+  assert.doesNotMatch(config, /https?:\/\//);
+  assert.match(config, /img-src 'self' data: blob:/);
+  assert.match(config, /font-src 'self'/);
+});
+
+test("aucun fichier de l'application ne référence d'URL externe", async () => {
+  const roots = ["app", "content"];
+  const allowed = /xmlns="http:\/\/www\.w3\.org\/2000\/svg"|NEXT_PUBLIC_SITE_URL \?\? "http:\/\/localhost:3000"/;
+  async function walk(directory) {
+    const entries = await readdir(directory, { withFileTypes: true });
+    const files = [];
+    for (const entry of entries) {
+      const path = `${directory}/${entry.name}`;
+      if (entry.isDirectory()) files.push(...(await walk(path)));
+      else if (/\.(tsx?|css|svg)$/.test(entry.name)) files.push(path);
+    }
+    return files;
+  }
+  for (const root of roots) {
+    for (const file of await walk(root)) {
+      const content = await readFile(file, "utf8");
+      for (const line of content.split("\n")) {
+        if (/https?:\/\//.test(line) && !allowed.test(line)) assert.fail(`${file} : URL externe : ${line.trim()}`);
+      }
+    }
+  }
+});

@@ -2,18 +2,18 @@
 
 ## Résultat attendu
 
-Décrire ici la finalité du site et l’action principale attendue de ses visiteurs.
+Boutique de démonstration WyziKeyCaps (keycaps et accessoires de clavier, fictifs) : le visiteur parcourt le catalogue, ouvre une fiche produit et remplit un panier local. Aucun paiement réel.
 
 ## Public
 
-Décrire les utilisateurs, leurs besoins et leur niveau de connaissance.
+Passionnés de claviers mécaniques et débutants qui personnalisent leur clavier ; francophones uniquement ; usage mobile (360 px) et bureau.
 
 ## Pages et parcours
 
-- [ ] arborescence confirmée ;
-- [ ] appel à l’action principal confirmé ;
-- [ ] contenus réels disponibles ;
-- [ ] états vide, erreur et succès identifiés si nécessaires.
+- [x] arborescence : `/`, `/boutique`, `/boutique/<slug>`, `/panier`, `/a-propos`, `/contact`, pages légales ;
+- [x] appel à l’action principal : « Ajouter au panier » ;
+- [ ] contenus réels disponibles (le catalogue est fictif) ;
+- [x] états vide, erreur et succès identifiés (panier vide, filtres sans résultat, erreurs du formulaire de contact, validation de démonstration).
 - [ ] identité, statut, adresse et identifiants professionnels de l’éditeur confirmés ;
 - [ ] hébergeur et traitements de données confirmés ;
 - [ ] décision relative aux cookies documentée.
@@ -26,10 +26,10 @@ Décrire les utilisateurs, leurs besoins et leur niveau de connaissance.
 
 ## Suivi d’avancement
 
-- État courant : à cadrer ;
-- Prochaine action : compléter cette fiche et valider le parcours ;
+- État courant : boutique de démonstration implémentée (charte `docs/BRAND.md`, catalogue de 14 produits, fiches, panier local, tests e2e) ;
+- Prochaine action : contrôle visuel et clavier, puis compléter `content/legal.ts` avant toute publication ;
 - Points à confirmer : contenus, identité, légal et solution de contact ;
-- Contrôles exécutés : aucun ;
+- Contrôles exécutés : pnpm check (voir le dernier commit pour le résultat) ;
 - Livraison : non autorisée.
 
 ## Critères de réussite
@@ -43,7 +43,7 @@ Décrire les utilisateurs, leurs besoins et leur niveau de connaissance.
 
 ## Brief structuré
 
-- Type de site : vitrine
+- Type de site : boutique de démonstration
 - Langue : fr
 - Thème : atelier
 
