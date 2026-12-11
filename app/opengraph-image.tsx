@@ -14,12 +14,14 @@ export default function OpenGraphImage() {
           flexDirection: "column",
           justifyContent: "center",
           padding: 96,
-          background: "#215c4c",
-          color: "#ffffff"
+          background: "#34456B",
+          color: "#F7F2E9"
         }}
       >
-        <div style={{ fontSize: 28, letterSpacing: 6, textTransform: "uppercase", opacity: 0.8 }}>Site web</div>
+        <div style={{ fontSize: 28, letterSpacing: 6, textTransform: "uppercase", opacity: 0.8 }}>Boutique de démonstration</div>
         <div style={{ fontSize: 96, fontWeight: 700, lineHeight: 1.05, marginTop: 24 }}>{SITE.name}</div>
+        <div style={{ width: 160, height: 10, background: "#FF6B4A", marginTop: 32 }} />
+        <div style={{ fontSize: 36, marginTop: 32 }}>{SITE.tagline}</div>
       </div>
     ),
     size

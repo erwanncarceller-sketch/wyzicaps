@@ -5,21 +5,25 @@
     "slug": "wyzikeycaps"
   },
   "colors": {
-    "background": "#f4f1f8",
-    "surface": "#ffffff",
-    "text": "#1d1530",
-    "muted": "#5e5473",
-    "primary": "#5b2a86",
-    "primaryContrast": "#ffffff",
-    "border": "#d9d0e6"
+    "background": "#F7F2E9",
+    "surface": "#F7F2E9",
+    "text": "#1F2233",
+    "muted": "#34456B",
+    "primary": "#34456B",
+    "primaryContrast": "#F7F2E9",
+    "border": "#E6DDCB",
+    "accent": "#FF6B4A",
+    "accentContrast": "#1F2233",
+    "sand": "#E6DDCB"
   },
   "typography": {
-    "sans": "'Gill Sans', 'Trebuchet MS', Calibri, sans-serif",
-    "display": "Georgia, 'Times New Roman', serif"
+    "sans": "system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
+    "display": "'Avenir Next', 'Segoe UI Variable Display', 'Segoe UI', system-ui, sans-serif",
+    "mono": "ui-monospace, 'Cascadia Code', 'SF Mono', Consolas, monospace"
   },
   "shape": {
-    "radiusSmall": "1rem",
-    "radiusLarge": "2rem"
+    "radiusSmall": "0.5rem",
+    "radiusLarge": "1rem"
   },
-  "theme": "atelier"
+  "theme": "wyzikeycaps"
 }
