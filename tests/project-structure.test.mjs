@@ -51,7 +51,7 @@ test("les en-têtes de sécurité sont déclarés", async () => {
 });
 test("socle SEO et accessibilité présent", async () => {
   const layout = await readFile("app/layout.tsx", "utf8");
-  const form = await readFile("app/components/project-inquiry-form.tsx", "utf8");
+  const form = await readFile("app/components/contact-form.tsx", "utf8");
   const robots = await readFile("app/robots.ts", "utf8");
   assert.match(layout, /skip-link/);
   assert.match(form, /aria-describedby/);
@@ -74,3 +74,4 @@ test("aucun jeton de génération ne subsiste", async () => {
     assert.doesNotMatch(content, unresolvedToken);
   }
 });
+

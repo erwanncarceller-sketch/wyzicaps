@@ -24,6 +24,7 @@ export const LEGAL = {
   },
   tracking: {
     usesConsentRequiredTrackers: false,
-    statement: "Aucun traceur publicitaire ou de mesure d’audience soumis au consentement n’est installé par ce socle.",
+    statement: "Aucun cookie ni traceur n’est déposé. Le panier est conservé dans le stockage local de votre navigateur (clé wyzikeycaps:panier:v1), strictement nécessaire au service demandé, et n’est jamais transmis.",
   },
 } as const;
+

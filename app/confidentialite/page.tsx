@@ -10,7 +10,7 @@ export default function PrivacyPage() {
       <Link className="legal-page__back" href="/">← Retour à l’accueil</Link>
       <p className="eyebrow">Données personnelles</p>
       <h1>Confidentialité</h1>
-      <p className="lead">Cette page décrit le fonctionnement du socle initial. Elle doit être révisée dès qu’un service de formulaire, une mesure d’audience ou tout autre service externe est ajouté.</p>
+      <p className="lead">Cette page décrit le fonctionnement de la boutique de démonstration. Elle doit être révisée dès qu’un service de formulaire, une mesure d’audience ou tout autre service externe est ajouté.</p>
 
       <section aria-labelledby="controller-title">
         <h2 id="controller-title">Responsable du traitement</h2>
@@ -19,7 +19,7 @@ export default function PrivacyPage() {
 
       <section aria-labelledby="data-title">
         <h2 id="data-title">Données et finalités</h2>
-        <p>Le formulaire de demande de projet prépare un e-mail dans la messagerie choisie par la personne. Le site ne stocke pas les informations saisies. Les données envoyées servent uniquement à répondre à la demande ; l’hébergeur peut aussi traiter des journaux techniques nécessaires à la sécurité et au fonctionnement du service.</p>
+        <p>Le formulaire de contact prépare un e-mail dans la messagerie choisie par la personne. Le site ne stocke pas les informations saisies. Les données envoyées servent uniquement à répondre à la demande ; l’hébergeur peut aussi traiter des journaux techniques nécessaires à la sécurité et au fonctionnement du service.</p>
         <p>Base juridique : intérêt légitime à assurer la sécurité du site et mesures précontractuelles ou consentement selon la nature du message adressé.</p>
       </section>
 
@@ -35,8 +35,10 @@ export default function PrivacyPage() {
 
       <section aria-labelledby="cookies-title">
         <h2 id="cookies-title">Cookies et traceurs</h2>
-        <p>{LEGAL.tracking.statement} Une bannière de consentement n’est donc pas affichée. Cette décision doit être réévaluée avant d’ajouter un outil d’analyse, une vidéo distante, une carte, un réseau publicitaire ou tout autre service tiers.</p>
+        <p>{LEGAL.tracking.statement} Ce stockage ne contient que des références de produits et des quantités ; vous pouvez l’effacer en vidant le panier ou en supprimant les données du site. Une bannière de consentement n’est donc pas affichée. Cette décision doit être réévaluée avant d’ajouter un outil d’analyse, une vidéo distante, une carte, un réseau publicitaire ou tout autre service tiers.</p>
       </section>
     </main>
   );
 }
+
+

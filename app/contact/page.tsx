@@ -1,4 +1,4 @@
-import { ProjectInquiryForm } from "@/app/components/project-inquiry-form";
+import { ContactForm } from "@/app/components/contact-form";
 import { SiteHeader } from "@/app/components/site-header";
 import { pageMetadata } from "@/content/pages";
 
@@ -9,13 +9,14 @@ export default function ContactPage() {
     <>
       <SiteHeader current="/contact" />
       <main id="contenu" tabIndex={-1} className="shell">
-        <div className="section-heading section">
+        <div className="section-heading section section--tight">
           <p className="eyebrow">Contact</p>
-          <h1>Parlons de votre besoin</h1>
+          <h1>Écrire à l’atelier</h1>
+          <p className="lead">Une question sur un profil, une compatibilité ou une commande ? Écrivez-nous, nous répondons en quelques jours.</p>
         </div>
-        <section className="cta" aria-labelledby="contact-title">
-          <h2 id="contact-title">Décrivez votre projet</h2>
-          <ProjectInquiryForm />
+        <section className="form-panel" aria-labelledby="contact-title">
+          <h2 id="contact-title">Votre message</h2>
+          <ContactForm />
         </section>
       </main>
     </>
