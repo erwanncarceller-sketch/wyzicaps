@@ -1,0 +1,31 @@
+node_modules/
+.next/
+out/
+build/
+dist/
+coverage/
+playwright-report/
+test-results/
+*.tsbuildinfo
+
+.env
+.env.*
+!.env.example
+
+.vercel/
+.codex/
+.claude/settings.local.json
+
+# Private source material
+private/
+docs/private/
+*.private.md
+*.private.txt
+
+*.log
+.DS_Store
+**/.DS_Store
+
+# Private keys and certificates
+*.pem
+*.key

@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "patterns": {
+    "buttons-core": {
+      "files": {
+        "app/components/patterns/buttons-core.css": "sha256:80529b8e74d6b786cbbe1f7b9760c3146037e34bf18310e348e5d0036a458ced",
+        "app/components/patterns/buttons-core.tsx": "sha256:a1bf3e42b7becdf075cb9564478da5949dc5db3418a0f69aa5c58e87eefd79d2"
+      }
+    },
+    "card-grid": {
+      "files": {
+        "app/components/patterns/card-grid.css": "sha256:b99141201a82bdd0ce08a15edbaabd8045741244d6ddd31022c20ba379ef4426",
+        "app/components/patterns/card-grid.tsx": "sha256:54f63bcf6a8b8bc1444b19ebb0647e054c1ea2776b8196707327ddbd8ebef459"
+      }
+    },
+    "faq-accordion": {
+      "files": {
+        "app/components/patterns/faq-accordion.css": "sha256:ea8059f2557704a346cdd518bccdb0de32f06f81c834cbac5e83833a71d8af60",
+        "app/components/patterns/faq-accordion.tsx": "sha256:cc5bc37fd639915479665ec92b45c5f43565384b49141fed17f81e0e97c47e82"
+      }
+    },
+    "hero-split": {
+      "files": {
+        "app/components/patterns/hero-split.css": "sha256:af76d2522ddca2f2cace629bd79179e9d17a5e9c9f5979aba01979e93b7f6797",
+        "app/components/patterns/hero-split.tsx": "sha256:05e734a9ae76993764ad288bae91353d01dbe519142c173441c2cfcba7454553"
+      }
+    },
+    "navigation-editorial": {
+      "files": {
+        "app/components/patterns/navigation-editorial.css": "sha256:44a8bc7dc245942f98ac6772820f980e77cff3ddce3e139c3cf54eb338dbf72f",
+        "app/components/patterns/navigation-editorial.tsx": "sha256:00c500f97dc77b9d2fdfaaef2b222c3e21908d1214fc5376520e6f3277e2afe6"
+      }
+    },
+    "pricing-tiers": {
+      "files": {
+        "app/components/patterns/pricing-tiers.css": "sha256:2e5c48de293fcec9f4cd2506cc0707eb55b0db8db7b14b3d37fed80532a97216",
+        "app/components/patterns/pricing-tiers.tsx": "sha256:1af8d00a938ac970be1d0e1aee0bf7146d16e2dcf643f65b7633b2d97b7c9f0e"
+      }
+    },
+    "section-block": {
+      "files": {
+        "app/components/patterns/section-block.css": "sha256:82b0f4a8fe59481b49645df414ba380f0a1e2c128236a78478443d00f6b54eed",
+        "app/components/patterns/section-block.tsx": "sha256:6c611c63c9d2b18a617c6bcdc4babf144a16d423bf79418c4adf232f85ce8b32"
+      }
+    }
+  }
+}
