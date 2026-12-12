@@ -8,7 +8,7 @@ import { getProduct, getUniverse, productsOf, type Product } from "@/content/pro
 
 export const metadata = pageMetadata("/league-of-legends");
 
-const HERO = ["renarde-celeste", "chaos-neon", "lumiere-prismatique", "lanterne-spectrale"] as const;
+const HERO = ["faux-des-ombres", "seigneur-du-mal", "renarde-celeste", "chaos-neon"] as const;
 
 export default function LeagueOfLegendsPage() {
   const universe = getUniverse("lol");

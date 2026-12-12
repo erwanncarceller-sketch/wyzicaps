@@ -11,7 +11,7 @@ export const metadata = pageMetadata("/");
 
 /** Quatre personnages par univers dans l'écran de choix. */
 const GATE_SCENES: Record<Universe, readonly string[]> = {
-  lol: ["renarde-celeste", "chaos-neon", "lanterne-spectrale", "vent-acier"],
+  lol: ["faux-des-ombres", "seigneur-du-mal", "chaos-neon", "renarde-celeste"],
   valorant: ["set-vent-arriere", "set-imperatrice", "set-mains-brulantes", "set-paranoia"]
 };
 
@@ -31,10 +31,7 @@ export default function HomePage() {
       <SiteHeader current="/" />
       <main id="contenu" tabIndex={-1}>
         <HeroStage labelledBy="gate-title" className="gate">
-          <div className="gate__heading">
-            <p className="gate__brand">WyziCaps · keycaps et tableaux</p>
-            <h1 id="gate-title">Choisissez votre univers</h1>
-          </div>
+          <h1 id="gate-title" className="sr-only">Choisissez votre univers</h1>
           <div className="gate__panels">
             {UNIVERSES.map((universe, index) => {
               const items = productsOf(universe.id);

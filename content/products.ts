@@ -14,6 +14,16 @@ export type CollectionId =
   | "controleurs"
   | "sentinelles";
 
+export type ProductPhoto = {
+  readonly kind?: "image" | "video";
+  readonly src: string;
+  readonly label: string;
+  readonly width: number;
+  readonly height: number;
+  /** Image d’aperçu affichée avant lecture et dans la miniature pour une vidéo. */
+  readonly poster?: string;
+};
+
 export type Product = {
   readonly slug: string;
   readonly name: string;
@@ -36,6 +46,10 @@ export type Product = {
   /** Compatibilité des touches, ou accrochage d'un tableau. */
   readonly compatibility: string;
   readonly includes: readonly string[];
+  /** Photo réelle du produit (ex. /products/…jpg), affichée à la place de l’illustration SVG. */
+  readonly photo?: string;
+  /** Galerie complète du produit sur la fiche (vue principale + photos de détail). */
+  readonly photos?: readonly ProductPhoto[];
   /**
    * colors : [touches ou cadre, légendes, lueur du personnage].
    * mods : couleur des modificateurs d'un jeu. accent : Échap et Entrée prennent la lueur ("escape" : Échap seule).
@@ -130,16 +144,86 @@ const METAL_INCLUDES = ["1 plaque métal", "1 support magnétique adhésif", "1 
 export const PRODUCTS: readonly Product[] = [
   // League of Legends : jeux de touches
   {
+    slug: "faux-des-ombres",
+    name: "Set Kayn · Faucheur de l’ombre",
+    universe: "lol",
+    category: "sets",
+    collection: "ionia",
+    figure: "Kayn",
+    tagline: "Blanc glacier, bleu nuit et touches illustrées aux couleurs de Kayn et Rhaast.",
+    description: [
+      "Le Set Kayn · Faucheur de l’ombre habille tout le clavier autour du disciple de l’Ordre de l’Ombre. Alphas blanc cassé, accents bleu ardoise marqués « KAYN » et « League of Legends », et touches illustrées pour ses sorts, ses sorts d’invocateur et la barre d’espace.",
+      "Les légendes et visuels sont sublimés en PBT épais : les couleurs rouge darkin et bleu d’ombre restent nettes, même après des centaines de parties en jungle."
+    ],
+    priceCents: 7900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "ISO-FR / ANSI, 129 touches",
+    compatibility: MX,
+    includes: SET_INCLUDES,
+    photo: "/products/faux-des-ombres.webp",
+    photos: [
+      { src: "/products/faux-des-ombres.webp", label: "Clavier complet", width: 1024, height: 768 },
+      { src: "/products/faux-des-ombres-details.webp", label: "Détail des 14 touches", width: 794, height: 794 },
+      {
+        kind: "video",
+        src: "/products/faux-des-ombres.mp4",
+        poster: "/products/faux-des-ombres.webp",
+        label: "Vidéo du clavier (10 s)",
+        width: 1280,
+        height: 720
+      }
+    ],
+    art: { kind: "set", colors: ["#ECEFF4", "#1B2840", "#C8283B"], mods: "#263B59", accent: true },
+    featured: true
+  },
+  {
+    slug: "seigneur-du-mal",
+    name: "Set Veigar · Seigneur du mal",
+    universe: "lol",
+    category: "sets",
+    collection: "iles-obscures",
+    figure: "Veigar",
+    tagline: "Indigo profond, violet arcane et touches illustrées aux couleurs de Veigar.",
+    description: [
+      "Le Set Veigar · Seigneur du mal plonge le clavier dans la magie noire du plus redoutable des Yordles. Touches indigo et violet profond, modificateurs anthracite, Retour arrière doré « League of Legends » et touches illustrées pour ses sorts, ses sorts d’invocateur et la barre d’espace.",
+      "Les légendes et visuels sont sublimés en PBT épais : les éclats violets et bleus arcanes restent nets, partie après partie, jusqu’au millième effet cumulé."
+    ],
+    priceCents: 7900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "ISO-FR / ANSI, 129 touches",
+    compatibility: MX,
+    includes: SET_INCLUDES,
+    photo: "/products/seigneur-du-mal.webp",
+    photos: [
+      { src: "/products/seigneur-du-mal.webp", label: "Clavier complet", width: 1024, height: 768 },
+      { src: "/products/seigneur-du-mal-details.webp", label: "Détail des 12 touches", width: 794, height: 794 },
+      {
+        kind: "video",
+        src: "/products/seigneur-du-mal.mp4",
+        poster: "/products/seigneur-du-mal.webp",
+        label: "Vidéo du clavier (10 s)",
+        width: 1280,
+        height: 720
+      }
+    ],
+    art: { kind: "set", colors: ["#2B2A4A", "#9AC8FF", "#9B5CF6"], mods: "#6B3FA0", accent: true },
+    featured: true
+  },
+  {
     slug: "renarde-celeste",
-    name: "Set Renarde céleste",
+    name: "Set Ahri · Renarde céleste",
     universe: "lol",
     category: "sets",
     collection: "ionia",
     figure: "Ahri",
-    tagline: "Ivoire, rose poudré et lueurs violettes, comme un sort de charme.",
+    tagline: "Ivoire crème, accents dorés et 14 touches illustrées aux couleurs d’Ahri.",
     description: [
-      "Le Set Renarde céleste s’inspire d’Ahri, la renarde à neuf queues d’Ionia. Les alphas sont ivoire, les modificateurs rose poudré, et les légendes violettes sont injectées en double couche : elles ne s’effacent jamais.",
-      "Échap et Entrée portent la lueur violette de ses orbes. Ce sont les deux touches que l’œil trouve en premier."
+      "Le Set Ahri · Renarde céleste habille tout le clavier autour de la renarde à neuf queues d’Ionia. Châssis et alphas ivoire crème, touches « AHRI » et « League of Legends » en rouge corail, et 14 touches illustrées pour ses sorts, ses sorts d’invocateur et la barre d’espace.",
+      "Les légendes et visuels sont sublimés en PBT épais : les éclats bleus de ses orbes et le rose de son charme restent nets partie après partie."
     ],
     priceCents: 9900,
     badge: "Nouveau",
@@ -148,20 +232,25 @@ export const PRODUCTS: readonly Product[] = [
     layout: "ISO-FR (AZERTY), 129 touches",
     compatibility: MX,
     includes: SET_INCLUDES,
+    photo: "/products/renarde-celeste.webp",
+    photos: [
+      { src: "/products/renarde-celeste.webp", label: "Clavier complet", width: 1024, height: 768 },
+      { src: "/products/renarde-celeste-details.webp", label: "Détail des 14 touches", width: 794, height: 782 }
+    ],
     art: { kind: "set", colors: ["#F4ECE6", "#6B3FA0", "#B565F0"], mods: "#E9BACB", accent: true },
     featured: true
   },
   {
     slug: "chaos-neon",
-    name: "Set Chaos néon",
+    name: "Set Jinx · Chaos néon",
     universe: "lol",
     category: "sets",
     collection: "zaun",
     figure: "Jinx",
-    tagline: "Bleu électrique et rose néon : le désordre organisé de Zaun.",
+    tagline: "Bleu nuit, rose néon et 12 touches illustrées aux couleurs de Jinx.",
     description: [
-      "Le Set Chaos néon rend hommage à Jinx. Les alphas sont bleu nuit, les modificateurs bleu électrique, Échap et Entrée rose néon, et une dizaine de touches portent de petits graffitis sublimés dans la matière.",
-      "Le profil SA, haut et sculpté, donne une frappe sonore et franche. Tirage limité à 500 exemplaires, numérotés sous la barre d’espace."
+      "Le Set Jinx · Chaos néon rend hommage à la gâchette folle de Zaun. Alphas bleu nuit, flèches et accents rose néon, Retour arrière bleu « League of Legends » et 12 touches illustrées pour ses sorts, ses portraits et sa barre d’espace dédiée.",
+      "Les légendes et visuels sont sublimés en PBT épais : les contrastes bleu électrique et rose néon restent éclatants, même après des centaines de parties."
     ],
     priceCents: 11900,
     badge: "Édition limitée",
@@ -170,6 +259,11 @@ export const PRODUCTS: readonly Product[] = [
     layout: "ISO-FR (AZERTY), 129 touches",
     compatibility: MX,
     includes: SET_INCLUDES,
+    photo: "/products/chaos-neon.webp",
+    photos: [
+      { src: "/products/chaos-neon.webp", label: "Clavier complet", width: 1024, height: 768 },
+      { src: "/products/chaos-neon-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
     art: { kind: "set", colors: ["#1D2B6E", "#F4F1FA", "#FF4FB4"], mods: "#2F86F0", accent: true },
     featured: true
   },
@@ -438,16 +532,16 @@ export const PRODUCTS: readonly Product[] = [
   // Valorant : jeux de touches
   {
     slug: "set-vent-arriere",
-    name: "Set Vent arrière",
+    name: "Set Jett · Vent arrière",
     universe: "valorant",
     category: "sets",
     collection: "duellistes",
     figure: "Jett",
     scene: "Breeze",
-    tagline: "Blanc nuage et bleu glacier, pour filer plus vite que l’adversaire.",
+    tagline: "Blanc nuage, turquoise éclatant et 14 touches illustrées aux couleurs de Jett.",
     description: [
-      "Le Set Vent arrière s’inspire de Jett, la duelliste coréenne qui se joue du vent. Alphas blanc nuage, modificateurs bleu glacier, légendes bleu nuit injectées en double couche.",
-      "Échap et Entrée prennent le cyan de ses dagues. Le profil Cherry, bas et régulier, suit les doigts rapides."
+      "Le Set Jett · Vent arrière habille le clavier autour de la duelliste la plus rapide de Valorant. Alphas blanc nuage, accents turquoise marqués « VALORANT » et « WATCH THIS », et 14 touches illustrées avec ses capacités, ses armes, son chibi et sa barre d’espace dédiée.",
+      "Les légendes et visuels sont sublimés en PBT épais : le blanc et le cyan glacier restent nets, manche après manche, jusqu’au clutch."
     ],
     priceCents: 9900,
     badge: "Nouveau",
@@ -456,21 +550,34 @@ export const PRODUCTS: readonly Product[] = [
     layout: "ISO-FR (AZERTY), 129 touches",
     compatibility: MX,
     includes: SET_INCLUDES,
+    photo: "/products/set-vent-arriere.webp",
+    photos: [
+      { src: "/products/set-vent-arriere.webp", label: "Clavier complet", width: 1024, height: 768 },
+      { src: "/products/set-vent-arriere-details.webp", label: "Détail des 14 touches", width: 794, height: 792 },
+      {
+        kind: "video",
+        src: "/products/set-vent-arriere.mp4",
+        poster: "/products/set-vent-arriere.webp",
+        label: "Vidéo du clavier (10 s)",
+        width: 1280,
+        height: 720
+      }
+    ],
     art: { kind: "set", colors: ["#F2F6F8", "#1D3B57", "#6FE3F5"], mods: "#9CC6DC", accent: true },
     featured: true
   },
   {
     slug: "set-imperatrice",
-    name: "Set Impératrice",
+    name: "Set Reyna · Impératrice",
     universe: "valorant",
     category: "sets",
     collection: "duellistes",
     figure: "Reyna",
     scene: "Split",
-    tagline: "Violet profond et magenta, pour régner sur chaque duel.",
+    tagline: "Blanc pur, magenta profond et 14 touches illustrées aux couleurs de Reyna.",
     description: [
-      "Le Set Impératrice s’inspire de Reyna, la duelliste mexicaine qui se nourrit de ses victoires. Alphas violet profond, modificateurs prune, légendes rose orchidée.",
-      "Le profil SA, haut et sculpté, donne une frappe sonore. Tirage limité à 500 exemplaires, numérotés sous la barre d’espace."
+      "Le Set Reyna · Impératrice habille le clavier autour de la duelliste mexicaine de Valorant. Alphas blanc pur, accents magenta marqués « VALORANT », « REYNA » et « THE HUNT BEGINS », et 14 touches illustrées avec ses capacités, ses armes, son chibi et sa barre d’espace dédiée.",
+      "Les légendes et visuels sont sublimés en PBT épais : les teintes prune et rose orchidée restent nettes, duel après duel."
     ],
     priceCents: 11900,
     badge: "Édition limitée",
@@ -479,6 +586,11 @@ export const PRODUCTS: readonly Product[] = [
     layout: "ISO-FR (AZERTY), 129 touches",
     compatibility: MX,
     includes: SET_INCLUDES,
+    photo: "/products/set-imperatrice.webp",
+    photos: [
+      { src: "/products/set-imperatrice.webp", label: "Clavier complet", width: 1024, height: 768 },
+      { src: "/products/set-imperatrice-details.webp", label: "Détail des 14 touches", width: 794, height: 445 }
+    ],
     art: { kind: "set", colors: ["#2A1638", "#F3B8F0", "#E04FD6"], mods: "#4A2160", accent: true },
     featured: true
   },

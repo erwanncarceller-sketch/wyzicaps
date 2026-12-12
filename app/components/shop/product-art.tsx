@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { ReactNode } from "react";
 import type { Product } from "@/content/products";
 
@@ -5,10 +6,10 @@ const ABYSS = "#070B14";
 const NIGHT = "#0E1A2B";
 const PARCHMENT = "#F0E6D2";
 
-export type ArtVariant = "card" | "page" | "caption" | "cart";
+export type ArtVariant = "card" | "page" | "caption" | "cart" | "zoom";
 
 type ProductArtProps = {
-  product: Pick<Product, "slug" | "name" | "art">;
+  product: Pick<Product, "slug" | "name" | "art" | "photo">;
   /** true en carte (décoratif), false sur la fiche (image informative). */
   decorative?: boolean;
   /** true : fond transparent, pour poser l'illustration sur une scène. */
@@ -311,6 +312,21 @@ function renderArt(product: ProductArtProps["product"], uid: string, image: stri
 }
 
 export function ProductArt({ product, decorative = false, bare = false, variant = "card", image }: ProductArtProps) {
+  if (product.photo) {
+    return (
+      <Image
+        className={`product-art product-art--photo product-art--photo-${variant}`}
+        src={product.photo}
+        alt={decorative ? "" : `Photo du produit : ${product.name}`}
+        aria-hidden={decorative ? true : undefined}
+        width={1024}
+        height={768}
+        unoptimized
+        decoding="async"
+        priority={variant === "page"}
+      />
+    );
+  }
   const uid = `${product.slug}-${variant}`;
   const glow = product.art.colors[2];
   const a11y = decorative

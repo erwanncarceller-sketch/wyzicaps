@@ -18,7 +18,13 @@ export function ProductCard({ product, visual = {} }: { product: Product; visual
     "--figure": url(visual.figure)
   } as CSSProperties;
   return (
-    <article className="product-card" data-universe={product.universe} data-category={product.category} style={style}>
+    <article
+      className="product-card"
+      data-universe={product.universe}
+      data-category={product.category}
+      data-has-figure={visual.figure ? "true" : undefined}
+      style={style}
+    >
       <div className="product-card__visual">
         <div className="product-card__portrait" aria-hidden="true" />
         <ProductArt product={product} decorative bare={!isPrint} variant="card" image={visual.print} />

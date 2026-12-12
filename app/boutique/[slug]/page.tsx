@@ -3,8 +3,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AddToCartButton } from "@/app/components/cart/add-to-cart-button";
-import { ProductArt } from "@/app/components/shop/product-art";
 import { ProductCard } from "@/app/components/shop/product-card";
+import { ProductZoom } from "@/app/components/shop/product-zoom";
 import { SiteHeader } from "@/app/components/site-header";
 import { cssSized, getCardVisual, getSceneVisual, visualCredit } from "@/app/lib/fan-art";
 import { CATEGORIES, PRODUCTS, SHIPPING, formatPrice, getCollection, getProduct, getUniverse, type Product } from "@/content/products";
@@ -100,7 +100,7 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
                 <AddToCartButton slug={product.slug} name={product.name} />
               </div>
               <div className={isPrint ? "product-page__visual product-page__visual--print" : "product-page__visual"}>
-                <ProductArt product={product} bare variant="page" image={visual.print?.large} />
+                <ProductZoom product={product} image={visual.print?.large} universe={product.universe} />
               </div>
             </div>
             {credit ? <p className="scene__credit">{credit}</p> : null}

@@ -4,7 +4,7 @@
   "usage": "Démo locale non commerciale uniquement. Images non versionnées (public/fan-art/ est ignoré par git) ; scripts/release-check.mjs bloque la publication tant que enabled vaut true.",
   "lol": {
     "source": "Data Dragon (Riot Games) : illustrations officielles des champions",
-    "champions": ["Ahri", "Jinx", "Yasuo", "Lux", "Thresh", "Ekko", "Braum", "Jayce", "Garen", "Zed"]
+    "champions": ["Ahri", "Jinx", "Yasuo", "Lux", "Thresh", "Ekko", "Braum", "Jayce", "Garen", "Zed", "Kayn", "Veigar"]
   },
   "valorant": {
     "source": "valorant-api.com (API communautaire, non officielle) : portraits des agents et illustrations des cartes",

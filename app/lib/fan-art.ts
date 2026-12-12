@@ -34,13 +34,15 @@ function sized(large: string | undefined, small: string | undefined): Sized | un
   return large ? { large, small: small ?? large } : undefined;
 }
 
-export function getChampionArt(champion: string): { splash?: Sized; loading?: string } {
+export function getChampionArt(champion: string): { splash?: Sized; loading?: string; figure?: Sized } {
   if (!/^[A-Za-z]+$/.test(champion)) return {};
   const id = `/fan-art/${champion.toLowerCase()}`;
   const splash = publicFile(`${id}-splash.webp`, `${id}-splash.jpg`);
+  const figureLarge = publicFile(`${id}-figure.webp`, `${id}-figure.png`);
   return {
     splash: sized(splash, publicFile(`${id}-splash-sm.webp`) ?? splash),
-    loading: publicFile(`${id}-loading.webp`, `${id}-loading.jpg`)
+    loading: publicFile(`${id}-loading.webp`, `${id}-loading.jpg`),
+    figure: sized(figureLarge, publicFile(`${id}-figure-sm.webp`))
   };
 }
 
@@ -68,7 +70,7 @@ export function getSceneVisual(product: Product): SceneVisual {
   }
   const art = getChampionArt(product.figure);
   if (product.category === "tableaux") return { print: art.splash };
-  return { backdrop: art.splash };
+  return { backdrop: art.splash, figure: art.figure };
 }
 
 export function getCardVisual(product: Product): CardVisual {
@@ -80,7 +82,7 @@ export function getCardVisual(product: Product): CardVisual {
   }
   const art = getChampionArt(product.figure);
   if (product.category === "tableaux") return { print: art.splash?.small };
-  return { portrait: art.loading };
+  return { portrait: art.figure ? art.splash?.small : art.loading, figure: art.figure?.small };
 }
 
 export function cardVisualsBySlug(products: readonly Product[]): Record<string, CardVisual> {
