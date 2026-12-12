@@ -9,14 +9,14 @@ for (const file of requiredFiles) {
   }
 }
 // Propriété intellectuelle de Riot Games : la politique « Legal Jibber Jabber » interdit tout projet commercial
-// (et l'usage des noms de champions comme marque) sans licence écrite. Une boutique ne peut donc pas être publiée ainsi.
+// (et l'usage des noms de personnages comme marque) sans licence écrite. Une boutique ne peut donc pas être publiée ainsi.
 const fanArt = JSON.parse(await readFile("content/fan-art.json", "utf8"));
 const products = await readFile("content/products.ts", "utf8");
 if (fanArt.enabled === true) {
-  findings.push("content/fan-art.json active les illustrations League of Legends (© Riot Games) : usage commercial interdit sans licence écrite de Riot Games.");
+  findings.push("content/fan-art.json active les visuels League of Legends et Valorant (© Riot Games) : usage commercial interdit sans licence écrite de Riot Games.");
 }
-if (/champion:\s*"/.test(products)) {
-  findings.push("content/products.ts associe des produits à des champions de League of Legends : marques de Riot Games, à retirer ou à couvrir par une licence avant publication.");
+if (/figure:\s*"/.test(products)) {
+  findings.push("content/products.ts associe des produits à des champions ou des agents de Riot Games : marques à retirer ou à couvrir par une licence avant publication.");
 }
 if (findings.length > 0) {
   for (const finding of findings) console.error(`- ${finding}`);

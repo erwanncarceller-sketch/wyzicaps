@@ -6,7 +6,8 @@ import { MAX_QTY, removeItem, setQty, useCart } from "@/app/components/cart/cart
 import { ProductArt } from "@/app/components/shop/product-art";
 import { SHIPPING, formatPrice, getProduct, type Product } from "@/content/products";
 
-export function CartView() {
+/** visuals : illustrations des tableaux (voir app/lib/fan-art.ts), transmises par la page serveur. */
+export function CartView({ visuals = {} }: { visuals?: Readonly<Record<string, { print?: string }>> }) {
   const lines = useCart();
   const [confirmed, setConfirmed] = useState(false);
 
@@ -18,7 +19,7 @@ export function CartView() {
   if (rows.length === 0) {
     return (
       <div className="empty">
-        <p>Votre panier est vide. Les champions vous attendent à l’atelier.</p>
+        <p>Votre panier est vide. Champions et agents vous attendent à l’atelier.</p>
         <Link className="button" href="/boutique">Voir la boutique</Link>
       </div>
     );
@@ -32,7 +33,7 @@ export function CartView() {
       <ul className="cart__lines">
         {rows.map(({ product, qty }) => (
           <li className="cart-line" key={product.slug}>
-            <div className="cart-line__visual"><ProductArt product={product} decorative variant="cart" /></div>
+            <div className="cart-line__visual"><ProductArt product={product} decorative variant="cart" image={visuals[product.slug]?.print} /></div>
             <div className="cart-line__info">
               <h2><Link href={`/boutique/${product.slug}`}>{product.name}</Link></h2>
               <p className="cart-line__unit">{formatPrice(product.priceCents)} l’unité</p>

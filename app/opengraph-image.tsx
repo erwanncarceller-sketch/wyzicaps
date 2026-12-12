@@ -17,13 +17,21 @@ export default function OpenGraphImage() {
           backgroundColor: "#070B14",
           backgroundImage: "linear-gradient(135deg, #070B14 0%, #0E1A2B 55%, #1B3A4A 100%)",
           color: "#F0E6D2",
-          border: "12px solid #C8AA6E"
+          borderTop: "12px solid #C8AA6E",
+          borderBottom: "12px solid #FF4655"
         }}
       >
-        <div style={{ fontSize: 26, letterSpacing: 8, textTransform: "uppercase", color: "#0AC8B9" }}>Keycaps inspirées de League of Legends</div>
+        <div style={{ display: "flex", fontSize: 26, letterSpacing: 8, textTransform: "uppercase" }}>
+          <span style={{ color: "#C8AA6E" }}>League of Legends</span>
+          <span style={{ color: "#B8B3A8", margin: "0 18px" }}>·</span>
+          <span style={{ color: "#FF4655" }}>Valorant</span>
+        </div>
         <div style={{ fontSize: 112, fontWeight: 700, lineHeight: 1.05, marginTop: 24 }}>{SITE.name}</div>
-        <div style={{ width: 180, height: 6, background: "#C8AA6E", marginTop: 32 }} />
-        <div style={{ fontSize: 38, marginTop: 32, color: "#C8AA6E" }}>{SITE.tagline}</div>
+        <div style={{ display: "flex", marginTop: 32 }}>
+          <div style={{ width: 90, height: 6, background: "#C8AA6E" }} />
+          <div style={{ width: 90, height: 6, background: "#FF4655", marginLeft: 12 }} />
+        </div>
+        <div style={{ fontSize: 38, marginTop: 32, color: "#F0E6D2" }}>{SITE.tagline}</div>
         <div style={{ fontSize: 22, marginTop: 40, color: "#B8B3A8" }}>Boutique de démonstration, projet de fan non affilié à Riot Games.</div>
       </div>
     ),

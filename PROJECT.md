@@ -2,15 +2,15 @@
 
 ## Résultat attendu
 
-Boutique de démonstration WyziCaps (keycaps et accessoires de clavier fictifs, inspirés des champions de League of Legends ; projet de fan non affilié à Riot Games) : le visiteur parcourt le catalogue, ouvre une fiche produit et remplit un panier local. Aucun paiement réel.
+Boutique de démonstration WyziCaps (keycaps fictives inspirées de League of Legends et de Valorant, tableaux des champions de League of Legends ; projet de fan non affilié à Riot Games) : le visiteur choisit son univers, parcourt le catalogue, ouvre une fiche produit et remplit un panier local. Aucun paiement réel.
 
 ## Public
 
-Joueurs de League of Legends et passionnés de claviers mécaniques qui personnalisent leur clavier ; francophones uniquement ; usage mobile (360 px) et bureau.
+Joueurs de League of Legends et de Valorant, passionnés de claviers mécaniques qui personnalisent leur clavier ; francophones uniquement ; usage mobile (360 px) et bureau.
 
 ## Pages et parcours
 
-- [x] arborescence : `/`, `/boutique`, `/boutique/<slug>`, `/panier`, `/a-propos`, `/contact`, pages légales ;
+- [x] arborescence : `/`, `/league-of-legends`, `/valorant`, `/boutique`, `/boutique/<slug>`, `/panier`, `/a-propos`, `/contact`, pages légales ;
 - [x] appel à l’action principal : « Ajouter au panier » ;
 - [ ] contenus réels disponibles (le catalogue est fictif) ;
 - [x] états vide, erreur et succès identifiés (panier vide, filtres sans résultat, erreurs du formulaire de contact, validation de démonstration).
@@ -26,7 +26,7 @@ Joueurs de League of Legends et passionnés de claviers mécaniques qui personna
 
 ## Suivi d’avancement
 
-- État courant : refonte WyziCaps (charte sombre Abysse/Nuit/Parchemin/Or/Rune, police Cinzel, 14 produits liés à un champion et à une région, scènes des champions en fond des fiches, accueil animé avec pause, panier local, tests e2e) ;
+- État courant : deux univers sur un socle neutre (League of Legends : Or, Rune, Cinzel ; Valorant : Rouge, Os, Teko), mise en page pleine largeur, 24 produits (15 League of Legends dont 5 tableaux, 9 Valorant), écran de choix en diagonale, scènes animées avec pause, panier local, tests e2e ;
 - Prochaine action : contrôle visuel et clavier, puis compléter `content/legal.ts` avant toute publication ;
 - Points à confirmer : contenus, identité, légal, solution de contact, et droits Riot Games (licence ou univers original) avant toute vente ;
 - Contrôles exécutés : pnpm check (voir le dernier commit pour le résultat) ;

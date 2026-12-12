@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
-const pages = ["/", "/boutique", "/boutique/renarde-celeste", "/a-propos", "/contact", "/panier", "/mentions-legales", "/confidentialite"] as const;
+const pages = ["/", "/league-of-legends", "/valorant", "/boutique", "/boutique/renarde-celeste", "/boutique/set-vent-arriere", "/boutique/tableau-renarde-neuf-queues", "/a-propos", "/contact", "/panier", "/mentions-legales", "/confidentialite"] as const;
 for (const path of pages) {
   test.describe(path, () => {
     test("aucune violation axe WCAG 2.2 AA", async ({ page }) => {
@@ -36,7 +36,7 @@ test("la page 404 est accessible et sans indexation", async ({ page }) => {
 
 test("le panier rempli est accessible", async ({ page }) => {
   await page.goto("/");
-  await page.evaluate(() => window.localStorage.setItem("wyzicaps:panier:v1", JSON.stringify([{ slug: "renarde-celeste", qty: 2 }, { slug: "extracteur-hextech", qty: 1 }])));
+  await page.evaluate(() => window.localStorage.setItem("wyzicaps:panier:v1", JSON.stringify([{ slug: "renarde-celeste", qty: 2 }, { slug: "espace-demacia", qty: 1 }])));
   await page.goto("/panier");
   await expect(page.getByRole("button", { name: "Valider la commande (démo)" })).toBeVisible();
   const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();

@@ -1,17 +1,26 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
-import { CATEGORIES, PRODUCTS, REGIONS, SHIPPING, formatPrice, getProduct } from "../../content/products";
+import { CATEGORIES, COLLECTIONS, PRODUCTS, SHIPPING, UNIVERSES, formatPrice, getProduct, productsOf } from "../../content/products";
 
 const tags = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 const CART_KEY = "wyzicaps:panier:v1";
+const EXPENSIVE = "renarde-celeste";
+const CHEAP = "espace-demacia";
 
+/** textContent et non innerText : Valorant affiche ses titres en capitales via CSS. */
 async function visibleNames(page: Page): Promise<string[]> {
-  return page.locator(".product-grid .product-card h3").allInnerTexts();
+  return (await page.locator(".product-grid .product-card h3").allTextContents()).map((name) => name.trim());
 }
 
-async function priceOrder(page: Page): Promise<number[]> {
-  const names = await visibleNames(page);
-  return names.map((name) => PRODUCTS.find((product) => product.name === name)?.priceCents ?? -1);
+/** Prix affichés, grille par grille (la boutique range les résultats par univers). */
+async function pricesByGrid(page: Page): Promise<number[][]> {
+  const grids = page.locator(".product-grid");
+  const result: number[][] = [];
+  for (let index = 0; index < (await grids.count()); index += 1) {
+    const names = (await grids.nth(index).locator(".product-card h3").allTextContents()).map((name) => name.trim());
+    result.push(names.map((name) => PRODUCTS.find((product) => product.name === name)?.priceCents ?? -1));
+  }
+  return result;
 }
 
 async function seedCart(page: Page, lines: { slug: string; qty: number }[]) {
@@ -35,15 +44,23 @@ test.describe("cohérence des données", () => {
     }
   });
 
-  test("régions et champions cohérents", () => {
-    const regions = REGIONS.map((region) => region.id);
+  test("univers, collections et personnages cohérents", () => {
     for (const product of PRODUCTS) {
-      expect(regions).toContain(product.region);
-      expect(product.champion).toMatch(/^[A-Z][A-Za-z]+$/);
-      expect(product.description.join(" ")).toContain(product.champion);
+      const collection = COLLECTIONS.find((item) => item.id === product.collection);
+      expect(collection?.universe).toBe(product.universe);
+      expect(product.description.join(" ")).toContain(product.figure);
+      if (product.universe === "valorant") {
+        expect(product.category).not.toBe("tableaux");
+        expect(product.scene).toBeTruthy();
+      }
+      if (product.category === "tableaux") expect(product.art.kind).toBe("tableau");
     }
-    for (const region of REGIONS) {
-      expect(getProduct(region.flagship)?.region).toBe(region.id);
+    for (const collection of COLLECTIONS) {
+      expect(getProduct(collection.flagship)?.collection).toBe(collection.id);
+    }
+    for (const universe of UNIVERSES) {
+      expect(productsOf(universe.id).length).toBeGreaterThan(0);
+      expect(productsOf(universe.id).filter((product) => product.featured).length).toBeGreaterThanOrEqual(4);
     }
   });
 
@@ -54,14 +71,20 @@ test.describe("cohérence des données", () => {
 });
 
 test.describe("catalogue", () => {
-  test("affiche tous les produits", async ({ page }) => {
+  test("affiche tous les produits, rangés par univers", async ({ page }) => {
     await page.goto("/boutique");
     await expect(page.locator(".product-grid .product-card")).toHaveCount(PRODUCTS.length);
     await expect(page.locator(".catalogue__count")).toHaveText(`${PRODUCTS.length} produits`);
+    for (const universe of UNIVERSES) {
+      const section = page.locator(`.catalogue__universe[data-universe="${universe.id}"]`);
+      await expect(section.getByRole("heading", { level: 2, name: new RegExp(universe.name) })).toBeVisible();
+      await expect(section.locator(`.product-card[data-universe="${universe.id}"]`)).toHaveCount(productsOf(universe.id).length);
+      await expect(section.locator(".product-card")).toHaveCount(productsOf(universe.id).length);
+    }
   });
 
   for (const category of CATEGORIES) {
-    test(`filtre par catégorie : ${category.label}`, async ({ page }) => {
+    test(`filtre par type : ${category.label}`, async ({ page }) => {
       await page.goto("/boutique");
       const button = page.getByRole("button", { name: category.label, exact: true });
       await button.click();
@@ -74,29 +97,54 @@ test.describe("catalogue", () => {
     });
   }
 
+  test("filtre par univers puis par collection", async ({ page }) => {
+    await page.goto("/boutique");
+    await page.getByLabel("Univers").selectOption("valorant");
+    await expect(page.locator(".product-grid .product-card")).toHaveCount(productsOf("valorant").length);
+    await expect(page.locator('.catalogue__universe[data-universe="lol"]')).toHaveCount(0);
+    await page.getByLabel("Collection").selectOption("duellistes");
+    const expected = PRODUCTS.filter((product) => product.collection === "duellistes");
+    await expect(page.locator(".product-grid .product-card")).toHaveCount(expected.length);
+  });
+
   test("filtre par profil et état vide", async ({ page }) => {
     await page.goto("/boutique");
     const profile = page.getByLabel("Profil");
     await profile.selectOption("XDA");
     const expected = PRODUCTS.filter((product) => product.profile === "XDA");
     await expect(page.locator(".product-grid .product-card")).toHaveCount(expected.length);
-    await page.getByRole("button", { name: "Accessoires", exact: true }).click();
+    await page.getByRole("button", { name: "Tableaux", exact: true }).click();
     await expect(page.locator(".product-grid")).toHaveCount(0);
-    await expect(page.getByText("Aucune touche ne correspond à ces filtres.")).toBeVisible();
+    await expect(page.getByText("Aucun produit ne correspond à ces filtres.")).toBeVisible();
     await expect(page.locator(".catalogue__count")).toHaveText("0 produit");
   });
 
-  test("tri par prix", async ({ page }) => {
+  test("tri par prix dans chaque univers", async ({ page }) => {
     await page.goto("/boutique");
     const sort = page.getByLabel("Trier par");
     await sort.selectOption("prix-asc");
-    const ascending = await priceOrder(page);
-    expect(ascending).toEqual([...ascending].sort((a, b) => a - b));
-    expect(ascending).not.toContain(-1);
+    for (const prices of await pricesByGrid(page)) {
+      expect(prices).toEqual([...prices].sort((a, b) => a - b));
+      expect(prices).not.toContain(-1);
+    }
     await sort.selectOption("prix-desc");
-    const descending = await priceOrder(page);
-    expect(descending).toEqual([...descending].sort((a, b) => b - a));
+    for (const prices of await pricesByGrid(page)) {
+      expect(prices).toEqual([...prices].sort((a, b) => b - a));
+    }
   });
+});
+
+test.describe("pages d'univers", () => {
+  for (const universe of UNIVERSES) {
+    test(`${universe.name} ne montre que ses propres produits`, async ({ page }) => {
+      await page.goto(universe.route);
+      await expect(page.locator("main")).toHaveAttribute("data-universe", universe.id);
+      const cards = page.locator(".product-grid .product-card");
+      await expect(cards).toHaveCount(productsOf(universe.id).length);
+      const universes = await cards.evaluateAll((nodes) => nodes.map((node) => node.getAttribute("data-universe")));
+      expect(new Set(universes)).toEqual(new Set([universe.id]));
+    });
+  }
 });
 
 test.describe("fiches produit", () => {
@@ -104,6 +152,7 @@ test.describe("fiches produit", () => {
     test(`fiche ${product.slug}`, async ({ page }) => {
       const response = await page.goto(`/boutique/${product.slug}`);
       expect(response?.status()).toBe(200);
+      await expect(page.locator("main")).toHaveAttribute("data-universe", product.universe);
       const h1 = page.getByRole("heading", { level: 1 });
       await expect(h1).toHaveCount(1);
       await expect(h1).toHaveText(product.name);
@@ -112,6 +161,8 @@ test.describe("fiches produit", () => {
       expect(canonical.pathname).toBe(`/boutique/${product.slug}`);
       await expect(page.locator('.product-page__visual svg[role="img"]')).toHaveCount(1);
       await expect(page.getByRole("button", { name: /Ajouter au panier/ })).toBeVisible();
+      const related = await page.locator(".product-grid .product-card").evaluateAll((nodes) => nodes.map((node) => node.getAttribute("data-universe")));
+      for (const universe of related) expect(universe).toBe(product.universe);
       const results = await new AxeBuilder({ page }).withTags(tags).analyze();
       expect(results.violations.map((violation) => `${violation.id}: ${violation.nodes.map((node) => node.target.join(" ")).join(" | ")}`)).toEqual([]);
     });
@@ -133,8 +184,8 @@ test.describe("panier", () => {
   });
 
   test("ajout, persistance, quantité et suppression", async ({ page }) => {
-    const product = getProduct("renarde-celeste");
-    if (!product) throw new Error("produit renarde-celeste absent");
+    const product = getProduct(EXPENSIVE);
+    if (!product) throw new Error(`produit ${EXPENSIVE} absent`);
     await page.goto(`/boutique/${product.slug}`);
     await page.getByRole("button", { name: /Ajouter au panier/ }).click();
     await expect(page.locator(".add-to-cart__status")).toHaveText("Ajouté au panier");
@@ -164,16 +215,23 @@ test.describe("panier", () => {
     await expect(page.getByRole("link", { name: "Panier, 0 article" })).toBeVisible();
   });
 
+  test("un tableau et une keycap Valorant cohabitent dans le panier", async ({ page }) => {
+    await seedCart(page, [{ slug: "tableau-chaos-zaun", qty: 1 }, { slug: "set-vent-arriere", qty: 1 }]);
+    await page.goto("/panier");
+    await expect(page.locator(".cart-line")).toHaveCount(2);
+    await expect(page.getByRole("link", { name: "Panier, 2 articles" })).toBeVisible();
+  });
+
   test("la quantité est plafonnée à 10", async ({ page }) => {
-    await seedCart(page, [{ slug: "extracteur-hextech", qty: 10 }]);
+    await seedCart(page, [{ slug: CHEAP, qty: 10 }]);
     await page.goto("/panier");
     await expect(page.getByRole("button", { name: /Augmenter la quantité/ })).toBeDisabled();
   });
 
   test("livraison offerte au-dessus du seuil", async ({ page }) => {
-    const set = getProduct("renarde-celeste");
+    const set = getProduct(EXPENSIVE);
     expect(set && set.priceCents >= SHIPPING.freeFromCents).toBe(true);
-    await seedCart(page, [{ slug: "renarde-celeste", qty: 1 }]);
+    await seedCart(page, [{ slug: EXPENSIVE, qty: 1 }]);
     await page.goto("/panier");
     const shippingRow = page.locator(".cart__summary dl > div").filter({ hasText: "Livraison" });
     await expect(shippingRow).toContainText("Offerte");
@@ -181,17 +239,17 @@ test.describe("panier", () => {
   });
 
   test("livraison payante sous le seuil", async ({ page }) => {
-    const tool = getProduct("extracteur-hextech");
-    expect(tool && tool.priceCents < SHIPPING.freeFromCents).toBe(true);
-    await seedCart(page, [{ slug: "extracteur-hextech", qty: 1 }]);
+    const key = getProduct(CHEAP);
+    expect(key && key.priceCents < SHIPPING.freeFromCents).toBe(true);
+    await seedCart(page, [{ slug: CHEAP, qty: 1 }]);
     await page.goto("/panier");
     const shippingRow = page.locator(".cart__summary dl > div").filter({ hasText: "Livraison" });
     await expect(shippingRow).toContainText(formatPrice(SHIPPING.flatCents));
-    await expect(page.locator(".cart__total dd")).toHaveText(formatPrice((tool?.priceCents ?? 0) + SHIPPING.flatCents));
+    await expect(page.locator(".cart__total dd")).toHaveText(formatPrice((key?.priceCents ?? 0) + SHIPPING.flatCents));
   });
 
   test("la validation reste une démonstration", async ({ page }) => {
-    await seedCart(page, [{ slug: "renarde-celeste", qty: 1 }]);
+    await seedCart(page, [{ slug: EXPENSIVE, qty: 1 }]);
     await page.goto("/panier");
     await page.getByRole("button", { name: "Valider la commande (démo)" }).click();
     await expect(page.locator(".cart__status")).toContainText("aucun paiement n’est pris");
@@ -203,7 +261,7 @@ test.describe("panier", () => {
     page.on("console", (message) => {
       if (message.type() === "error") errors.push(message.text());
     });
-    for (const corrupt of ["{pas du json", "{\"a\":1}", JSON.stringify([{ slug: "inconnu", qty: 1 }, { slug: "renarde-celeste", qty: 99 }, null, 3])]) {
+    for (const corrupt of ["{pas du json", "{\"a\":1}", JSON.stringify([{ slug: "inconnu", qty: 1 }, { slug: EXPENSIVE, qty: 99 }, null, 3])]) {
       await page.goto("/");
       await page.evaluate(([key, value]) => window.localStorage.setItem(key, value), [CART_KEY, corrupt]);
       await page.goto("/panier");
@@ -222,9 +280,10 @@ test("aucune requête hors origine", async ({ page, baseURL }) => {
     if (url.startsWith("data:") || url.startsWith("blob:")) return;
     if (new URL(url).origin !== origin) foreign.push(url);
   });
-  await page.goto("/");
-  await page.goto("/boutique");
-  await page.goto("/boutique/renarde-celeste");
+  for (const route of ["/", "/league-of-legends", "/valorant", "/boutique", "/boutique/set-vent-arriere", "/boutique/tableau-renarde-neuf-queues"]) {
+    await page.goto(route);
+  }
+  await page.goto(`/boutique/${EXPENSIVE}`);
   await page.getByRole("button", { name: /Ajouter au panier/ }).click();
   await page.goto("/panier");
   await expect(page.getByRole("link", { name: "Renarde céleste" })).toBeVisible();

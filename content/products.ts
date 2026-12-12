@@ -1,28 +1,45 @@
-export type ProductCategory = "sets" | "touches-uniques" | "accessoires";
-export type ArtKind = "set" | "keycap" | "spacebar" | "numpad" | "tool" | "mat" | "cable";
-export type ArtMotif = "poro" | "hex" | "blade" | "vial";
-export type RegionId = "ionia" | "zaun" | "demacia" | "piltover" | "freljord" | "iles-obscures";
+export type Universe = "lol" | "valorant";
+export type ProductCategory = "sets" | "touches-uniques" | "tableaux";
+export type ArtKind = "set" | "keycap" | "spacebar" | "numpad" | "tableau";
+export type ArtMotif = "poro" | "hex" | "blade" | "spike" | "arrow" | "chevron";
+export type CollectionId =
+  | "ionia"
+  | "zaun"
+  | "demacia"
+  | "piltover"
+  | "freljord"
+  | "iles-obscures"
+  | "duellistes"
+  | "initiateurs"
+  | "controleurs"
+  | "sentinelles";
 
 export type Product = {
   readonly slug: string;
   readonly name: string;
+  readonly universe: Universe;
   readonly category: ProductCategory;
-  /** Région de Runeterra : sert de collection. */
-  readonly region: RegionId;
-  /** Identifiant Data Dragon du champion qui inspire le produit (voir content/fan-art.json). */
-  readonly champion: string;
+  /** Région de Runeterra (League of Legends) ou rôle d'agent (Valorant). */
+  readonly collection: CollectionId;
+  /** Champion (identifiant Data Dragon) ou agent Valorant qui inspire le produit, déclaré dans content/fan-art.json. */
+  readonly figure: string;
+  /** Carte Valorant servant de décor à la fiche. */
+  readonly scene?: string;
   readonly tagline: string;
   readonly description: string[];
   readonly priceCents: number;
   readonly badge?: "Nouveau" | "Édition limitée";
   readonly material: string;
   readonly profile?: "Cherry" | "OEM" | "XDA" | "SA" | "MT3";
+  /** Disposition des touches, ou format d'un tableau. */
   readonly layout?: string;
+  /** Compatibilité des touches, ou accrochage d'un tableau. */
   readonly compatibility: string;
   readonly includes: readonly string[];
   /**
-   * colors : [couleur des touches, couleur des légendes, lueur du champion].
+   * colors : [touches ou cadre, légendes, lueur du personnage].
    * mods : couleur des modificateurs d'un jeu. accent : Échap et Entrée prennent la lueur ("escape" : Échap seule).
+   * label : format affiché sous un tableau.
    */
   readonly art: {
     kind: ArtKind;
@@ -35,27 +52,64 @@ export type Product = {
   readonly featured?: boolean;
 };
 
-export type Region = {
-  readonly id: RegionId;
+export type UniverseInfo = {
+  readonly id: Universe;
+  readonly name: string;
+  readonly route: string;
+  readonly tagline: string;
+  readonly blurb: string;
+  /** Nom d'une collection dans cet univers : région ou rôle. */
+  readonly collectionLabel: string;
+  readonly figureLabel: string;
+};
+
+export type Collection = {
+  readonly id: CollectionId;
+  readonly universe: Universe;
   readonly name: string;
   readonly blurb: string;
-  /** Produit phare, ouvert depuis la carte de la région. */
+  /** Produit phare, ouvert depuis la carte de la collection. */
   readonly flagship: string;
 };
 
-export const CATEGORIES: readonly { id: ProductCategory; label: string; blurb: string }[] = [
-  { id: "sets", label: "Jeux de touches", blurb: "Un clavier complet habillé aux couleurs d’un champion, en 129 touches ISO-FR." },
-  { id: "touches-uniques", label: "Touches uniques", blurb: "Une seule touche pour une seule signature : Échap, Entrée ou barre d’espace." },
-  { id: "accessoires", label: "Accessoires", blurb: "L’équipement qui va avec : extracteur, tapis, câble, lubrification." }
+export const UNIVERSES: readonly UniverseInfo[] = [
+  {
+    id: "lol",
+    name: "League of Legends",
+    route: "/league-of-legends",
+    tagline: "Des touches dignes de la Faille.",
+    blurb: "Six régions de Runeterra : jeux de touches, touches artisanales et tableaux inspirés des champions.",
+    collectionLabel: "Région",
+    figureLabel: "Champion"
+  },
+  {
+    id: "valorant",
+    name: "Valorant",
+    route: "/valorant",
+    tagline: "Des touches taillées pour le clutch.",
+    blurb: "Duellistes, initiateurs, contrôleurs et sentinelles : des keycaps inspirées des agents.",
+    collectionLabel: "Rôle",
+    figureLabel: "Agent"
+  }
 ];
 
-export const REGIONS: readonly Region[] = [
-  { id: "ionia", name: "Ionia", blurb: "Magie, équilibre et lames d’acier.", flagship: "renarde-celeste" },
-  { id: "zaun", name: "Zaun", blurb: "Chimie, néons et chaos organisé.", flagship: "chaos-neon" },
-  { id: "demacia", name: "Demacia", blurb: "Lumière, honneur et bleu royal.", flagship: "lumiere-prismatique" },
-  { id: "piltover", name: "Piltover", blurb: "Progrès, laiton et cristaux hextech.", flagship: "entree-hextech" },
-  { id: "freljord", name: "Freljord", blurb: "Glace éternelle, légendes et poros.", flagship: "echap-poro" },
-  { id: "iles-obscures", name: "Îles obscures", blurb: "Brume spectrale et âmes perdues.", flagship: "lanterne-spectrale" }
+export const CATEGORIES: readonly { id: ProductCategory; label: string; blurb: string }[] = [
+  { id: "sets", label: "Jeux de touches", blurb: "Un clavier complet habillé aux couleurs d’un personnage, en 129 touches ISO-FR." },
+  { id: "touches-uniques", label: "Touches uniques", blurb: "Une seule touche pour une seule signature : Échap, Entrée ou barre d’espace." },
+  { id: "tableaux", label: "Tableaux", blurb: "Les champions de League of Legends au mur : toiles tendues et plaques métal." }
+];
+
+export const COLLECTIONS: readonly Collection[] = [
+  { id: "ionia", universe: "lol", name: "Ionia", blurb: "Magie, équilibre et lames d’acier.", flagship: "renarde-celeste" },
+  { id: "zaun", universe: "lol", name: "Zaun", blurb: "Chimie, néons et chaos organisé.", flagship: "chaos-neon" },
+  { id: "demacia", universe: "lol", name: "Demacia", blurb: "Lumière, honneur et bleu royal.", flagship: "lumiere-prismatique" },
+  { id: "piltover", universe: "lol", name: "Piltover", blurb: "Progrès, laiton et cristaux hextech.", flagship: "entree-hextech" },
+  { id: "freljord", universe: "lol", name: "Freljord", blurb: "Glace éternelle, légendes et poros.", flagship: "echap-poro" },
+  { id: "iles-obscures", universe: "lol", name: "Îles obscures", blurb: "Brume spectrale et âmes perdues.", flagship: "lanterne-spectrale" },
+  { id: "duellistes", universe: "valorant", name: "Duellistes", blurb: "Ouvrir le site et prendre les duels.", flagship: "set-vent-arriere" },
+  { id: "initiateurs", universe: "valorant", name: "Initiateurs", blurb: "Préparer le terrain, révéler l’adversaire.", flagship: "entree-recon" },
+  { id: "controleurs", universe: "valorant", name: "Contrôleurs", blurb: "Couper les lignes de vue, dicter le tempo.", flagship: "set-paranoia" },
+  { id: "sentinelles", universe: "valorant", name: "Sentinelles", blurb: "Tenir la position, protéger l’équipe.", flagship: "set-jade" }
 ];
 
 const MX = "Switches à tige MX (Cherry MX, Gateron, Kailh). Non compatible Topre / Alps.";
@@ -66,14 +120,22 @@ const SET_INCLUDES = [
   "Flèches et pavé numérique",
   "Sachet de rangement en tissu"
 ];
+const CANVAS = "Toile coton 380 g/m² sur châssis en pin, 2 cm";
+const METAL = "Plaque d’aluminium 1 mm, impression haute définition";
+const CANVAS_HANGING = "Prêt à accrocher : crochets et chevilles fournis.";
+const METAL_HANGING = "Fixation magnétique adhésive, sans perçage.";
+const CANVAS_INCLUDES = ["1 toile tendue sur châssis", "2 crochets et chevilles", "1 certificat d’édition"];
+const METAL_INCLUDES = ["1 plaque métal", "1 support magnétique adhésif", "1 certificat d’édition"];
 
 export const PRODUCTS: readonly Product[] = [
+  // League of Legends : jeux de touches
   {
     slug: "renarde-celeste",
     name: "Set Renarde céleste",
+    universe: "lol",
     category: "sets",
-    region: "ionia",
-    champion: "Ahri",
+    collection: "ionia",
+    figure: "Ahri",
     tagline: "Ivoire, rose poudré et lueurs violettes, comme un sort de charme.",
     description: [
       "Le Set Renarde céleste s’inspire d’Ahri, la renarde à neuf queues d’Ionia. Les alphas sont ivoire, les modificateurs rose poudré, et les légendes violettes sont injectées en double couche : elles ne s’effacent jamais.",
@@ -92,9 +154,10 @@ export const PRODUCTS: readonly Product[] = [
   {
     slug: "chaos-neon",
     name: "Set Chaos néon",
+    universe: "lol",
     category: "sets",
-    region: "zaun",
-    champion: "Jinx",
+    collection: "zaun",
+    figure: "Jinx",
     tagline: "Bleu électrique et rose néon : le désordre organisé de Zaun.",
     description: [
       "Le Set Chaos néon rend hommage à Jinx. Les alphas sont bleu nuit, les modificateurs bleu électrique, Échap et Entrée rose néon, et une dizaine de touches portent de petits graffitis sublimés dans la matière.",
@@ -113,9 +176,10 @@ export const PRODUCTS: readonly Product[] = [
   {
     slug: "vent-acier",
     name: "Set Vent d’acier",
+    universe: "lol",
     category: "sets",
-    region: "ionia",
-    champion: "Yasuo",
+    collection: "ionia",
+    figure: "Yasuo",
     tagline: "Bleu acier et blanc lame, avec un seul trait rouge.",
     description: [
       "Le Set Vent d’acier s’inspire de Yasuo, l’épéiste errant d’Ionia. Bleu acier pour les modificateurs, blanc cassé pour les alphas : un jeu sobre et tranchant.",
@@ -132,9 +196,10 @@ export const PRODUCTS: readonly Product[] = [
   {
     slug: "lumiere-prismatique",
     name: "Set Lumière prismatique",
+    universe: "lol",
     category: "sets",
-    region: "demacia",
-    champion: "Lux",
+    collection: "demacia",
+    figure: "Lux",
     tagline: "Blanc, or et bleu ciel : la lumière de Demacia au bout des doigts.",
     description: [
       "Le Set Lumière prismatique s’inspire de Lux, la dame de lumière de Demacia. Les alphas blancs portent des légendes or, les modificateurs sont bleu ciel.",
@@ -151,9 +216,10 @@ export const PRODUCTS: readonly Product[] = [
   {
     slug: "lanterne-spectrale",
     name: "Set Lanterne spectrale",
+    universe: "lol",
     category: "sets",
-    region: "iles-obscures",
-    champion: "Thresh",
+    collection: "iles-obscures",
+    figure: "Thresh",
     tagline: "Noir d’encre et vert spectral, pour jouer après minuit.",
     description: [
       "Le Set Lanterne spectrale s’inspire de Thresh, le geôlier des Îles obscures. Touches noires, légendes vert spectral, Échap et Entrée couleur de lanterne : dans une pièce sombre, le clavier semble éclairé de l’intérieur.",
@@ -165,15 +231,15 @@ export const PRODUCTS: readonly Product[] = [
     layout: "ISO-FR (AZERTY), 129 touches",
     compatibility: MX,
     includes: SET_INCLUDES,
-    art: { kind: "set", colors: ["#171D21", "#5CF2B4", "#2EE6A6"], mods: "#273138", accent: true },
-    featured: true
+    art: { kind: "set", colors: ["#171D21", "#5CF2B4", "#2EE6A6"], mods: "#273138", accent: true }
   },
   {
     slug: "pave-faille-temporelle",
     name: "Pavé numérique Faille temporelle",
+    universe: "lol",
     category: "sets",
-    region: "zaun",
-    champion: "Ekko",
+    collection: "zaun",
+    figure: "Ekko",
     tagline: "Dix-sept touches turquoise pour remonter le temps… ou juste vos calculs.",
     description: [
       "Le pavé Faille temporelle s’inspire d’Ekko, le garçon qui brisa le temps. Turquoise et bleu nuit, il complète un clavier compact ou un pavé séparé.",
@@ -187,12 +253,14 @@ export const PRODUCTS: readonly Product[] = [
     includes: ["17 touches de pavé numérique", "Entrée double hauteur et zéro double largeur"],
     art: { kind: "numpad", colors: ["#173246", "#E8F6F3", "#2FE0C8"], accent: true }
   },
+  // League of Legends : touches uniques
   {
     slug: "echap-poro",
     name: "Échap « Poro »",
+    universe: "lol",
     category: "touches-uniques",
-    region: "freljord",
-    champion: "Braum",
+    collection: "freljord",
+    figure: "Braum",
     tagline: "Un petit poro niché dans la résine, coulé à la main.",
     description: [
       "Chaque Échap « Poro » est coulée à la main : un petit poro blanc pris dans une résine bleu glacier. Les légères variations de teinte et les rares bulles sont normales, aucune touche n’est identique.",
@@ -211,9 +279,10 @@ export const PRODUCTS: readonly Product[] = [
   {
     slug: "entree-hextech",
     name: "Entrée ISO « Hextech »",
+    universe: "lol",
     category: "touches-uniques",
-    region: "piltover",
-    champion: "Jayce",
+    collection: "piltover",
+    figure: "Jayce",
     tagline: "Une Entrée en L à cœur de cristal bleu, cerclée de laiton.",
     description: [
       "L’Entrée ISO « Hextech » reprend la forme en L des claviers français. Un cristal bleu, moulé dans la résine, est entouré d’un cadre couleur laiton : un hommage au marteau de Jayce et aux ateliers de Piltover.",
@@ -231,9 +300,10 @@ export const PRODUCTS: readonly Product[] = [
   {
     slug: "espace-demacia",
     name: "Barre d’espace « Demacia »",
+    universe: "lol",
     category: "touches-uniques",
-    region: "demacia",
-    champion: "Garen",
+    collection: "demacia",
+    figure: "Garen",
     tagline: "Bleu royal et liseré or, large comme un bouclier.",
     description: [
       "La barre d’espace « Demacia » mesure 6,25U, le format le plus courant. Bleu royal, ornée d’un liseré or : une touche qui se tient droite, comme Garen.",
@@ -250,9 +320,10 @@ export const PRODUCTS: readonly Product[] = [
   {
     slug: "echap-ombre",
     name: "Échap aluminium « Ombre »",
+    universe: "lol",
     category: "touches-uniques",
-    region: "ionia",
-    champion: "Zed",
+    collection: "ionia",
+    figure: "Zed",
     tagline: "Usinée dans la masse, anodisée noir, un shuriken rouge en son centre.",
     description: [
       "L’Échap « Ombre » est usinée dans un bloc d’aluminium, puis anodisée noir mat. Un shuriken gravé et rempli de rouge rappelle Zed, le maître des ombres.",
@@ -266,73 +337,302 @@ export const PRODUCTS: readonly Product[] = [
     includes: ["1 touche Échap 1U en aluminium", "Pochette de protection"],
     art: { kind: "keycap", colors: ["#1C1E25", "#E0303A", "#E0303A"], motif: "blade" }
   },
+  // League of Legends : tableaux
   {
-    slug: "extracteur-hextech",
-    name: "Extracteur « Clé hextech »",
-    category: "accessoires",
-    region: "piltover",
-    champion: "Ezreal",
-    tagline: "Retirez une touche sans la rayer, comme on ouvre un coffre.",
+    slug: "tableau-renarde-neuf-queues",
+    name: "Tableau « La renarde à neuf queues »",
+    universe: "lol",
+    category: "tableaux",
+    collection: "ionia",
+    figure: "Ahri",
+    tagline: "Ahri et ses orbes bleus, sur une toile tendue de 90 × 53 cm.",
     description: [
-      "L’extracteur « Clé hextech » se glisse sous la touche et la dégage à la verticale, sans marquer les bords. Sa poignée bleue et laiton rappelle les clés des coffres hextech, et l’esprit aventurier d’Ezreal.",
-      "Il tient dans la main, se range dans un tiroir et dure des années."
+      "Le tableau « La renarde à neuf queues » reproduit l’illustration d’Ahri, la renarde d’Ionia, sur une toile de coton tendue sur châssis. Les bleus de ses orbes et le rouge de sa tenue gardent toute leur profondeur.",
+      "Il arrive prêt à accrocher, avec ses crochets et ses chevilles."
     ],
-    priceCents: 1200,
-    material: "Fil d’acier, poignée en aluminium",
-    compatibility: "Touches à tige MX, tous profils.",
-    includes: ["1 extracteur à fil d’acier"],
-    art: { kind: "tool", colors: ["#2F5B8C", "#C8AA6E", "#4FC3F7"], accent: true }
+    priceCents: 8900,
+    badge: "Nouveau",
+    material: CANVAS,
+    layout: "90 × 53 cm, paysage",
+    compatibility: CANVAS_HANGING,
+    includes: CANVAS_INCLUDES,
+    art: { kind: "tableau", colors: ["#1B1E24", "#C8AA6E", "#B565F0"], label: "Toile 90 × 53 cm" },
+    featured: true
   },
   {
-    slug: "tapis-givre-eternel",
-    name: "Tapis de bureau « Givre éternel »",
-    category: "accessoires",
-    region: "freljord",
-    champion: "Ashe",
-    tagline: "90 × 40 cm de glace et de neige, pour viser juste.",
+    slug: "tableau-chaos-zaun",
+    name: "Tableau « Chaos à Zaun »",
+    universe: "lol",
+    category: "tableaux",
+    collection: "zaun",
+    figure: "Jinx",
+    tagline: "Jinx sur plaque métal 60 × 35 cm : couleurs éclatantes, aucun clou nécessaire.",
     description: [
-      "Le tapis « Givre éternel » s’inspire d’Ashe et des plaines gelées du Freljord. Ses 90 × 40 cm accueillent clavier et souris, sur une surface micro-tissée qui glisse sans à-coups.",
-      "La base en caoutchouc de 4 mm ne bouge pas, et les bords cousus ne s’effilochent pas."
+      "Le tableau « Chaos à Zaun » imprime l’illustration de Jinx sur une plaque d’aluminium. Le métal fait ressortir le bleu de ses tresses et le rose de ses explosions.",
+      "La fixation magnétique se colle au mur sans perçage, et la plaque se change en un geste."
+    ],
+    priceCents: 6900,
+    material: METAL,
+    layout: "60 × 35 cm, paysage",
+    compatibility: METAL_HANGING,
+    includes: METAL_INCLUDES,
+    art: { kind: "tableau", colors: ["#A9B0B8", "#C8AA6E", "#FF4FB4"], label: "Plaque métal 60 × 35 cm" }
+  },
+  {
+    slug: "tableau-geolier",
+    name: "Tableau « Le geôlier »",
+    universe: "lol",
+    category: "tableaux",
+    collection: "iles-obscures",
+    figure: "Thresh",
+    tagline: "Thresh et sa lanterne, sur une grande toile de 90 × 53 cm.",
+    description: [
+      "Le tableau « Le geôlier » reproduit l’illustration de Thresh, le gardien des Îles obscures, sur une toile de coton tendue sur châssis. Les verts spectraux restent lumineux, même dans une pièce sombre.",
+      "Il arrive prêt à accrocher, avec ses crochets et ses chevilles."
+    ],
+    priceCents: 8900,
+    material: CANVAS,
+    layout: "90 × 53 cm, paysage",
+    compatibility: CANVAS_HANGING,
+    includes: CANVAS_INCLUDES,
+    art: { kind: "tableau", colors: ["#1B1E24", "#C8AA6E", "#2EE6A6"], label: "Toile 90 × 53 cm" }
+  },
+  {
+    slug: "tableau-dame-lumiere",
+    name: "Tableau « La dame de lumière »",
+    universe: "lol",
+    category: "tableaux",
+    collection: "demacia",
+    figure: "Lux",
+    tagline: "Lux sur une toile de 60 × 35 cm, pour un coin bureau lumineux.",
+    description: [
+      "Le tableau « La dame de lumière » reproduit l’illustration de Lux, la mage de Demacia, sur une toile de coton tendue sur châssis.",
+      "Son format de 60 × 35 cm trouve sa place au-dessus d’un bureau, juste derrière l’écran."
+    ],
+    priceCents: 5900,
+    material: CANVAS,
+    layout: "60 × 35 cm, paysage",
+    compatibility: CANVAS_HANGING,
+    includes: CANVAS_INCLUDES,
+    art: { kind: "tableau", colors: ["#1B1E24", "#C8AA6E", "#5FB8F2"], label: "Toile 60 × 35 cm" }
+  },
+  {
+    slug: "tableau-epeiste-errant",
+    name: "Tableau « L’épéiste errant »",
+    universe: "lol",
+    category: "tableaux",
+    collection: "ionia",
+    figure: "Yasuo",
+    tagline: "Yasuo sur plaque métal 60 × 35 cm, le vent en plus.",
+    description: [
+      "Le tableau « L’épéiste errant » imprime l’illustration de Yasuo sur une plaque d’aluminium. Le métal donne de l’éclat à l’acier de sa lame.",
+      "La fixation magnétique se colle au mur sans perçage."
+    ],
+    priceCents: 6900,
+    material: METAL,
+    layout: "60 × 35 cm, paysage",
+    compatibility: METAL_HANGING,
+    includes: METAL_INCLUDES,
+    art: { kind: "tableau", colors: ["#A9B0B8", "#C8AA6E", "#C23B47"], label: "Plaque métal 60 × 35 cm" }
+  },
+  // Valorant : jeux de touches
+  {
+    slug: "set-vent-arriere",
+    name: "Set Vent arrière",
+    universe: "valorant",
+    category: "sets",
+    collection: "duellistes",
+    figure: "Jett",
+    scene: "Breeze",
+    tagline: "Blanc nuage et bleu glacier, pour filer plus vite que l’adversaire.",
+    description: [
+      "Le Set Vent arrière s’inspire de Jett, la duelliste coréenne qui se joue du vent. Alphas blanc nuage, modificateurs bleu glacier, légendes bleu nuit injectées en double couche.",
+      "Échap et Entrée prennent le cyan de ses dagues. Le profil Cherry, bas et régulier, suit les doigts rapides."
+    ],
+    priceCents: 9900,
+    badge: "Nouveau",
+    material: "PBT double-shot, 1,5 mm",
+    profile: "Cherry",
+    layout: "ISO-FR (AZERTY), 129 touches",
+    compatibility: MX,
+    includes: SET_INCLUDES,
+    art: { kind: "set", colors: ["#F2F6F8", "#1D3B57", "#6FE3F5"], mods: "#9CC6DC", accent: true },
+    featured: true
+  },
+  {
+    slug: "set-imperatrice",
+    name: "Set Impératrice",
+    universe: "valorant",
+    category: "sets",
+    collection: "duellistes",
+    figure: "Reyna",
+    scene: "Split",
+    tagline: "Violet profond et magenta, pour régner sur chaque duel.",
+    description: [
+      "Le Set Impératrice s’inspire de Reyna, la duelliste mexicaine qui se nourrit de ses victoires. Alphas violet profond, modificateurs prune, légendes rose orchidée.",
+      "Le profil SA, haut et sculpté, donne une frappe sonore. Tirage limité à 500 exemplaires, numérotés sous la barre d’espace."
+    ],
+    priceCents: 11900,
+    badge: "Édition limitée",
+    material: "ABS double-shot, 1,5 mm",
+    profile: "SA",
+    layout: "ISO-FR (AZERTY), 129 touches",
+    compatibility: MX,
+    includes: SET_INCLUDES,
+    art: { kind: "set", colors: ["#2A1638", "#F3B8F0", "#E04FD6"], mods: "#4A2160", accent: true },
+    featured: true
+  },
+  {
+    slug: "set-mains-brulantes",
+    name: "Set Mains brûlantes",
+    universe: "valorant",
+    category: "sets",
+    collection: "duellistes",
+    figure: "Phoenix",
+    scene: "Bind",
+    tagline: "Orange braise et noir de suie : de quoi faire chauffer le clavier.",
+    description: [
+      "Le Set Mains brûlantes s’inspire de Phoenix, le duelliste londonien qui manie le feu. Alphas noir de suie, modificateurs anthracite, légendes orange braise.",
+      "Échap et Entrée flamboient en orange. Le profil OEM convient à la plupart des claviers du commerce."
+    ],
+    priceCents: 8900,
+    material: "PBT double-shot, 1,5 mm",
+    profile: "OEM",
+    layout: "ISO-FR (AZERTY), 129 touches",
+    compatibility: MX,
+    includes: SET_INCLUDES,
+    art: { kind: "set", colors: ["#1E1C1B", "#FF8A3D", "#FF7A2F"], mods: "#3A3532", accent: true }
+  },
+  {
+    slug: "set-jade",
+    name: "Set Jade",
+    universe: "valorant",
+    category: "sets",
+    collection: "sentinelles",
+    figure: "Sage",
+    scene: "Haven",
+    tagline: "Jade et blanc porcelaine, pour une frappe apaisée.",
+    description: [
+      "Le Set Jade s’inspire de Sage, la sentinelle chinoise qui soigne et protège. Alphas blanc porcelaine, modificateurs jade, légendes vert profond.",
+      "Échap et Entrée brillent d’un jade lumineux. Le profil XDA, plat et uniforme, permet de réorganiser son clavier sans perdre ses repères."
+    ],
+    priceCents: 9500,
+    material: "PBT sublimation (dye-sub), 1,4 mm",
+    profile: "XDA",
+    layout: "ISO-FR (AZERTY), 129 touches",
+    compatibility: MX,
+    includes: SET_INCLUDES,
+    art: { kind: "set", colors: ["#F1F4EF", "#1F5148", "#3FD9B0"], mods: "#A7D8C6", accent: true }
+  },
+  {
+    slug: "set-paranoia",
+    name: "Set Paranoïa",
+    universe: "valorant",
+    category: "sets",
+    collection: "controleurs",
+    figure: "Omen",
+    scene: "Abyss",
+    tagline: "Indigo et violet d’ombre : le clavier qui sème le doute.",
+    description: [
+      "Le Set Paranoïa s’inspire d’Omen, le contrôleur qui se déplace dans l’ombre. Alphas indigo, modificateurs noir bleuté, légendes lavande.",
+      "Le profil MT3, très creusé, donne un toucher marqué pour jouer à l’aveugle."
+    ],
+    priceCents: 10900,
+    material: "ABS double-shot, 1,5 mm",
+    profile: "MT3",
+    layout: "ISO-FR (AZERTY), 129 touches",
+    compatibility: MX,
+    includes: SET_INCLUDES,
+    art: { kind: "set", colors: ["#1B1838", "#B9A8FF", "#7B5CFF"], mods: "#111024", accent: true },
+    featured: true
+  },
+  {
+    slug: "set-venin",
+    name: "Set Venin",
+    universe: "valorant",
+    category: "sets",
+    collection: "controleurs",
+    figure: "Viper",
+    scene: "Lotus",
+    tagline: "Noir mat et vert toxique, à manier avec précaution.",
+    description: [
+      "Le Set Venin s’inspire de Viper, la chimiste américaine qui empoisonne le terrain. Alphas noir mat, modificateurs vert sombre, légendes vert toxique.",
+      "Échap et Entrée virent au vert acide. Le profil Cherry, bas et régulier, reste discret au quotidien."
+    ],
+    priceCents: 8900,
+    material: "PBT double-shot, 1,5 mm",
+    profile: "Cherry",
+    layout: "ISO-FR (AZERTY), 129 touches",
+    compatibility: MX,
+    includes: SET_INCLUDES,
+    art: { kind: "set", colors: ["#151A16", "#6BFF8E", "#3EE86F"], mods: "#1F3A2A", accent: true }
+  },
+  // Valorant : touches uniques
+  {
+    slug: "echap-spike",
+    name: "Échap « Spike »",
+    universe: "valorant",
+    category: "touches-uniques",
+    collection: "duellistes",
+    figure: "Raze",
+    scene: "Fracture",
+    tagline: "Le Spike en résine, cœur rouge allumé, coulé à la main.",
+    description: [
+      "L’Échap « Spike » reproduit la bombe de Valorant dans une résine coulée à la main, avec un cœur rouge qui semble prêt à exploser. Un clin d’œil à Raze, la duelliste brésilienne qui adore les explosions.",
+      "Chaque pièce est unique : les petites variations de teinte sont normales. Tirage limité, numéroté sous la touche."
     ],
     priceCents: 3900,
-    material: "Tissu micro-tissé, base caoutchouc 4 mm",
-    compatibility: "Tous claviers et souris, format 90 × 40 cm.",
-    includes: ["1 tapis 90 × 40 cm"],
-    art: { kind: "mat", colors: ["#CFE6F2", "#1C3553", "#7FD3F7"], label: "90 × 40 cm" }
+    badge: "Édition limitée",
+    material: "Résine coulée à la main",
+    profile: "Cherry",
+    layout: "Touche 1U (Échap)",
+    compatibility: MX,
+    includes: ["1 touche Échap 1U", "Pochette de protection"],
+    art: { kind: "keycap", colors: ["#2A2F36", "#ECE8E1", "#FF4655"], motif: "spike" },
+    featured: true
   },
   {
-    slug: "cable-zaun",
-    name: "Câble USB-C spiralé « Zaun »",
-    category: "accessoires",
-    region: "zaun",
-    champion: "Viktor",
-    tagline: "1,5 m de câble spiralé vert chimique, connecteur aviateur cuivré.",
+    slug: "entree-recon",
+    name: "Entrée ISO « Recon »",
+    universe: "valorant",
+    category: "touches-uniques",
+    collection: "initiateurs",
+    figure: "Sova",
+    scene: "Icebox",
+    tagline: "Une flèche de reconnaissance gravée dans une Entrée bleu arctique.",
     description: [
-      "Le câble « Zaun » relie le clavier à l’ordinateur en USB-C. Sa gaine vert chimique et son connecteur cuivré évoquent les laboratoires de Viktor.",
-      "Le connecteur aviateur à 5 broches se visse et se détache d’un quart de tour. Longueur : 1,5 m une fois tendu."
+      "L’Entrée ISO « Recon » reprend la forme en L des claviers français. Une flèche de reconnaissance et son onde sonar, inspirées de Sova, l’initiateur russe, sont gravées puis remplies de bleu.",
+      "Elle se pose à la place de l’Entrée d’origine, sans modification du clavier."
     ],
-    priceCents: 3200,
-    material: "Gaine textile, connecteur aviateur couleur cuivre",
-    compatibility: "Claviers dotés d’une prise aviateur 5 broches, ordinateurs USB-C.",
-    includes: ["1 câble USB-C spiralé 1,5 m"],
-    art: { kind: "cable", colors: ["#72CF4F", "#B87333", "#9BFF5C"], accent: true }
+    priceCents: 3600,
+    badge: "Nouveau",
+    material: "Résine coulée, gravure remplie à la main",
+    profile: "OEM",
+    layout: "Entrée ISO-FR (AZERTY)",
+    compatibility: MX,
+    includes: ["1 touche Entrée ISO", "Pochette de protection"],
+    art: { kind: "keycap", colors: ["#22344F", "#ECE8E1", "#5CC8FF"], motif: "arrow" }
   },
   {
-    slug: "kit-alchimiste",
-    name: "Kit de lubrification « Alchimiste »",
-    category: "accessoires",
-    region: "zaun",
-    champion: "Singed",
-    tagline: "Des switches plus doux, sans traîner de nuage toxique derrière vous.",
+    slug: "espace-protocole",
+    name: "Barre d’espace « Protocole »",
+    universe: "valorant",
+    category: "touches-uniques",
+    collection: "controleurs",
+    figure: "Brimstone",
+    scene: "Ascent",
+    tagline: "Rouge protocole et chevrons blancs, pour mener l’équipe.",
     description: [
-      "Le kit « Alchimiste » contient de quoi lubrifier les ressorts et les tiges de vos switches. Comptez une heure pour un clavier complet, aucune fiole verte n’est nécessaire.",
-      "Un clin d’œil à Singed, le chimiste de Zaun. Une notice illustrée en français détaille chaque étape."
+      "La barre d’espace « Protocole » mesure 6,25U. Rouge vif, marquée de chevrons blancs, elle rappelle les insignes de Brimstone, le chef du protocole Valorant.",
+      "Elle est en PBT double-shot : pas de brillance qui s’installe avec le temps."
     ],
-    priceCents: 1900,
-    material: "Pinceau, lubrifiant, pince à ressorts",
-    compatibility: "Switches à tige MX (Cherry MX, Gateron, Kailh).",
-    includes: ["1 pinceau fin", "1 pot de lubrifiant", "1 pince à ressorts", "1 notice en français"],
-    art: { kind: "tool", colors: ["#3B4A2A", "#C8AA6E", "#9BFF5C"], motif: "vial" }
+    priceCents: 2900,
+    material: "PBT double-shot, 1,5 mm",
+    profile: "Cherry",
+    layout: "Barre d’espace 6,25U",
+    compatibility: MX,
+    includes: ["1 barre d’espace 6,25U"],
+    art: { kind: "spacebar", colors: ["#D83A48", "#ECE8E1", "#FF4655"], motif: "chevron" }
   }
 ];
 
@@ -340,10 +640,20 @@ export function getProduct(slug: string): Product | undefined {
   return PRODUCTS.find((product) => product.slug === slug);
 }
 
-export function getRegion(id: RegionId): Region {
-  const region = REGIONS.find((item) => item.id === id);
-  if (!region) throw new Error(`Région inconnue : ${id}`);
-  return region;
+export function getUniverse(id: Universe): UniverseInfo {
+  const universe = UNIVERSES.find((item) => item.id === id);
+  if (!universe) throw new Error(`Univers inconnu : ${id}`);
+  return universe;
+}
+
+export function getCollection(id: CollectionId): Collection {
+  const collection = COLLECTIONS.find((item) => item.id === id);
+  if (!collection) throw new Error(`Collection inconnue : ${id}`);
+  return collection;
+}
+
+export function productsOf(universe: Universe): readonly Product[] {
+  return PRODUCTS.filter((product) => product.universe === universe);
 }
 
 const priceFormatter = new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR" });

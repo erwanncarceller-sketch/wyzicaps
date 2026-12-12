@@ -9,15 +9,27 @@
     "surface": "#0E1A2B",
     "text": "#F0E6D2",
     "muted": "#B8B3A8",
-    "primary": "#C8AA6E",
+    "primary": "#F0E6D2",
     "primaryContrast": "#070B14",
-    "border": "#4B4334",
-    "accent": "#0AC8B9",
+    "border": "#313236",
+    "accent": "#F0E6D2",
     "accentContrast": "#070B14"
+  },
+  "universes": {
+    "lol": {
+      "primary": "#C8AA6E",
+      "accent": "#0AC8B9",
+      "display": "var(--font-cinzel), 'Trajan Pro', Georgia, serif"
+    },
+    "valorant": {
+      "primary": "#ECE8E1",
+      "accent": "#FF4655",
+      "display": "var(--font-teko), 'Bahnschrift', 'Arial Narrow', sans-serif"
+    }
   },
   "typography": {
     "sans": "system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
-    "display": "var(--font-cinzel), 'Trajan Pro', Georgia, serif",
+    "display": "'Segoe UI Variable Display', 'Segoe UI', 'Avenir Next', 'Helvetica Neue', system-ui, sans-serif",
     "mono": "ui-monospace, 'Cascadia Code', 'SF Mono', Consolas, monospace"
   },
   "shape": {

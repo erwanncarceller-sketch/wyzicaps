@@ -2,11 +2,13 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 
-/** Les cinq couleurs de la charte. */
-const HEX = { abysse: "#070B14", nuit: "#0E1A2B", parchemin: "#F0E6D2", or: "#C8AA6E", rune: "#0AC8B9" };
-/** Dérivés documentés dans docs/BRAND.md : Parchemin atténué (75 % sur Nuit) et filet d'Or (35 % sur Abysse). */
-const DERIVED = { attenue: "#B8B3A8", filet: "#4B4334" };
-const ALL = { ...HEX, ...DERIVED };
+/** Socle WyziCaps (3 couleurs) et leurs dérivés. */
+const SOCLE = { abysse: "#070B14", nuit: "#0E1A2B", parchemin: "#F0E6D2" };
+const DERIVED = { attenue: "#B8B3A8", filet: "#313236" };
+/** Deux couleurs par univers. */
+const LOL = { or: "#C8AA6E", rune: "#0AC8B9" };
+const VALORANT = { rouge: "#FF4655", os: "#ECE8E1" };
+const ALL = { ...SOCLE, ...DERIVED, ...LOL, ...VALORANT };
 
 function luminance(hex) {
   const channels = [1, 3, 5].map((index) => {
@@ -26,15 +28,15 @@ function mix(a, b, amount) {
   return `#${[1, 3, 5].map((index) => Math.round(channel(a, index) + (channel(b, index) - channel(a, index)) * amount).toString(16).padStart(2, "0")).join("").toUpperCase()}`;
 }
 
-async function rootTokens() {
-  const css = await readFile("app/globals.css", "utf8");
-  const block = css.match(/\/\* theme:start \*\/([\s\S]*?)\/\* theme:end \*\//)?.[1] ?? "";
+function tokens(block) {
   return Object.fromEntries([...block.matchAll(/--([a-z-]+):\s*([^;]+);/g)].map((match) => [match[1], match[2].trim()]));
 }
 
-test("branding.json et le bloc theme de globals.css portent les mêmes couleurs", async () => {
-  const branding = JSON.parse(await readFile("branding.json", "utf8"));
-  const tokens = await rootTokens();
+const css = await readFile("app/globals.css", "utf8");
+const branding = JSON.parse(await readFile("branding.json", "utf8"));
+
+test("branding.json et le bloc theme de globals.css portent les mêmes valeurs du socle", () => {
+  const root = tokens(css.match(/\/\* theme:start \*\/([\s\S]*?)\/\* theme:end \*\//)?.[1] ?? "");
   const map = {
     background: "background",
     surface: "surface",
@@ -47,49 +49,68 @@ test("branding.json et le bloc theme de globals.css portent les mêmes couleurs"
     accentContrast: "accent-contrast"
   };
   for (const [key, token] of Object.entries(map)) {
-    assert.equal(tokens[token]?.toLowerCase(), branding.colors[key].toLowerCase(), `${key} / --${token}`);
+    assert.equal(root[token]?.toLowerCase(), branding.colors[key].toLowerCase(), `${key} / --${token}`);
   }
   assert.equal(branding.theme, "wyzicaps");
   for (const font of ["sans", "display", "mono"]) {
-    assert.equal(tokens[`font-${font}`], branding.typography[font], `police ${font}`);
+    assert.equal(root[`font-${font}`], branding.typography[font], `police ${font}`);
   }
-  const used = new Set(Object.values(branding.colors).map((value) => value.toUpperCase()));
-  for (const value of used) assert.ok(Object.values(ALL).includes(value), `${value} n'appartient ni à la palette ni à ses dérivés`);
+  for (const value of Object.values(branding.colors)) {
+    assert.ok(Object.values({ ...SOCLE, ...DERIVED }).includes(value.toUpperCase()), `${value} n'appartient pas au socle`);
+  }
 });
 
-test("les dérivés sont bien calculés depuis la palette", () => {
-  assert.equal(mix(HEX.parchemin, HEX.nuit, 0.25), DERIVED.attenue);
-  assert.equal(mix(HEX.or, HEX.abysse, 0.65), DERIVED.filet);
+test("chaque univers déclare ses deux couleurs et sa police, identiques dans branding.json et globals.css", () => {
+  const expected = { lol: LOL, valorant: VALORANT };
+  for (const [universe, palette] of Object.entries(expected)) {
+    const block = css.match(new RegExp(`\\[data-universe="${universe}"\\]\\s*\\{([^}]*)\\}`))?.[1];
+    assert.ok(block, `bloc [data-universe="${universe}"] absent`);
+    const values = tokens(block);
+    const declared = branding.universes[universe];
+    assert.equal(values.primary.toUpperCase(), declared.primary.toUpperCase(), `${universe} primary`);
+    assert.equal(values.accent.toUpperCase(), declared.accent.toUpperCase(), `${universe} accent`);
+    assert.equal(values.display, declared.display, `${universe} police`);
+    assert.deepEqual([declared.primary, declared.accent].map((hex) => hex.toUpperCase()).sort(), Object.values(palette).sort());
+  }
+});
+
+test("les dérivés sont bien calculés depuis le socle", () => {
+  assert.equal(mix(SOCLE.parchemin, SOCLE.nuit, 0.25), DERIVED.attenue);
+  assert.equal(mix(SOCLE.abysse, SOCLE.parchemin, 0.18), DERIVED.filet);
 });
 
 test("les paires texte/fond utilisées respectent le contraste WCAG", () => {
-  const text = [
+  const pairs = [
     ["parchemin", "abysse"],
     ["parchemin", "nuit"],
     ["attenue", "abysse"],
     ["attenue", "nuit"],
+    ["abysse", "parchemin"],
     ["or", "abysse"],
     ["or", "nuit"],
     ["rune", "abysse"],
     ["rune", "nuit"],
     ["abysse", "or"],
-    ["abysse", "rune"]
+    ["abysse", "rune"],
+    ["os", "abysse"],
+    ["os", "nuit"],
+    ["rouge", "abysse"],
+    ["rouge", "nuit"],
+    ["abysse", "rouge"],
+    ["abysse", "os"]
   ];
-  for (const [fg, bg] of text) {
+  for (const [fg, bg] of pairs) {
     assert.ok(ratio(ALL[fg], ALL[bg]) >= 4.5, `${fg}/${bg} = ${ratio(ALL[fg], ALL[bg]).toFixed(2)}`);
   }
-  assert.ok(ratio(HEX.or, HEX.nuit) >= 3, "bordures de champs Or sur Nuit");
-  assert.ok(ratio(HEX.rune, HEX.nuit) >= 3, "anneau de focus Rune sur Nuit");
-  assert.ok(ratio(DERIVED.filet, HEX.abysse) < 3, "le filet d'Or reste décoratif, jamais porteur de sens");
+  assert.ok(ratio(DERIVED.filet, SOCLE.abysse) < 3, "le filet reste décoratif, jamais porteur de sens");
 });
 
-test("docs/BRAND.md cite les 5 couleurs, la typographie, le ton et les règles Riot Games", async () => {
+test("docs/BRAND.md documente le socle, les deux univers, les polices, le ton et Riot Games", async () => {
   const doc = await readFile("docs/BRAND.md", "utf8");
   for (const hex of Object.values(ALL)) {
     assert.ok(doc.toUpperCase().includes(hex), `${hex} absent de docs/BRAND.md`);
   }
-  assert.match(doc, /Typographie/);
-  assert.match(doc, /Cinzel/);
-  assert.match(doc, /Ton éditorial/);
-  assert.match(doc, /Riot Games/);
+  for (const word of ["Typographie", "Cinzel", "Teko", "Ton éditorial", "Riot Games", "Valorant", "League of Legends"]) {
+    assert.match(doc, new RegExp(word));
+  }
 });

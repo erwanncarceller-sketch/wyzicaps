@@ -4,7 +4,6 @@ import type { Product } from "@/content/products";
 const ABYSS = "#070B14";
 const NIGHT = "#0E1A2B";
 const PARCHMENT = "#F0E6D2";
-const STEEL = "#C9CED6";
 
 export type ArtVariant = "card" | "page" | "caption" | "cart";
 
@@ -16,9 +15,12 @@ type ProductArtProps = {
   bare?: boolean;
   /** Préfixe des identifiants SVG : un même produit peut apparaître plusieurs fois sur une page. */
   variant?: ArtVariant;
+  /** Illustration imprimée sur un tableau (même origine). Sans elle, le tableau montre un dégradé. */
+  image?: string;
 };
 
 type Colors = readonly [string, string, string];
+type Motif = Product["art"]["motif"];
 
 function rgb(hex: string): [number, number, number] {
   const value = parseInt(hex.slice(1), 16);
@@ -155,14 +157,41 @@ function Shuriken({ legend, glowId, base }: { legend: string; glowId: string; ba
   );
 }
 
-function KeycapArt({ colors, motif, glowId }: { colors: Colors; motif?: Product["art"]["motif"]; glowId: string }) {
+/** Le Spike de Valorant : corps hexagonal, trois broches, cœur rouge lumineux. */
+function Spike({ legend, glow, glowId, base }: { legend: string; glow: string; glowId: string; base: string }) {
+  return (
+    <g transform="translate(0 -12)">
+      <path d="M-14 -34 v-12 M0 -34 v-17 M14 -34 v-12" stroke={legend} strokeWidth={4.5} strokeLinecap="round" />
+      <path d="M-24 -34 L24 -34 L34 0 L24 32 L-24 32 L-34 0 Z" fill={shade(base, 0.25)} stroke={legend} strokeWidth={3} strokeLinejoin="round" />
+      <path d="M-16 -26 L16 -26 M-16 24 L16 24" stroke={legend} strokeOpacity={0.45} strokeWidth={2} />
+      <path d="M0 -19 L13 0 L0 19 L-13 0 Z" fill={glow} filter={`url(#${glowId})`} />
+      <path d="M0 -19 L13 0 L0 0 Z" fill={tint(glow, 0.45)} opacity={0.8} />
+    </g>
+  );
+}
+
+/** Flèche de reconnaissance et son onde sonar. */
+function ReconArrow({ legend, glow, glowId }: { legend: string; glow: string; glowId: string }) {
+  return (
+    <g transform="translate(0 -14) rotate(-32)">
+      <circle r={34} fill="none" stroke={glow} strokeOpacity={0.55} strokeWidth={2} strokeDasharray="4 6" />
+      <circle r={20} fill="none" stroke={glow} strokeOpacity={0.85} strokeWidth={2.5} />
+      <path d="M-46 0 H30" stroke={legend} strokeWidth={5} strokeLinecap="round" />
+      <path d="M-46 0 l-9 -9 M-46 0 l-9 9 M-38 0 l-9 -9 M-38 0 l-9 9" stroke={legend} strokeWidth={3.5} strokeLinecap="round" />
+      <path d="M28 -11 L48 0 L28 11 Z" fill={glow} filter={`url(#${glowId})`} />
+    </g>
+  );
+}
+
+function KeycapArt({ colors, motif, glowId }: { colors: Colors; motif?: Motif; glowId: string }) {
   const [key, legend, glow] = colors;
+  const translucent = motif === "poro" || motif === "spike";
   return (
     <g transform="translate(200 154)">
       <ellipse cx={0} cy={86} rx={122} ry={14} fill="#000000" opacity={0.45} />
       <path d="M-112 64 L-86 -70 Q-83 -84 -68 -84 L68 -84 Q83 -84 86 -70 L112 64 Q114 80 98 80 L-98 80 Q-114 80 -112 64 Z" fill={shade(key, 0.4)} />
       <path d="M-104 60 L-80 -66 Q-78 -76 -66 -76 L66 -76 Q78 -76 80 -66 L104 60 Z" fill={shade(key, 0.16)} />
-      <rect x={-72} y={-74} width={144} height={114} rx={18} fill={key} opacity={motif === "poro" ? 0.92 : 1} />
+      <rect x={-72} y={-74} width={144} height={114} rx={18} fill={key} opacity={translucent ? 0.92 : 1} />
       <ellipse cx={0} cy={-17} rx={60} ry={45} fill={shade(key, 0.07)} opacity={0.8} />
       {motif === "poro" ? <Poro /> : null}
       {motif === "hex" ? (
@@ -172,18 +201,25 @@ function KeycapArt({ colors, motif, glowId }: { colors: Colors; motif?: Product[
         </>
       ) : null}
       {motif === "blade" ? <Shuriken legend={legend} glowId={glowId} base={key} /> : null}
-      {!motif ? (
+      {motif === "spike" ? <Spike legend={legend} glow={glow} glowId={glowId} base={key} /> : null}
+      {motif === "arrow" ? (
+        <>
+          <ReconArrow legend={legend} glow={glow} glowId={glowId} />
+          <text x={-56} y={-48} fontSize={16} fontWeight={700} fill={legend}>↵</text>
+        </>
+      ) : null}
+      {!motif || motif === "chevron" ? (
         <text x={0} y={-6} textAnchor="middle" fontSize={30} fontWeight={800} fill={legend}>
           Échap
         </text>
       ) : null}
-      {motif === "poro" ? <rect x={-72} y={-74} width={144} height={114} rx={18} fill={glow} opacity={0.16} /> : null}
+      {translucent ? <rect x={-72} y={-74} width={144} height={114} rx={18} fill={glow} opacity={0.14} /> : null}
       <rect x={-64} y={-68} width={128} height={28} rx={13} fill="#FFFFFF" opacity={0.2} />
     </g>
   );
 }
 
-function SpacebarArt({ colors, glowId }: { colors: Colors; glowId: string }) {
+function SpacebarArt({ colors, motif, glowId }: { colors: Colors; motif?: Motif; glowId: string }) {
   const [key, legend] = colors;
   return (
     <g transform="translate(200 158) rotate(-5)">
@@ -192,8 +228,19 @@ function SpacebarArt({ colors, glowId }: { colors: Colors; glowId: string }) {
       <rect x={-172} y={-46} width={344} height={86} rx={14} fill={shade(key, 0.16)} />
       <rect x={-160} y={-41} width={320} height={66} rx={12} fill={key} />
       <rect x={-152} y={-37} width={304} height={18} rx={8} fill="#FFFFFF" opacity={0.16} />
-      <rect x={-140} y={-10} width={280} height={3} rx={1.5} fill={legend} filter={`url(#${glowId})`} />
-      <path d="M0 -20 L9 -8.5 L0 3 L-9 -8.5 Z" fill={legend} />
+      {motif === "chevron" ? (
+        <g fill="none" stroke={legend} strokeWidth={5} strokeLinecap="square" strokeLinejoin="miter" filter={`url(#${glowId})`}>
+          <path d="M-30 -22 L-14 -8 L-30 6" />
+          <path d="M-8 -22 L8 -8 L-8 6" />
+          <path d="M14 -22 L30 -8 L14 6" />
+          <path d="M-140 -8 H-48 M48 -8 H140" strokeWidth={3} />
+        </g>
+      ) : (
+        <>
+          <rect x={-140} y={-10} width={280} height={3} rx={1.5} fill={legend} filter={`url(#${glowId})`} />
+          <path d="M0 -20 L9 -8.5 L0 3 L-9 -8.5 Z" fill={legend} />
+        </>
+      )}
     </g>
   );
 }
@@ -217,66 +264,28 @@ function NumpadArt({ colors, accent, glowId }: { colors: Colors; accent: boolean
   );
 }
 
-function ToolArt({ colors, accent, motif, glowId }: { colors: Colors; accent: boolean; motif?: Product["art"]["motif"]; glowId: string }) {
-  const [handle, trim, glow] = colors;
-  if (motif === "vial") {
-    return (
-      <g>
-        <g transform="translate(160 156)">
-          <ellipse cx={0} cy={96} rx={78} ry={10} fill="#000000" opacity={0.45} />
-          <path d="M-16 -66 h32 v34 l40 70 q10 22 -12 30 h-88 q-22 -8 -12 -30 l40 -70 Z" fill={tint(handle, 0.12)} opacity={0.55} stroke={tint(handle, 0.5)} strokeWidth={2} />
-          <path d="M-42 20 h84 l14 24 q8 18 -10 24 h-92 q-18 -6 -10 -24 Z" fill={glow} filter={`url(#${glowId})`} />
-          <circle cx={-14} cy={40} r={5} fill={tint(glow, 0.6)} />
-          <circle cx={10} cy={28} r={3.5} fill={tint(glow, 0.6)} />
-          <circle cx={22} cy={48} r={4} fill={tint(glow, 0.6)} />
-          <rect x={-20} y={-82} width={40} height={18} rx={5} fill={trim} />
-          <path d="M-10 -52 v40" stroke="#FFFFFF" strokeOpacity={0.35} strokeWidth={4} strokeLinecap="round" />
-        </g>
-        <g transform="rotate(28 300 150)">
-          <rect x={286} y={60} width={16} height={130} rx={8} fill={trim} />
-          <rect x={284} y={180} width={20} height={22} rx={4} fill={STEEL} />
-          <path d="M286 202 q8 34 8 40 q0 -6 8 -40 Z" fill={tint(glow, 0.2)} />
-        </g>
-      </g>
-    );
-  }
+/** Tableau accroché : ombre portée, cadre (toile sombre ou aluminium), illustration et format. */
+function TableauArt({ colors, label, image, uid, glowId, bare }: { colors: Colors; label?: string; image?: string; uid: string; glowId: string; bare: boolean }) {
+  const [frame, ink, glow] = colors;
+  const metal = isLight(frame);
   return (
-    <g transform="rotate(-16 200 150)">
-      <ellipse cx={210} cy={214} rx={150} ry={12} fill="#000000" opacity={0.4} />
-      <path d="M214 140 C262 92 330 96 350 138" fill="none" stroke={STEEL} strokeWidth={5} strokeLinecap="round" />
-      <path d="M214 160 C262 208 330 204 350 162" fill="none" stroke={STEEL} strokeWidth={5} strokeLinecap="round" />
-      <path d="M350 138 q10 12 0 24" fill="none" stroke={STEEL} strokeWidth={5} strokeLinecap="round" />
-      <rect x={60} y={124} width={156} height={52} rx={26} fill={shade(handle, 0.3)} />
-      <rect x={60} y={124} width={156} height={44} rx={22} fill={handle} />
-      <rect x={74} y={130} width={128} height={12} rx={6} fill="#FFFFFF" opacity={0.18} />
-      <rect x={196} y={118} width={18} height={64} rx={5} fill={trim} />
-      {accent ? <circle cx={108} cy={148} r={10} fill={glow} filter={`url(#${glowId})`} /> : null}
-    </g>
-  );
-}
-
-function MatArt({ colors, label, glowId }: { colors: Colors; label?: string; glowId: string }) {
-  const [mat, ink, glow] = colors;
-  return (
-    <g transform="rotate(-6 200 150)">
-      <rect x={24} y={74} width={352} height={168} rx={16} fill={shade(mat, 0.35)} />
-      <rect x={24} y={70} width={352} height={164} rx={16} fill={mat} />
-      {[
-        "M60 100 l26 26 M86 100 l-26 26 M73 96 v34",
-        "M300 196 l20 20 M320 196 l-20 20 M310 192 v28",
-        "M330 92 l14 14 M344 92 l-14 14"
-      ].map((d) => (
-        <path key={d} d={d} stroke="#FFFFFF" strokeOpacity={0.65} strokeWidth={2} strokeLinecap="round" />
-      ))}
-      <rect x={34} y={80} width={332} height={144} rx={10} fill="none" stroke={ink} strokeOpacity={0.4} strokeWidth={1.5} strokeDasharray="5 6" />
-      <rect x={96} y={116} width={176} height={74} rx={9} fill={ink} />
-      {Array.from({ length: 4 }, (_, row) => (
-        <path key={row} d={`M108 ${132 + row * 15} H260`} stroke={glow} strokeOpacity={0.5} strokeWidth={8} strokeDasharray="10 4" />
-      ))}
-      <rect x={298} y={126} width={36} height={54} rx={17} fill={ink} />
-      <path d="M316 132 v12" stroke={glow} strokeWidth={3} strokeLinecap="round" filter={`url(#${glowId})`} />
+    <g>
+      {bare ? null : <ellipse cx={200} cy={58} rx={150} ry={70} fill={glow} opacity={0.12} filter={`url(#${glowId})`} />}
+      <rect x={66} y={62} width={278} height={170} rx={3} fill="#000000" opacity={0.5} filter={`url(#${glowId})`} />
+      <rect x={56} y={50} width={288} height={176} rx={metal ? 3 : 2} fill={frame} />
+      {metal ? null : <rect x={338} y={52} width={6} height={174} fill={shade(frame, 0.5)} />}
+      {image ? (
+        <image href={image} x={62} y={56} width={276} height={164} preserveAspectRatio="xMidYMid slice" />
+      ) : (
+        <>
+          <rect x={62} y={56} width={276} height={164} fill={`url(#${uid}-print)`} />
+          <path d="M200 98 L224 138 L200 178 L176 138 Z" fill="none" stroke={ink} strokeWidth={3} />
+          <path d="M200 116 L213 138 L200 160 L187 138 Z" fill={glow} filter={`url(#${glowId})`} />
+        </>
+      )}
+      {metal ? <rect x={62} y={56} width={276} height={164} fill={`url(#${uid}-gloss)`} /> : null}
       {label ? (
-        <text x={44} y={222} fontSize={12} fontWeight={700} fill={ink} className="product-art__mono">
+        <text x={200} y={258} textAnchor="middle" fontSize={10} fontWeight={700} fill={ink} className="product-art__mono">
           {label}
         </text>
       ) : null}
@@ -284,45 +293,24 @@ function MatArt({ colors, label, glowId }: { colors: Colors; label?: string; glo
   );
 }
 
-function CableArt({ colors, accent, glowId }: { colors: Colors; accent: boolean; glowId: string }) {
-  const [wire, copper, glow] = colors;
-  const coil = "M66 160 H104 C104 116 146 116 146 160 C146 204 188 204 188 160 C188 116 230 116 230 160 C230 204 272 204 272 160 H326";
-  return (
-    <g transform="rotate(-6 200 150)">
-      <path d={coil} fill="none" stroke={shade(wire, 0.35)} strokeWidth={12} strokeLinecap="round" />
-      <path d={coil} fill="none" stroke={wire} strokeWidth={8} strokeLinecap="round" />
-      <path d={coil} fill="none" stroke="#FFFFFF" strokeOpacity={0.3} strokeWidth={2} strokeLinecap="round" transform="translate(0 -2)" />
-      <rect x={24} y={138} width={46} height={44} rx={9} fill={copper} />
-      <rect x={30} y={144} width={8} height={32} rx={3} fill={shade(copper, 0.3)} />
-      <rect x={44} y={144} width={8} height={32} rx={3} fill={shade(copper, 0.3)} />
-      <rect x={322} y={146} width={50} height={28} rx={8} fill={shade(copper, 0.25)} />
-      <rect x={368} y={152} width={14} height={16} rx={4} fill={STEEL} />
-      {accent ? <circle cx={60} cy={160} r={5} fill={glow} filter={`url(#${glowId})`} /> : null}
-    </g>
-  );
-}
-
-function renderArt(product: ProductArtProps["product"], glowId: string): ReactNode {
+function renderArt(product: ProductArtProps["product"], uid: string, image: string | undefined, bare: boolean): ReactNode {
   const { kind, colors, accent = false, motif, label } = product.art;
+  const glowId = `${uid}-glow`;
   switch (kind) {
     case "set":
       return <SetArt colors={colors} mods={product.art.mods ?? mix(colors[0], colors[1], 0.32)} accent={accent} glowId={glowId} />;
     case "keycap":
       return <KeycapArt colors={colors} motif={motif} glowId={glowId} />;
     case "spacebar":
-      return <SpacebarArt colors={colors} glowId={glowId} />;
+      return <SpacebarArt colors={colors} motif={motif} glowId={glowId} />;
     case "numpad":
       return <NumpadArt colors={colors} accent={accent === true} glowId={glowId} />;
-    case "tool":
-      return <ToolArt colors={colors} accent={accent === true} motif={motif} glowId={glowId} />;
-    case "mat":
-      return <MatArt colors={colors} label={label} glowId={glowId} />;
-    case "cable":
-      return <CableArt colors={colors} accent={accent === true} glowId={glowId} />;
+    case "tableau":
+      return <TableauArt colors={colors} label={label} image={image} uid={uid} glowId={glowId} bare={bare} />;
   }
 }
 
-export function ProductArt({ product, decorative = false, bare = false, variant = "card" }: ProductArtProps) {
+export function ProductArt({ product, decorative = false, bare = false, variant = "card", image }: ProductArtProps) {
   const uid = `${product.slug}-${variant}`;
   const glow = product.art.colors[2];
   const a11y = decorative
@@ -345,6 +333,19 @@ export function ProductArt({ product, decorative = false, bare = false, variant 
             <stop offset="1" stopColor={ABYSS} />
           </radialGradient>
         )}
+        {product.art.kind === "tableau" ? (
+          <>
+            <linearGradient id={`${uid}-print`} x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stopColor={mix(NIGHT, glow, 0.55)} />
+              <stop offset="1" stopColor={ABYSS} />
+            </linearGradient>
+            <linearGradient id={`${uid}-gloss`} x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stopColor="#FFFFFF" stopOpacity={0.22} />
+              <stop offset="0.45" stopColor="#FFFFFF" stopOpacity={0} />
+              <stop offset="1" stopColor="#FFFFFF" stopOpacity={0.06} />
+            </linearGradient>
+          </>
+        ) : null}
       </defs>
       {bare ? null : (
         <>
@@ -352,7 +353,7 @@ export function ProductArt({ product, decorative = false, bare = false, variant 
           <circle cx={200} cy={150} r={126} fill="none" stroke={glow} strokeOpacity={0.22} strokeWidth={1.5} strokeDasharray="2 9" />
         </>
       )}
-      {renderArt(product, `${uid}-glow`)}
+      {renderArt(product, uid, image, bare)}
     </svg>
   );
 }

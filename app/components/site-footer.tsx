@@ -37,8 +37,8 @@ export function SiteFooter() {
         <div className="site-footer__legal">
           <p className="site-footer__copy">© {new Date().getFullYear()} {SITE.name}</p>
           <p className="site-footer__riot">
-            {SITE.name} est un projet de fan, ni affilié à Riot Games ni approuvé par Riot Games. League of Legends, ses champions et ses
-            régions sont des marques de Riot Games, Inc.
+            {SITE.name} est un projet de fan, ni affilié à Riot Games ni approuvé par Riot Games. League of Legends, Valorant, leurs
+            personnages, leurs lieux et leurs illustrations sont des marques et des œuvres de Riot Games, Inc.
             {FAN_ART_ENABLED
               ? ` ${SITE.name} a été créé dans le cadre de la politique « Legal Jibber Jabber » de Riot Games, à l’aide de ressources appartenant à Riot Games. Riot Games ne cautionne ni ne sponsorise ce projet.`
               : ""}

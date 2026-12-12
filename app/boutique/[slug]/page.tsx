@@ -6,8 +6,8 @@ import { AddToCartButton } from "@/app/components/cart/add-to-cart-button";
 import { ProductArt } from "@/app/components/shop/product-art";
 import { ProductCard } from "@/app/components/shop/product-card";
 import { SiteHeader } from "@/app/components/site-header";
-import { cssImage, getFanArt } from "@/app/lib/fan-art";
-import { CATEGORIES, PRODUCTS, SHIPPING, formatPrice, getProduct, getRegion } from "@/content/products";
+import { cssImage, getProductVisual, visualCredit } from "@/app/lib/fan-art";
+import { CATEGORIES, PRODUCTS, SHIPPING, formatPrice, getCollection, getProduct, getUniverse, type Product } from "@/content/products";
 import { SITE } from "@/content/site";
 
 export const dynamicParams = false;
@@ -31,42 +31,66 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   };
 }
 
-export default async function ProductPage({ params }: { params: Promise<Params> }) {
-  const { slug } = await params;
-  const product = getProduct(slug);
-  if (!product) notFound();
-  const category = CATEGORIES.find((item) => item.id === product.category);
-  const region = getRegion(product.region);
-  const art = getFanArt(product.champion);
-  const sameRegion = PRODUCTS.filter((item) => item.region === product.region && item.slug !== product.slug);
-  const sameCategory = PRODUCTS.filter((item) => item.category === product.category && item.slug !== product.slug && item.region !== product.region);
-  const related = [...sameRegion, ...sameCategory].slice(0, 3);
-  const specs: [string, string][] = [
-    ["Inspiration", `${product.champion} · ${region.name}`],
+function specsOf(product: Product): [string, string][] {
+  const universe = getUniverse(product.universe);
+  const inspiration: [string, string] = [universe.figureLabel, `${product.figure} · ${getCollection(product.collection).name}`];
+  if (product.category === "tableaux") {
+    return [inspiration, ["Support", product.material], ...(product.layout ? ([["Format", product.layout]] as [string, string][]) : []), ["Accrochage", product.compatibility]];
+  }
+  return [
+    inspiration,
+    ...(product.scene ? ([["Carte", product.scene]] as [string, string][]) : []),
     ["Matière", product.material],
     ...(product.profile ? ([["Profil", product.profile]] as [string, string][]) : []),
     ...(product.layout ? ([["Disposition", product.layout]] as [string, string][]) : []),
     ["Compatibilité", product.compatibility]
   ];
-  const sceneStyle = { "--glow": product.art.colors[2], "--scene-image": cssImage(art.splash) } as CSSProperties;
+}
+
+/** Produits proches : même univers, d'abord même collection, puis même catégorie. */
+function relatedTo(product: Product): Product[] {
+  const others = PRODUCTS.filter((item) => item.universe === product.universe && item.slug !== product.slug);
+  const sameCollection = others.filter((item) => item.collection === product.collection);
+  const sameCategory = others.filter((item) => item.category === product.category && item.collection !== product.collection);
+  const rest = others.filter((item) => !sameCollection.includes(item) && !sameCategory.includes(item));
+  return [...sameCollection, ...sameCategory, ...rest].slice(0, 4);
+}
+
+export default async function ProductPage({ params }: { params: Promise<Params> }) {
+  const { slug } = await params;
+  const product = getProduct(slug);
+  if (!product) notFound();
+  const universe = getUniverse(product.universe);
+  const category = CATEGORIES.find((item) => item.id === product.category);
+  const collection = getCollection(product.collection);
+  const visual = getProductVisual(product);
+  const credit = visualCredit(product, visual);
+  const isPrint = product.category === "tableaux";
+  const related = relatedTo(product);
+  const sceneStyle = {
+    "--glow": product.art.colors[2],
+    "--scene-image": cssImage(visual.backdrop ?? visual.print),
+    "--figure-image": cssImage(visual.figure)
+  } as CSSProperties;
 
   return (
     <>
-      <SiteHeader current="/boutique" />
-      <main id="contenu" tabIndex={-1}>
-        <section className="scene" style={sceneStyle} aria-labelledby="product-title">
+      <SiteHeader current={`${universe.route}/${product.slug}`} />
+      <main id="contenu" tabIndex={-1} data-universe={product.universe}>
+        <section className={isPrint ? "scene scene--gallery" : "scene"} style={sceneStyle} aria-labelledby="product-title">
           <div className="scene__backdrop" aria-hidden="true" />
+          {visual.figure ? <div className="scene__figure" aria-hidden="true" /> : null}
           <div className="scene__inner shell">
             <nav className="breadcrumb" aria-label="Fil d’Ariane">
               <ol>
-                <li><Link href="/boutique">Boutique</Link></li>
+                <li><Link href={universe.route}>{universe.name}</Link></li>
                 <li>{category?.label}</li>
                 <li aria-current="page">{product.name}</li>
               </ol>
             </nav>
             <div className="product-page">
               <div className="product-page__info">
-                <p className="eyebrow">Collection {region.name} · d’après {product.champion}</p>
+                <p className="eyebrow">{collection.name} · d’après {product.figure}</p>
                 {product.badge ? <span className="badge">{product.badge}</span> : null}
                 <h1 id="product-title">{product.name}</h1>
                 <p className="lead">{product.tagline}</p>
@@ -74,11 +98,11 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
                 <p className="product-page__tax">TTC. Livraison offerte dès {formatPrice(SHIPPING.freeFromCents)}.</p>
                 <AddToCartButton slug={product.slug} name={product.name} />
               </div>
-              <div className="product-page__visual">
-                <ProductArt product={product} bare variant="page" />
+              <div className={isPrint ? "product-page__visual product-page__visual--print" : "product-page__visual"}>
+                <ProductArt product={product} bare variant="page" image={visual.print} />
               </div>
             </div>
-            {art.splash ? <p className="scene__credit">Illustration de fond : {product.champion} © Riot Games</p> : null}
+            {credit ? <p className="scene__credit">{credit}</p> : null}
           </div>
         </section>
         <div className="shell">
@@ -90,7 +114,7 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
             <section aria-labelledby="specs-title">
               <h2 id="specs-title">Fiche technique</h2>
               <dl className="specs">
-                {specs.map(([term, detail]) => (
+                {specsOf(product).map(([term, detail]) => (
                   <div key={term}>
                     <dt>{term}</dt>
                     <dd>{detail}</dd>
@@ -110,7 +134,7 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
               <h2 id="related-title">Vous aimerez aussi</h2>
               <ul className="product-grid">
                 {related.map((item) => (
-                  <li key={item.slug}><ProductCard product={item} portrait={getFanArt(item.champion).loading} /></li>
+                  <li key={item.slug}><ProductCard product={item} visual={getProductVisual(item)} /></li>
                 ))}
               </ul>
             </section>

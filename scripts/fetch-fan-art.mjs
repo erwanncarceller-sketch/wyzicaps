@@ -1,16 +1,35 @@
-// Télécharge les illustrations officielles des champions (Data Dragon, Riot Games) pour la démo locale.
+// Télécharge les visuels des univers Riot Games pour la démo locale :
+// - League of Legends : splash et écran de chargement des champions (Data Dragon, Riot Games) ;
+// - Valorant : portraits des agents et illustrations des cartes (valorant-api.com, API communautaire).
 // Ces images appartiennent à Riot Games : elles restent hors de git (public/fan-art/ est ignoré)
 // et scripts/release-check.mjs bloque la publication tant que content/fan-art.json les active.
 // Sans ces fichiers, le site reste complet : chaque scène retombe sur un dégradé aux couleurs du produit.
 import { mkdir, readFile, stat, writeFile } from "node:fs/promises";
+import { createRequire } from "node:module";
 import path from "node:path";
 
-const BASE = "https://ddragon.leagueoflegends.com/cdn/img/champion";
-const KINDS = ["splash", "loading"];
-const MAX_BYTES = 3 * 1024 * 1024;
+const DDRAGON = "https://ddragon.leagueoflegends.com/cdn/img/champion";
+const VALORANT_API = "https://valorant-api.com/v1";
+const VALORANT_MEDIA = "media.valorant-api.com";
+const MAX_BYTES = 8 * 1024 * 1024;
 const force = process.argv.includes("--force");
 const config = JSON.parse(await readFile("content/fan-art.json", "utf8"));
-const target = path.join("public", "fan-art");
+const root = path.join("public", "fan-art");
+
+/** sharp est fourni par Next : il sert à convertir les PNG Valorant (plusieurs Mo) en WebP légers. */
+function loadSharp() {
+  try {
+    const fromProject = createRequire(path.join(process.cwd(), "package.json"));
+    return createRequire(fromProject.resolve("next/package.json"))("sharp");
+  } catch {
+    return null;
+  }
+}
+const sharp = loadSharp();
+
+export function slugify(name) {
+  return name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+}
 
 async function present(file) {
   try {
@@ -20,32 +39,91 @@ async function present(file) {
   }
 }
 
+async function download(url, expectedType) {
+  const response = await fetch(url, { signal: AbortSignal.timeout(30_000) });
+  if (!response.ok) throw new Error(`${url} : HTTP ${response.status}`);
+  const type = response.headers.get("content-type") ?? "";
+  if (!type.startsWith(expectedType)) throw new Error(`${url} : type inattendu (${type})`);
+  const bytes = Buffer.from(await response.arrayBuffer());
+  if (bytes.length === 0 || bytes.length > MAX_BYTES) throw new Error(`${url} : taille inattendue (${bytes.length} octets)`);
+  return bytes;
+}
+
+async function listing(endpoint) {
+  const response = await fetch(`${VALORANT_API}/${endpoint}`, { signal: AbortSignal.timeout(30_000) });
+  if (!response.ok) throw new Error(`${endpoint} : HTTP ${response.status}`);
+  const body = await response.json();
+  if (!Array.isArray(body?.data)) throw new Error(`${endpoint} : réponse inattendue`);
+  return body.data;
+}
+
+function checkMediaUrl(url, label) {
+  const parsed = new URL(url);
+  if (parsed.protocol !== "https:" || parsed.hostname !== VALORANT_MEDIA) throw new Error(`${label} : origine refusée (${parsed.hostname})`);
+  return parsed.href;
+}
+
 if (!config.enabled) {
   console.log("content/fan-art.json : enabled vaut false, aucune illustration téléchargée.");
   process.exit(0);
 }
 
-await mkdir(target, { recursive: true });
 let downloaded = 0;
 let skipped = 0;
-for (const champion of config.champions) {
+
+await mkdir(root, { recursive: true });
+for (const champion of config.lol.champions) {
   if (!/^[A-Za-z]+$/.test(champion)) throw new Error(`Identifiant de champion invalide : ${champion}`);
-  for (const kind of KINDS) {
-    const file = path.join(target, `${champion.toLowerCase()}-${kind}.jpg`);
+  for (const kind of ["splash", "loading"]) {
+    const file = path.join(root, `${champion.toLowerCase()}-${kind}.jpg`);
     if (!force && (await present(file))) {
       skipped += 1;
       continue;
     }
-    const url = `${BASE}/${kind}/${champion}_0.jpg`;
-    const response = await fetch(url, { signal: AbortSignal.timeout(20_000) });
-    if (!response.ok) throw new Error(`${url} : HTTP ${response.status}`);
-    const type = response.headers.get("content-type") ?? "";
-    if (!type.startsWith("image/jpeg")) throw new Error(`${url} : type inattendu (${type})`);
-    const bytes = Buffer.from(await response.arrayBuffer());
-    if (bytes.length === 0 || bytes.length > MAX_BYTES) throw new Error(`${url} : taille inattendue (${bytes.length} octets)`);
-    await writeFile(file, bytes);
+    await writeFile(file, await download(`${DDRAGON}/${kind}/${champion}_0.jpg`, "image/jpeg"));
     downloaded += 1;
   }
 }
-console.log(`Illustrations : ${downloaded} téléchargée(s), ${skipped} déjà présente(s) dans ${target}.`);
+
+/** Convertit un PNG en WebP redimensionné ; sans sharp, garde le PNG d'origine. */
+async function saveVisual(bytes, base, resize, quality) {
+  if (sharp) {
+    const webp = await sharp(bytes).resize({ ...resize, withoutEnlargement: true }).webp({ quality, alphaQuality: 90 }).toBuffer();
+    await writeFile(`${base}.webp`, webp);
+  } else {
+    await writeFile(`${base}.png`, bytes);
+  }
+}
+
+const valorantRoot = path.join(root, "valorant");
+await mkdir(path.join(valorantRoot, "agents"), { recursive: true });
+await mkdir(path.join(valorantRoot, "maps"), { recursive: true });
+const agents = await listing("agents?isPlayableCharacter=true");
+for (const name of config.valorant.agents) {
+  const base = path.join(valorantRoot, "agents", slugify(name));
+  if (!force && ((await present(`${base}.webp`)) || (await present(`${base}.png`)))) {
+    skipped += 1;
+    continue;
+  }
+  const agent = agents.find((item) => item.displayName === name);
+  if (!agent?.fullPortrait) throw new Error(`Agent introuvable : ${name}`);
+  const bytes = await download(checkMediaUrl(agent.fullPortrait, name), "image/png");
+  await saveVisual(bytes, base, { height: 1100 }, 82);
+  downloaded += 1;
+}
+const maps = await listing("maps");
+for (const name of config.valorant.maps) {
+  const base = path.join(valorantRoot, "maps", slugify(name));
+  if (!force && ((await present(`${base}.webp`)) || (await present(`${base}.png`)))) {
+    skipped += 1;
+    continue;
+  }
+  const map = maps.find((item) => item.displayName === name && item.splash);
+  if (!map) throw new Error(`Carte introuvable : ${name}`);
+  const bytes = await download(checkMediaUrl(map.splash, name), "image/png");
+  await saveVisual(bytes, base, { width: 1920 }, 74);
+  downloaded += 1;
+}
+
+console.log(`Illustrations : ${downloaded} téléchargée(s), ${skipped} déjà présente(s) dans ${root}${sharp ? " (WebP via sharp)" : " (PNG d'origine, sharp indisponible)"}.`);
 console.log("Rappel : images © Riot Games, réservées à une démo locale non commerciale.");

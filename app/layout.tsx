@@ -4,13 +4,21 @@ import type { ReactNode } from "react";
 import { SiteFooter } from "@/app/components/site-footer";
 import { SITE } from "@/content/site";
 import "./globals.css";
-// Cinzel (SIL Open Font License 1.1, voir app/fonts/OFL.txt) : auto-hébergée, donc compatible avec font-src 'self'.
+// Polices des univers, auto-hébergées (SIL Open Font License 1.1, licences dans app/fonts/) : compatibles avec font-src 'self'.
+// Cinzel : League of Legends. Teko : Valorant. Le socle WyziCaps garde les polices système.
 const cinzel = localFont({
   src: "./fonts/Cinzel-Variable.ttf",
   variable: "--font-cinzel",
   weight: "400 900",
   display: "swap",
   fallback: ["Georgia", "serif"]
+});
+const teko = localFont({
+  src: "./fonts/Teko-Variable.ttf",
+  variable: "--font-teko",
+  weight: "300 700",
+  display: "swap",
+  fallback: ["Bahnschrift", "Arial Narrow", "sans-serif"]
 });
 const indexable = process.env.NEXT_PUBLIC_SITE_INDEXABLE === "true";
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
@@ -39,7 +47,7 @@ export const viewport: Viewport = {
 };
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="fr" className={cinzel.variable}>
+    <html lang="fr" className={`${cinzel.variable} ${teko.variable}`}>
       <body>
         <a className="skip-link" href="#contenu">Aller au contenu principal</a>
         {children}

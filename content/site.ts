@@ -1,8 +1,8 @@
 export const SITE = {
   name: "WyziCaps",
   slug: "wyzicaps",
-  description: "Boutique de démonstration de keycaps inspirées des champions de League of Legends : jeux de touches, touches artisanales et accessoires pour clavier mécanique.",
-  tagline: "Des touches dignes de la Faille.",
+  description: "Boutique de démonstration de keycaps inspirées de League of Legends et de Valorant, et de tableaux des champions de League of Legends.",
+  tagline: "Deux univers, un seul clavier.",
   email: "bonjour@wyzicaps.test",
   locale: "fr_FR"
 } as const;

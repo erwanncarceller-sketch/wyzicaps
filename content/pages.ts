@@ -1,42 +1,58 @@
 import type { Metadata } from "next";
 import { SITE } from "@/content/site";
-
 export type PageEntry = {
   readonly route: string;
   readonly label: string;
   readonly title: string;
   readonly description: string;
   readonly nav: boolean;
+  /** Univers dont la page porte l'identité visuelle (repère coloré dans la navigation). */
+  readonly universe?: "lol" | "valorant";
 };
-
-// Généré depuis presets/<nom>/preset.json : source unique de la navigation, du sitemap, des métadonnées et des tests.
+// Source unique de la navigation, du sitemap, des métadonnées et des tests.
 export const PAGES: readonly PageEntry[] = [
   {
     "route": "/",
     "label": "Accueil",
-    "title": "Keycaps inspirées de League of Legends",
-    "description": "Jeux de touches, touches artisanales et accessoires pour clavier mécanique, inspirés des champions de League of Legends, dans une boutique de démonstration.",
+    "title": "Keycaps et tableaux League of Legends et Valorant",
+    "description": "Keycaps inspirées des champions de League of Legends et des agents de Valorant, et tableaux des champions, dans une boutique de démonstration.",
     "nav": false
+  },
+  {
+    "route": "/league-of-legends",
+    "label": "League of Legends",
+    "title": "Univers League of Legends",
+    "description": "Jeux de touches, touches artisanales et tableaux inspirés des champions et des six régions de Runeterra.",
+    "nav": true,
+    "universe": "lol"
+  },
+  {
+    "route": "/valorant",
+    "label": "Valorant",
+    "title": "Univers Valorant",
+    "description": "Jeux de touches et touches uniques inspirés des agents de Valorant : duellistes, initiateurs, contrôleurs et sentinelles.",
+    "nav": true,
+    "universe": "valorant"
   },
   {
     "route": "/boutique",
     "label": "Boutique",
-    "title": "Boutique de touches et d’accessoires",
-    "description": "Parcourez les jeux de touches, touches uniques et accessoires de la boutique, filtrés par catégorie, région, profil et prix.",
+    "title": "Toute la boutique",
+    "description": "Parcourez toutes les keycaps et tous les tableaux, filtrés par type, univers, collection, profil et prix.",
     "nav": true
   },
   {
     "route": "/a-propos",
     "label": "À propos",
     "title": "L’atelier et sa manière de faire",
-    "description": "L’histoire imaginaire de l’atelier WyziCaps, projet de fan de League of Legends : ses matériaux, sa méthode et ses trois engagements.",
+    "description": "L’histoire imaginaire de l’atelier WyziCaps, projet de fan de League of Legends et de Valorant : ses matériaux, sa méthode et ses engagements.",
     "nav": true
   },
   {
     "route": "/contact",
     "label": "Contact",
     "title": "Écrire à l’atelier",
-    "description": "Une question sur une touche, un profil ou une commande ? Écrivez à l’atelier avec le formulaire : votre messagerie s’ouvre avec le message prêt.",
+    "description": "Une question sur une touche, un tableau ou une commande ? Écrivez à l’atelier avec le formulaire : votre messagerie s’ouvre avec le message prêt.",
     "nav": true
   },
   {
@@ -59,4 +75,3 @@ export function pageMetadata(route: string): Metadata {
     openGraph: { title: shownTitle, description: page.description, url: route }
   };
 }
-

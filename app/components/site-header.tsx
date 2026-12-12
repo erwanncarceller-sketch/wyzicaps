@@ -3,9 +3,7 @@ import { BrandMark } from "@/app/components/brand-mark";
 import { CartLink } from "@/app/components/cart/cart-link";
 import { PAGES } from "@/content/pages";
 import { SITE } from "@/content/site";
-
-const links = PAGES.filter((page) => page.nav).map((page) => ({ href: page.route, label: page.label }));
-
+const links = PAGES.filter((page) => page.nav).map((page) => ({ href: page.route, label: page.label, universe: page.universe }));
 export function SiteHeader({ current }: { current: string }) {
   return (
     <header className="site-header">
@@ -17,7 +15,13 @@ export function SiteHeader({ current }: { current: string }) {
           {links.map((link) => {
             const active = current === link.href || (link.href !== "/" && current.startsWith(`${link.href}/`));
             return (
-              <Link key={link.href} href={link.href} aria-current={current === link.href ? "page" : undefined} data-active={active || undefined}>
+              <Link
+                key={link.href}
+                href={link.href}
+                aria-current={current === link.href ? "page" : undefined}
+                data-active={active || undefined}
+                data-universe={link.universe}
+              >
                 {link.label}
               </Link>
             );
