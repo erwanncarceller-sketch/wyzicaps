@@ -2,7 +2,7 @@ import { CollectionGrid } from "@/app/components/collection-grid";
 import { UniverseHero } from "@/app/components/scene-stack";
 import { ProductCard } from "@/app/components/shop/product-card";
 import { SiteHeader } from "@/app/components/site-header";
-import { getProductVisual } from "@/app/lib/fan-art";
+import { getCardVisual } from "@/app/lib/fan-art";
 import { pageMetadata } from "@/content/pages";
 import { getProduct, getUniverse, productsOf, type Product } from "@/content/products";
 
@@ -49,7 +49,7 @@ export default function LeagueOfLegendsPage() {
           </div>
           <ul className="product-grid">
             {keycaps.map((product) => (
-              <li key={product.slug}><ProductCard product={product} visual={getProductVisual(product)} /></li>
+              <li key={product.slug}><ProductCard product={product} visual={getCardVisual(product)} /></li>
             ))}
           </ul>
         </section>
@@ -62,7 +62,7 @@ export default function LeagueOfLegendsPage() {
           </div>
           <ul className="product-grid">
             {prints.map((product) => (
-              <li key={product.slug}><ProductCard product={product} visual={getProductVisual(product)} /></li>
+              <li key={product.slug}><ProductCard product={product} visual={getCardVisual(product)} /></li>
             ))}
           </ul>
         </section>

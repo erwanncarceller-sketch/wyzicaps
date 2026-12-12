@@ -1,6 +1,6 @@
 import { CartView } from "@/app/components/cart/cart-view";
 import { SiteHeader } from "@/app/components/site-header";
-import { visualsBySlug } from "@/app/lib/fan-art";
+import { cardVisualsBySlug } from "@/app/lib/fan-art";
 import { pageMetadata } from "@/content/pages";
 import { PRODUCTS } from "@/content/products";
 export const metadata = pageMetadata("/panier");
@@ -13,7 +13,7 @@ export default function CartPage() {
           <p className="eyebrow">Panier</p>
           <h1>Votre panier</h1>
         </div>
-        <CartView visuals={visualsBySlug(PRODUCTS)} />
+        <CartView visuals={cardVisualsBySlug(PRODUCTS)} />
       </main>
     </>
   );

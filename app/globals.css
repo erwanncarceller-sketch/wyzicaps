@@ -251,9 +251,8 @@ main:focus {
   top: 0;
   z-index: 40;
   border-bottom: 1px solid var(--line);
-  background: rgb(7 11 20 / 0.86);
-  backdrop-filter: blur(14px) saturate(1.3);
-  -webkit-backdrop-filter: blur(14px) saturate(1.3);
+  /* Opaque plutôt que flouté : un flou d'arrière-plan sur des scènes animées se recalcule à chaque image. */
+  background: rgb(7 11 20 / 0.94);
 }
 .site-header::after {
   position: absolute;
@@ -486,12 +485,17 @@ main:focus {
 .hero__scene:first-child {
   opacity: 1;
 }
+/*
+ * Images des scènes : --scene-image (grand format) et --scene-image-sm (petit format, mobile) sont posées en ligne ;
+ * --src et --fig choisissent la taille. Tant que data-ready manque, seule la première scène charge son image.
+ */
 .hero__scene-bg {
+  --src: var(--scene-image, none);
   position: absolute;
   inset: 0;
   background-color: var(--background);
   background-image:
-    var(--scene-image, none),
+    var(--src),
     radial-gradient(70% 80% at 72% 35%, color-mix(in srgb, var(--glow) 55%, transparent), transparent 70%),
     linear-gradient(135deg, var(--surface), var(--background));
   background-position: 62% 22%, center, center;
@@ -499,10 +503,10 @@ main:focus {
   background-size: cover, cover, cover;
   animation: hero-zoom 28s linear infinite;
   animation-delay: calc(var(--i) * 7s - 1.5s + var(--offset, 0s));
-  will-change: transform;
 }
 .hero__figure {
-  background-image: var(--figure-image, none);
+  --fig: var(--figure-image, none);
+  background-image: var(--fig);
   background-position: 80% 0;
   background-repeat: no-repeat;
   background-size: auto 104%;
@@ -574,9 +578,7 @@ main:focus {
   border: 1px solid color-mix(in srgb, var(--glow) 55%, var(--primary));
   border-radius: var(--radius-lg);
   padding: 0.75rem;
-  background: rgb(7 11 20 / 0.78);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background: rgb(7 11 20 / 0.88);
   box-shadow: 0 1.25rem 2.5rem rgb(0 0 0 / 0.5), 0 0 2rem color-mix(in srgb, var(--glow) 30%, transparent);
   visibility: hidden;
   animation: hero-caption 28s step-end infinite;
@@ -643,7 +645,14 @@ main:focus {
 .hero__pause:hover {
   border-color: var(--primary);
 }
-[data-paused] :is(.hero__scene, .hero__scene-bg, .hero__caption, .hero__motes span) {
+[data-stage]:not([data-ready]) .hero__scene:not(:first-child) .hero__scene-bg {
+  --src: none;
+}
+[data-stage]:not([data-ready]) .hero__scene:not(:first-child) .hero__figure {
+  --fig: none;
+}
+/* Pause demandée (bouton), scène hors de l'écran ou onglet caché : plus aucune image n'est calculée. */
+:is([data-paused], [data-idle]) :is(.hero__scene, .hero__scene-bg, .hero__caption, .hero__motes span) {
   animation-play-state: paused;
 }
 @keyframes hero-fade {
@@ -721,10 +730,8 @@ main:focus {
   border: 1px solid var(--line);
   border-radius: 999px;
   padding: 0.55rem 1.6rem 0.65rem;
-  background: rgb(7 11 20 / 0.82);
+  background: rgb(7 11 20 / 0.9);
   text-align: center;
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
   transform: translateX(-50%);
   pointer-events: none;
 }
@@ -768,8 +775,11 @@ main:focus {
 .gate__panel:focus-within {
   flex-grow: 1.45;
 }
+/* Deux piles côte à côte, découpées en diagonale : fondu seul, sans zoom lent (mesuré : 33 → 59 images/s en rendu logiciel). */
 .gate__panel .hero__scene-bg {
   background-position: 60% 20%, center, center;
+  animation: none;
+  transform: scale(1.03);
 }
 .gate__panel .hero__figure {
   background-position: 62% 100%;
@@ -1433,9 +1443,10 @@ main:focus {
   z-index: -2;
 }
 .scene__backdrop {
+  --src: var(--scene-image, none);
   background-color: var(--background);
   background-image:
-    var(--scene-image, none),
+    var(--src),
     radial-gradient(60% 70% at 70% 30%, color-mix(in srgb, var(--glow) 45%, transparent), transparent 70%),
     linear-gradient(135deg, var(--surface), var(--background));
   background-position: 65% 20%, center, center;
@@ -1444,7 +1455,8 @@ main:focus {
   animation: scene-enter 1.6s ease-out both;
 }
 .scene__figure {
-  background-image: var(--figure-image, none);
+  --fig: var(--figure-image, none);
+  background-image: var(--fig);
   background-position: 64% 0;
   background-repeat: no-repeat;
   background-size: auto 106%;
@@ -2029,6 +2041,15 @@ main:focus {
 @media (max-width: 48rem) {
   :root {
     --header-h: 8.5rem;
+  }
+  /* Petit format sur mobile : environ quatre fois moins lourd. */
+  .hero__scene-bg,
+  .scene__backdrop {
+    --src: var(--scene-image-sm, var(--scene-image, none));
+  }
+  .hero__figure,
+  .scene__figure {
+    --fig: var(--figure-image-sm, var(--figure-image, none));
   }
   .site-header__nav {
     order: 3;

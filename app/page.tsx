@@ -3,7 +3,7 @@ import { HeroStage } from "@/app/components/hero-stage";
 import { SceneStack } from "@/app/components/scene-stack";
 import { ProductCard } from "@/app/components/shop/product-card";
 import { SiteHeader } from "@/app/components/site-header";
-import { getProductVisual } from "@/app/lib/fan-art";
+import { getCardVisual } from "@/app/lib/fan-art";
 import { pageMetadata } from "@/content/pages";
 import { UNIVERSES, getProduct, productsOf, type Product, type Universe } from "@/content/products";
 
@@ -86,7 +86,7 @@ export default function HomePage() {
                 </div>
                 <ul className="product-grid product-grid--pair">
                   {featured.map((product) => (
-                    <li key={product.slug}><ProductCard product={product} visual={getProductVisual(product)} /></li>
+                    <li key={product.slug}><ProductCard product={product} visual={getCardVisual(product)} /></li>
                   ))}
                 </ul>
               </section>

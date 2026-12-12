@@ -64,6 +64,19 @@ test("l'animation d'accueil peut être mise en pause (WCAG 2.2.2)", async ({ pag
   for (const state of states) expect(state).toBe("paused");
 });
 
+test("la scène charge ses images suivantes après la page et s'arrête hors de l'écran", async ({ page }) => {
+  await page.goto("/valorant");
+  const stage = page.locator("section[data-stage]");
+  await expect(stage).toHaveAttribute("data-ready", "");
+  await expect(stage).not.toHaveAttribute("data-idle", /.*/);
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  await expect(stage).toHaveAttribute("data-idle", "");
+  const states = await page.locator(".hero__scene").evaluateAll((nodes) => nodes.map((node) => getComputedStyle(node).animationPlayState));
+  for (const state of states) expect(state).toBe("paused");
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await expect(stage).not.toHaveAttribute("data-idle", /.*/);
+});
+
 test("sans mouvement : scène fixe et bouton de pause masqué", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");

@@ -6,15 +6,16 @@ import { SITE } from "@/content/site";
 import "./globals.css";
 // Polices des univers, auto-hébergées (SIL Open Font License 1.1, licences dans app/fonts/) : compatibles avec font-src 'self'.
 // Cinzel : League of Legends. Teko : Valorant. Le socle WyziCaps garde les polices système.
+// Fichiers WOFF2 réduits aux caractères latins (français compris) : 40 Ko au total au lieu de 410 Ko en TTF.
 const cinzel = localFont({
-  src: "./fonts/Cinzel-Variable.ttf",
+  src: "./fonts/Cinzel-Variable-latin.woff2",
   variable: "--font-cinzel",
   weight: "400 900",
   display: "swap",
   fallback: ["Georgia", "serif"]
 });
 const teko = localFont({
-  src: "./fonts/Teko-Variable.ttf",
+  src: "./fonts/Teko-Variable-latin.woff2",
   variable: "--font-teko",
   weight: "300 700",
   display: "swap",

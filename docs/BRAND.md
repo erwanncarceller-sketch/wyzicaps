@@ -76,10 +76,10 @@ Sur une illustration, le texte est toujours posé sur un voile d'Abysse d'au moi
 ## Typographie
 
 - **Socle** (`--font-display`) : polices système (Segoe UI Variable Display, Avenir Next, Helvetica Neue), graisse 800. Texte courant (`--font-sans`) : system-ui, Segoe UI, Roboto. Prix et spécifications (`--font-mono`) : ui-monospace, Cascadia Code.
-- **League of Legends** : **Cinzel**, capitales romaines gravées, l'esprit des inscriptions de Runeterra. Fichier `app/fonts/Cinzel-Variable.ttf`, licence `app/fonts/Cinzel-OFL.txt`.
-- **Valorant** : **Teko**, capitales étroites et anguleuses, en majuscules. Fichier `app/fonts/Teko-Variable.ttf`, licence `app/fonts/Teko-OFL.txt`.
+- **League of Legends** : **Cinzel**, capitales romaines gravées, l'esprit des inscriptions de Runeterra. Fichier `app/fonts/Cinzel-Variable-latin.woff2` (25 Ko), licence `app/fonts/Cinzel-OFL.txt`.
+- **Valorant** : **Teko**, capitales étroites et anguleuses, en majuscules. Fichier `app/fonts/Teko-Variable-latin.woff2` (15 Ko), licence `app/fonts/Teko-OFL.txt`.
 
-Les deux polices sont sous SIL Open Font License 1.1 et auto-hébergées : aucune requête vers un tiers, compatibles avec `font-src 'self'`.
+Les deux polices sont sous SIL Open Font License 1.1, réduites aux caractères latins (français compris) et auto-hébergées : aucune requête vers un tiers, compatibles avec `font-src 'self'`.
 
 ## Ton éditorial
 

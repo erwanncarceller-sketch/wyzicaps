@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ProductArt } from "@/app/components/shop/product-art";
 import { formatPrice, getCollection, type Product } from "@/content/products";
 
-/** Visuels Riot Games disponibles pour ce produit (voir app/lib/fan-art.ts), absents si non téléchargés. */
+/** Visuels Riot Games en petit format (voir getCardVisual dans app/lib/fan-art.ts), absents si non téléchargés. */
 export type CardVisual = { backdrop?: string; figure?: string; portrait?: string; print?: string };
 
 function url(file?: string): string {
@@ -31,7 +31,8 @@ export function ProductCard({ product, visual = {} }: { product: Product; visual
           {isPrint && product.layout ? ` · ${product.layout.split(",")[0]}` : ""}
         </p>
         <h3>
-          <Link className="product-card__link" href={`/boutique/${product.slug}`}>{product.name}</Link>
+          {/* Pas de préchargement : une grille de 24 cartes déclencherait 24 requêtes avant le moindre clic. */}
+          <Link className="product-card__link" href={`/boutique/${product.slug}`} prefetch={false}>{product.name}</Link>
         </h3>
         <p className="product-card__tagline">{product.tagline}</p>
         <p className="product-card__price">{formatPrice(product.priceCents)}</p>

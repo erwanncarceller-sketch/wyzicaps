@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { access, readFile } from "node:fs/promises";
+import { readFile } from "node:fs/promises";
 import test from "node:test";
 
 const config = JSON.parse(await readFile("content/fan-art.json", "utf8"));
@@ -68,10 +68,24 @@ test("le script de téléchargement vise uniquement Data Dragon et valorant-api.
   assert.match(script, /MAX_BYTES/);
 });
 
-test("les polices des univers sont livrées avec leur licence", async () => {
+test("les polices des univers sont livrées en WOFF2 léger, avec leur licence", async () => {
+  const layout = await readFile("app/layout.tsx", "utf8");
   for (const font of ["Cinzel", "Teko"]) {
-    await access(`app/fonts/${font}-Variable.ttf`);
+    const file = `app/fonts/${font}-Variable-latin.woff2`;
+    const bytes = await readFile(file);
+    assert.equal(bytes.subarray(0, 4).toString("latin1"), "wOF2", `${file} n'est pas un WOFF2`);
+    assert.ok(bytes.length < 60 * 1024, `${file} pèse ${Math.round(bytes.length / 1024)} Ko`);
+    assert.match(layout, new RegExp(`${font}-Variable-latin\\.woff2`));
     const license = await readFile(`app/fonts/${font}-OFL.txt`, "utf8");
     assert.match(license, /SIL Open Font License/);
   }
+});
+
+test("le script crée les petits formats utilisés par les cartes et le mobile", async () => {
+  const script = await readFile("scripts/fetch-fan-art.mjs", "utf8");
+  assert.match(script, /-sm\.webp/);
+  assert.match(script, /async function derive/);
+  const helper = await readFile("app/lib/fan-art.ts", "utf8");
+  assert.match(helper, /export function getCardVisual/);
+  assert.match(helper, /\.small/);
 });

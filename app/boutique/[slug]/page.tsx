@@ -6,7 +6,7 @@ import { AddToCartButton } from "@/app/components/cart/add-to-cart-button";
 import { ProductArt } from "@/app/components/shop/product-art";
 import { ProductCard } from "@/app/components/shop/product-card";
 import { SiteHeader } from "@/app/components/site-header";
-import { cssImage, getProductVisual, visualCredit } from "@/app/lib/fan-art";
+import { cssSized, getCardVisual, getSceneVisual, visualCredit } from "@/app/lib/fan-art";
 import { CATEGORIES, PRODUCTS, SHIPPING, formatPrice, getCollection, getProduct, getUniverse, type Product } from "@/content/products";
 import { SITE } from "@/content/site";
 
@@ -63,14 +63,15 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
   const universe = getUniverse(product.universe);
   const category = CATEGORIES.find((item) => item.id === product.category);
   const collection = getCollection(product.collection);
-  const visual = getProductVisual(product);
+  const visual = getSceneVisual(product);
   const credit = visualCredit(product, visual);
   const isPrint = product.category === "tableaux";
   const related = relatedTo(product);
+  // Tableaux : le fond est l'œuvre floutée, le petit format suffit.
   const sceneStyle = {
     "--glow": product.art.colors[2],
-    "--scene-image": cssImage(visual.backdrop ?? visual.print),
-    "--figure-image": cssImage(visual.figure)
+    ...(isPrint ? cssSized("scene-image", visual.print && { large: visual.print.small, small: visual.print.small }) : cssSized("scene-image", visual.backdrop)),
+    ...cssSized("figure-image", visual.figure)
   } as CSSProperties;
 
   return (
@@ -99,7 +100,7 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
                 <AddToCartButton slug={product.slug} name={product.name} />
               </div>
               <div className={isPrint ? "product-page__visual product-page__visual--print" : "product-page__visual"}>
-                <ProductArt product={product} bare variant="page" image={visual.print} />
+                <ProductArt product={product} bare variant="page" image={visual.print?.large} />
               </div>
             </div>
             {credit ? <p className="scene__credit">{credit}</p> : null}
@@ -134,7 +135,7 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
               <h2 id="related-title">Vous aimerez aussi</h2>
               <ul className="product-grid">
                 {related.map((item) => (
-                  <li key={item.slug}><ProductCard product={item} visual={getProductVisual(item)} /></li>
+                  <li key={item.slug}><ProductCard product={item} visual={getCardVisual(item)} /></li>
                 ))}
               </ul>
             </section>

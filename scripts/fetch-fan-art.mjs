@@ -71,20 +71,6 @@ if (!config.enabled) {
 let downloaded = 0;
 let skipped = 0;
 
-await mkdir(root, { recursive: true });
-for (const champion of config.lol.champions) {
-  if (!/^[A-Za-z]+$/.test(champion)) throw new Error(`Identifiant de champion invalide : ${champion}`);
-  for (const kind of ["splash", "loading"]) {
-    const file = path.join(root, `${champion.toLowerCase()}-${kind}.jpg`);
-    if (!force && (await present(file))) {
-      skipped += 1;
-      continue;
-    }
-    await writeFile(file, await download(`${DDRAGON}/${kind}/${champion}_0.jpg`, "image/jpeg"));
-    downloaded += 1;
-  }
-}
-
 /** Convertit un PNG en WebP redimensionné ; sans sharp, garde le PNG d'origine. */
 async function saveVisual(bytes, base, resize, quality) {
   if (sharp) {
@@ -93,6 +79,35 @@ async function saveVisual(bytes, base, resize, quality) {
   } else {
     await writeFile(`${base}.png`, bytes);
   }
+}
+
+let derived = 0;
+/**
+ * Déclinaison WebP d'un visuel déjà téléchargé (sans nouveau téléchargement) : grand format pour les scènes,
+ * petit format pour les cartes et le mobile. Le site garde l'original si la déclinaison manque.
+ */
+async function derive(source, target, resize, quality) {
+  if (!sharp || !(await present(source)) || (!force && (await present(target)))) return;
+  await writeFile(target, await sharp(await readFile(source)).resize({ ...resize, withoutEnlargement: true }).webp({ quality, alphaQuality: 90 }).toBuffer());
+  derived += 1;
+}
+
+await mkdir(root, { recursive: true });
+for (const champion of config.lol.champions) {
+  if (!/^[A-Za-z]+$/.test(champion)) throw new Error(`Identifiant de champion invalide : ${champion}`);
+  const id = champion.toLowerCase();
+  for (const kind of ["splash", "loading"]) {
+    const file = path.join(root, `${id}-${kind}.jpg`);
+    if (!force && (await present(file))) {
+      skipped += 1;
+      continue;
+    }
+    await writeFile(file, await download(`${DDRAGON}/${kind}/${champion}_0.jpg`, "image/jpeg"));
+    downloaded += 1;
+  }
+  await derive(path.join(root, `${id}-splash.jpg`), path.join(root, `${id}-splash.webp`), { width: 1280 }, 76);
+  await derive(path.join(root, `${id}-splash.jpg`), path.join(root, `${id}-splash-sm.webp`), { width: 640 }, 72);
+  await derive(path.join(root, `${id}-loading.jpg`), path.join(root, `${id}-loading.webp`), { width: 308 }, 76);
 }
 
 const valorantRoot = path.join(root, "valorant");
@@ -111,6 +126,10 @@ for (const name of config.valorant.agents) {
   await saveVisual(bytes, base, { height: 1100 }, 82);
   downloaded += 1;
 }
+for (const name of config.valorant.agents) {
+  const base = path.join(valorantRoot, "agents", slugify(name));
+  await derive(`${base}.webp`, `${base}-sm.webp`, { height: 560 }, 78);
+}
 const maps = await listing("maps");
 for (const name of config.valorant.maps) {
   const base = path.join(valorantRoot, "maps", slugify(name));
@@ -124,6 +143,10 @@ for (const name of config.valorant.maps) {
   await saveVisual(bytes, base, { width: 1920 }, 74);
   downloaded += 1;
 }
+for (const name of config.valorant.maps) {
+  const base = path.join(valorantRoot, "maps", slugify(name));
+  await derive(`${base}.webp`, `${base}-sm.webp`, { width: 720 }, 70);
+}
 
-console.log(`Illustrations : ${downloaded} téléchargée(s), ${skipped} déjà présente(s) dans ${root}${sharp ? " (WebP via sharp)" : " (PNG d'origine, sharp indisponible)"}.`);
+console.log(`Illustrations : ${downloaded} téléchargée(s), ${skipped} déjà présente(s), ${derived} déclinaison(s) créée(s) dans ${root}${sharp ? " (WebP via sharp)" : " (PNG d'origine, sharp indisponible)"}.`);
 console.log("Rappel : images © Riot Games, réservées à une démo locale non commerciale.");

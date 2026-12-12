@@ -2,22 +2,23 @@ import type { CSSProperties, ReactNode } from "react";
 import Link from "next/link";
 import { HeroStage } from "@/app/components/hero-stage";
 import { ProductArt } from "@/app/components/shop/product-art";
-import { cssImage, getProductVisual } from "@/app/lib/fan-art";
+import { cssSized, getSceneVisual } from "@/app/lib/fan-art";
 import { formatPrice, type Product, type UniverseInfo } from "@/content/products";
 
 /**
  * Pile de quatre scènes en fondu (7 s chacune, voir .hero__scene dans globals.css).
  * offset (s) décale le cycle : deux piles voisines ne changent pas d'image en même temps.
+ * Seule la première scène charge son image tout de suite ; les suivantes attendent data-ready (voir HeroStage).
  */
 export function SceneStack({ products, offset = 0 }: { products: readonly Product[]; offset?: number }) {
   return (
     <div className="hero__scenes" aria-hidden="true" style={offset ? ({ "--offset": `${-offset}s` } as CSSProperties) : undefined}>
       {products.map((product, index) => {
-        const visual = getProductVisual(product);
+        const visual = getSceneVisual(product);
         return (
           <div key={product.slug} className="hero__scene" style={{ "--i": index, "--glow": product.art.colors[2] } as CSSProperties}>
-            <div className="hero__scene-bg" style={{ "--scene-image": cssImage(visual.backdrop ?? visual.print) } as CSSProperties} />
-            {visual.figure ? <div className="hero__figure" style={{ "--figure-image": cssImage(visual.figure) } as CSSProperties} /> : null}
+            <div className="hero__scene-bg" style={cssSized("scene-image", visual.backdrop ?? visual.print) as CSSProperties} />
+            {visual.figure ? <div className="hero__figure" style={cssSized("figure-image", visual.figure) as CSSProperties} /> : null}
           </div>
         );
       })}
