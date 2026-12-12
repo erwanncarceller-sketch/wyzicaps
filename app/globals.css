@@ -1063,27 +1063,6 @@ main:focus {
   box-shadow: 0 0 1rem var(--primary-glow);
   transform: rotate(45deg);
 }
-.profile-list {
-  display: grid;
-  max-width: 52rem;
-  margin: 0;
-}
-.profile-list div {
-  display: grid;
-  grid-template-columns: 6rem minmax(0, 1fr);
-  gap: 1rem;
-  border-top: 1px solid var(--line);
-  padding-block: 0.9rem;
-}
-.profile-list dt {
-  color: var(--primary);
-  font-family: var(--font-mono);
-  font-weight: 700;
-}
-.profile-list dd {
-  margin: 0;
-  color: var(--muted);
-}
 .cta {
   position: relative;
   isolation: isolate;

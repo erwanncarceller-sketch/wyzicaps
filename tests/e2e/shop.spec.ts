@@ -272,6 +272,23 @@ test.describe("panier", () => {
   });
 });
 
+test.describe("navigation vers une fiche", () => {
+  for (const from of ["/boutique", "/", "/valorant"]) {
+    test(`depuis ${from}, la fiche s'ouvre en haut de page`, async ({ page }) => {
+      await page.goto(from);
+      const links = page.locator(".product-grid .product-card__link");
+      const link = links.nth((await links.count()) - 1);
+      await link.scrollIntoViewIfNeeded();
+      await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(300);
+      const target = (await link.getAttribute("href")) ?? "";
+      await link.click();
+      await page.waitForURL(`**${target}`);
+      await expect(page.getByRole("heading", { level: 1 })).toBeInViewport();
+      await expect.poll(() => page.evaluate(() => window.scrollY), { timeout: 3000 }).toBeLessThanOrEqual(2);
+    });
+  }
+});
+
 test("aucune requête hors origine", async ({ page, baseURL }) => {
   const origin = new URL(baseURL ?? "http://localhost:3100").origin;
   const foreign: string[] = [];

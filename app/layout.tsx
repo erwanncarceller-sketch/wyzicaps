@@ -48,7 +48,9 @@ export const viewport: Viewport = {
 };
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="fr" className={`${cinzel.variable} ${teko.variable}`}>
+    // data-scroll-behavior : depuis Next 16, sans cet attribut, le défilement doux (globals.css) reste actif pendant
+    // une navigation ; le retour en haut de la nouvelle page est alors annulé et la page s'ouvre au milieu ou en bas.
+    <html lang="fr" data-scroll-behavior="smooth" className={`${cinzel.variable} ${teko.variable}`}>
       <body>
         <a className="skip-link" href="#contenu">Aller au contenu principal</a>
         {children}

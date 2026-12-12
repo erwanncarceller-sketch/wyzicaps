@@ -14,20 +14,11 @@ const GATE_SCENES: Record<Universe, readonly string[]> = {
   lol: ["renarde-celeste", "chaos-neon", "lanterne-spectrale", "vent-acier"],
   valorant: ["set-vent-arriere", "set-imperatrice", "set-mains-brulantes", "set-paranoia"]
 };
-const GATE_CTA: Record<Universe, string> = { lol: "Entrer dans la Faille", valorant: "Rejoindre le protocole" };
 
 const commitments = [
   { title: "Fidèles aux personnages", text: "Chaque création part d’un champion ou d’un agent : sa palette, ses matières, son caractère. Les couleurs restent lisibles sur un vrai clavier." },
   { title: "Matériaux annoncés", text: "PBT, ABS, résine, aluminium, toile ou métal : matière, profil et format figurent sur chaque fiche, sans approximation." },
   { title: "Retours sous 30 jours", text: "Une touche ou un tableau ne vous convient pas ? Il repart chez nous (promesse fictive, comme tout le reste de cette démo)." }
-] as const;
-
-const profiles = [
-  { name: "Cherry", text: "Bas et régulier, le profil des claviers de bureau modernes." },
-  { name: "OEM", text: "Un peu plus haut que Cherry, légèrement incliné : le profil des claviers d’origine." },
-  { name: "XDA", text: "Plat et uniforme, avec de larges dessus pour une frappe douce." },
-  { name: "SA", text: "Haut et sculpté, pour la frappe rétro et un son plus rond." },
-  { name: "MT3", text: "Très creusé et profond, pour un toucher marqué." }
 ] as const;
 
 function bySlugs(slugs: readonly string[]): Product[] {
@@ -60,7 +51,7 @@ export default function HomePage() {
                     <h2>{universe.name}</h2>
                     <p className="gate__tagline">{universe.tagline}</p>
                     <Link className="button button--buy gate__link" href={universe.route}>
-                      {GATE_CTA[universe.id]}
+                      Voir les produits
                       <span className="sr-only"> : univers {universe.name}</span>
                     </Link>
                   </div>
@@ -97,7 +88,7 @@ export default function HomePage() {
         <section className="section shell" aria-labelledby="commitments-title">
           <div className="section-heading">
             <p className="eyebrow">L’atelier</p>
-            <h2 id="commitments-title">Forgé avec soin</h2>
+            <h2 id="commitments-title">Nos engagements</h2>
           </div>
           <ul className="commitments">
             {commitments.map((item, index) => (
@@ -108,22 +99,6 @@ export default function HomePage() {
               </li>
             ))}
           </ul>
-        </section>
-
-        <section className="section shell" aria-labelledby="profiles-title">
-          <div className="section-heading">
-            <p className="eyebrow">Conseils</p>
-            <h2 id="profiles-title">Quel profil choisir ?</h2>
-            <p className="lead">Le profil est la forme et la hauteur des touches. Il change la frappe plus que la couleur.</p>
-          </div>
-          <dl className="profile-list">
-            {profiles.map((item) => (
-              <div key={item.name}>
-                <dt>{item.name}</dt>
-                <dd>{item.text}</dd>
-              </div>
-            ))}
-          </dl>
         </section>
 
         <section className="cta shell" aria-labelledby="cta-title">
