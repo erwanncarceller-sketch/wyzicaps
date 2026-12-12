@@ -1,4 +1,4 @@
-# WyziKeyCaps — règles du projet
+# WyziCaps — règles du projet
 
 ## Objectif
 
@@ -20,6 +20,7 @@ Construire un site clair, rapide, accessible et maintenable. `PROJECT.md`, `bran
 - Jamais de secret dans Git ; placeholders uniquement dans `.env.example`.
 - L’indexation reste désactivée jusqu’à validation explicite de la publication.
 - Le pied de page, les mentions légales et la politique de confidentialité sont obligatoires ; compléter `content/legal.ts` avant publication.
+- Thème League of Legends : les illustrations des champions (© Riot Games) restent hors de git (`public/fan-art/`, téléchargées par `pnpm fan-art:fetch`) et la publication reste bloquée par `scripts/release-check.mjs` tant que `content/fan-art.json` les active ou que des produits citent un champion. Voir `docs/BRAND.md`.
 - Ne pas ajouter de bannière cookies par défaut : auditer les traceurs réels et recueillir le consentement uniquement lorsque la réglementation l’exige.
 
 ## Vérification

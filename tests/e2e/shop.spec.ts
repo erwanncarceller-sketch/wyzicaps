@@ -1,9 +1,9 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
-import { CATEGORIES, PRODUCTS, SHIPPING, formatPrice, getProduct } from "../../content/products";
+import { CATEGORIES, PRODUCTS, REGIONS, SHIPPING, formatPrice, getProduct } from "../../content/products";
 
 const tags = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
-const CART_KEY = "wyzikeycaps:panier:v1";
+const CART_KEY = "wyzicaps:panier:v1";
 
 async function visibleNames(page: Page): Promise<string[]> {
   return page.locator(".product-grid .product-card h3").allInnerTexts();
@@ -32,6 +32,18 @@ test.describe("cohérence des données", () => {
       expect(product.includes.length).toBeGreaterThan(0);
       expect(product.art.colors).toHaveLength(3);
       for (const color of product.art.colors) expect(color).toMatch(/^#[0-9A-Fa-f]{6}$/);
+    }
+  });
+
+  test("régions et champions cohérents", () => {
+    const regions = REGIONS.map((region) => region.id);
+    for (const product of PRODUCTS) {
+      expect(regions).toContain(product.region);
+      expect(product.champion).toMatch(/^[A-Z][A-Za-z]+$/);
+      expect(product.description.join(" ")).toContain(product.champion);
+    }
+    for (const region of REGIONS) {
+      expect(getProduct(region.flagship)?.region).toBe(region.id);
     }
   });
 
@@ -121,8 +133,8 @@ test.describe("panier", () => {
   });
 
   test("ajout, persistance, quantité et suppression", async ({ page }) => {
-    const product = getProduct("brume");
-    if (!product) throw new Error("produit brume absent");
+    const product = getProduct("renarde-celeste");
+    if (!product) throw new Error("produit renarde-celeste absent");
     await page.goto(`/boutique/${product.slug}`);
     await page.getByRole("button", { name: /Ajouter au panier/ }).click();
     await expect(page.locator(".add-to-cart__status")).toHaveText("Ajouté au panier");
@@ -153,15 +165,15 @@ test.describe("panier", () => {
   });
 
   test("la quantité est plafonnée à 10", async ({ page }) => {
-    await seedCart(page, [{ slug: "extracteur-acier", qty: 10 }]);
+    await seedCart(page, [{ slug: "extracteur-hextech", qty: 10 }]);
     await page.goto("/panier");
     await expect(page.getByRole("button", { name: /Augmenter la quantité/ })).toBeDisabled();
   });
 
   test("livraison offerte au-dessus du seuil", async ({ page }) => {
-    const set = getProduct("brume");
+    const set = getProduct("renarde-celeste");
     expect(set && set.priceCents >= SHIPPING.freeFromCents).toBe(true);
-    await seedCart(page, [{ slug: "brume", qty: 1 }]);
+    await seedCart(page, [{ slug: "renarde-celeste", qty: 1 }]);
     await page.goto("/panier");
     const shippingRow = page.locator(".cart__summary dl > div").filter({ hasText: "Livraison" });
     await expect(shippingRow).toContainText("Offerte");
@@ -169,9 +181,9 @@ test.describe("panier", () => {
   });
 
   test("livraison payante sous le seuil", async ({ page }) => {
-    const tool = getProduct("extracteur-acier");
+    const tool = getProduct("extracteur-hextech");
     expect(tool && tool.priceCents < SHIPPING.freeFromCents).toBe(true);
-    await seedCart(page, [{ slug: "extracteur-acier", qty: 1 }]);
+    await seedCart(page, [{ slug: "extracteur-hextech", qty: 1 }]);
     await page.goto("/panier");
     const shippingRow = page.locator(".cart__summary dl > div").filter({ hasText: "Livraison" });
     await expect(shippingRow).toContainText(formatPrice(SHIPPING.flatCents));
@@ -179,7 +191,7 @@ test.describe("panier", () => {
   });
 
   test("la validation reste une démonstration", async ({ page }) => {
-    await seedCart(page, [{ slug: "brume", qty: 1 }]);
+    await seedCart(page, [{ slug: "renarde-celeste", qty: 1 }]);
     await page.goto("/panier");
     await page.getByRole("button", { name: "Valider la commande (démo)" }).click();
     await expect(page.locator(".cart__status")).toContainText("aucun paiement n’est pris");
@@ -191,7 +203,7 @@ test.describe("panier", () => {
     page.on("console", (message) => {
       if (message.type() === "error") errors.push(message.text());
     });
-    for (const corrupt of ["{pas du json", "{\"a\":1}", JSON.stringify([{ slug: "inconnu", qty: 1 }, { slug: "brume", qty: 99 }, null, 3])]) {
+    for (const corrupt of ["{pas du json", "{\"a\":1}", JSON.stringify([{ slug: "inconnu", qty: 1 }, { slug: "renarde-celeste", qty: 99 }, null, 3])]) {
       await page.goto("/");
       await page.evaluate(([key, value]) => window.localStorage.setItem(key, value), [CART_KEY, corrupt]);
       await page.goto("/panier");
@@ -212,10 +224,10 @@ test("aucune requête hors origine", async ({ page, baseURL }) => {
   });
   await page.goto("/");
   await page.goto("/boutique");
-  await page.goto("/boutique/brume");
+  await page.goto("/boutique/renarde-celeste");
   await page.getByRole("button", { name: /Ajouter au panier/ }).click();
   await page.goto("/panier");
-  await expect(page.getByRole("link", { name: "Brume" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Renarde céleste" })).toBeVisible();
   expect(foreign).toEqual([]);
 });
 

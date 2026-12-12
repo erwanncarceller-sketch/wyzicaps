@@ -1,10 +1,11 @@
 import { ShopCatalogue } from "@/app/components/shop/shop-catalogue";
 import { SiteHeader } from "@/app/components/site-header";
+import { getFanArt } from "@/app/lib/fan-art";
 import { pageMetadata } from "@/content/pages";
-
+import { PRODUCTS } from "@/content/products";
 export const metadata = pageMetadata("/boutique");
-
 export default function ShopPage() {
+  const portraits = Object.fromEntries(PRODUCTS.map((product) => [product.slug, getFanArt(product.champion).loading]));
   return (
     <>
       <SiteHeader current="/boutique" />
@@ -12,9 +13,9 @@ export default function ShopPage() {
         <div className="section-heading section section--tight">
           <p className="eyebrow">Boutique</p>
           <h1>Toutes les touches</h1>
-          <p className="lead">Quatorze références, de la touche unique au jeu complet. Filtrez par catégorie ou par profil.</p>
+          <p className="lead">Quatorze créations venues de six régions de Runeterra, de la touche unique au jeu complet. Filtrez par catégorie, région ou profil.</p>
         </div>
-        <ShopCatalogue />
+        <ShopCatalogue portraits={portraits} />
       </main>
     </>
   );

@@ -5,7 +5,7 @@ import { getProduct } from "@/content/products";
 
 export type CartLine = { readonly slug: string; readonly qty: number };
 
-export const CART_KEY = "wyzikeycaps:panier:v1";
+export const CART_KEY = "wyzicaps:panier:v1";
 export const MAX_QTY = 10;
 
 const EMPTY: readonly CartLine[] = [];

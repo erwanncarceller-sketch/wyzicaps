@@ -2,7 +2,11 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 
-const HEX = { papier: "#F7F2E9", encre: "#1F2233", ardoise: "#34456B", sable: "#E6DDCB", mandarine: "#FF6B4A" };
+/** Les cinq couleurs de la charte. */
+const HEX = { abysse: "#070B14", nuit: "#0E1A2B", parchemin: "#F0E6D2", or: "#C8AA6E", rune: "#0AC8B9" };
+/** Dérivés documentés dans docs/BRAND.md : Parchemin atténué (75 % sur Nuit) et filet d'Or (35 % sur Abysse). */
+const DERIVED = { attenue: "#B8B3A8", filet: "#4B4334" };
+const ALL = { ...HEX, ...DERIVED };
 
 function luminance(hex) {
   const channels = [1, 3, 5].map((index) => {
@@ -15,6 +19,11 @@ function luminance(hex) {
 function ratio(a, b) {
   const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
   return (hi + 0.05) / (lo + 0.05);
+}
+
+function mix(a, b, amount) {
+  const channel = (hex, index) => parseInt(hex.slice(index, index + 2), 16);
+  return `#${[1, 3, 5].map((index) => Math.round(channel(a, index) + (channel(b, index) - channel(a, index)) * amount).toString(16).padStart(2, "0")).join("").toUpperCase()}`;
 }
 
 async function rootTokens() {
@@ -35,40 +44,52 @@ test("branding.json et le bloc theme de globals.css portent les mêmes couleurs"
     primaryContrast: "primary-contrast",
     border: "border",
     accent: "accent",
-    accentContrast: "accent-contrast",
-    sand: "sand"
+    accentContrast: "accent-contrast"
   };
   for (const [key, token] of Object.entries(map)) {
     assert.equal(tokens[token]?.toLowerCase(), branding.colors[key].toLowerCase(), `${key} / --${token}`);
   }
-  assert.equal(branding.theme, "wyzikeycaps");
+  assert.equal(branding.theme, "wyzicaps");
   for (const font of ["sans", "display", "mono"]) {
     assert.equal(tokens[`font-${font}`], branding.typography[font], `police ${font}`);
   }
+  const used = new Set(Object.values(branding.colors).map((value) => value.toUpperCase()));
+  for (const value of used) assert.ok(Object.values(ALL).includes(value), `${value} n'appartient ni à la palette ni à ses dérivés`);
+});
+
+test("les dérivés sont bien calculés depuis la palette", () => {
+  assert.equal(mix(HEX.parchemin, HEX.nuit, 0.25), DERIVED.attenue);
+  assert.equal(mix(HEX.or, HEX.abysse, 0.65), DERIVED.filet);
 });
 
 test("les paires texte/fond utilisées respectent le contraste WCAG", () => {
   const text = [
-    ["encre", "papier"],
-    ["encre", "sable"],
-    ["ardoise", "papier"],
-    ["ardoise", "sable"],
-    ["papier", "ardoise"],
-    ["encre", "mandarine"]
+    ["parchemin", "abysse"],
+    ["parchemin", "nuit"],
+    ["attenue", "abysse"],
+    ["attenue", "nuit"],
+    ["or", "abysse"],
+    ["or", "nuit"],
+    ["rune", "abysse"],
+    ["rune", "nuit"],
+    ["abysse", "or"],
+    ["abysse", "rune"]
   ];
   for (const [fg, bg] of text) {
-    assert.ok(ratio(HEX[fg], HEX[bg]) >= 4.5, `${fg}/${bg} = ${ratio(HEX[fg], HEX[bg]).toFixed(2)}`);
+    assert.ok(ratio(ALL[fg], ALL[bg]) >= 4.5, `${fg}/${bg} = ${ratio(ALL[fg], ALL[bg]).toFixed(2)}`);
   }
-  assert.ok(ratio("#ffd4d4", HEX.ardoise) >= 4.5, "message d'erreur sur Ardoise");
-  assert.ok(ratio(HEX.mandarine, HEX.ardoise) >= 3, "anneau de focus Mandarine sur Ardoise");
-  assert.ok(ratio(HEX.mandarine, HEX.papier) < 3, "Mandarine/Papier reste interdit pour du texte");
+  assert.ok(ratio(HEX.or, HEX.nuit) >= 3, "bordures de champs Or sur Nuit");
+  assert.ok(ratio(HEX.rune, HEX.nuit) >= 3, "anneau de focus Rune sur Nuit");
+  assert.ok(ratio(DERIVED.filet, HEX.abysse) < 3, "le filet d'Or reste décoratif, jamais porteur de sens");
 });
 
-test("docs/BRAND.md cite les 5 couleurs, la typographie et le ton", async () => {
+test("docs/BRAND.md cite les 5 couleurs, la typographie, le ton et les règles Riot Games", async () => {
   const doc = await readFile("docs/BRAND.md", "utf8");
-  for (const hex of Object.values(HEX)) {
+  for (const hex of Object.values(ALL)) {
     assert.ok(doc.toUpperCase().includes(hex), `${hex} absent de docs/BRAND.md`);
   }
   assert.match(doc, /Typographie/);
+  assert.match(doc, /Cinzel/);
   assert.match(doc, /Ton éditorial/);
+  assert.match(doc, /Riot Games/);
 });

@@ -14,14 +14,17 @@ export default function OpenGraphImage() {
           flexDirection: "column",
           justifyContent: "center",
           padding: 96,
-          background: "#34456B",
-          color: "#F7F2E9"
+          backgroundColor: "#070B14",
+          backgroundImage: "linear-gradient(135deg, #070B14 0%, #0E1A2B 55%, #1B3A4A 100%)",
+          color: "#F0E6D2",
+          border: "12px solid #C8AA6E"
         }}
       >
-        <div style={{ fontSize: 28, letterSpacing: 6, textTransform: "uppercase", opacity: 0.8 }}>Boutique de démonstration</div>
-        <div style={{ fontSize: 96, fontWeight: 700, lineHeight: 1.05, marginTop: 24 }}>{SITE.name}</div>
-        <div style={{ width: 160, height: 10, background: "#FF6B4A", marginTop: 32 }} />
-        <div style={{ fontSize: 36, marginTop: 32 }}>{SITE.tagline}</div>
+        <div style={{ fontSize: 26, letterSpacing: 8, textTransform: "uppercase", color: "#0AC8B9" }}>Keycaps inspirées de League of Legends</div>
+        <div style={{ fontSize: 112, fontWeight: 700, lineHeight: 1.05, marginTop: 24 }}>{SITE.name}</div>
+        <div style={{ width: 180, height: 6, background: "#C8AA6E", marginTop: 32 }} />
+        <div style={{ fontSize: 38, marginTop: 32, color: "#C8AA6E" }}>{SITE.tagline}</div>
+        <div style={{ fontSize: 22, marginTop: 40, color: "#B8B3A8" }}>Boutique de démonstration, projet de fan non affilié à Riot Games.</div>
       </div>
     ),
     size

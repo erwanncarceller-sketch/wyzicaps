@@ -14,22 +14,22 @@ export const PAGES: readonly PageEntry[] = [
   {
     "route": "/",
     "label": "Accueil",
-    "title": "Touches de clavier mécanique à personnaliser",
-    "description": "Jeux de touches, touches uniques et accessoires pour clavier mécanique, choisis et décrits avec soin dans une boutique de démonstration.",
+    "title": "Keycaps inspirées de League of Legends",
+    "description": "Jeux de touches, touches artisanales et accessoires pour clavier mécanique, inspirés des champions de League of Legends, dans une boutique de démonstration.",
     "nav": false
   },
   {
     "route": "/boutique",
     "label": "Boutique",
     "title": "Boutique de touches et d’accessoires",
-    "description": "Parcourez les jeux de touches, touches uniques et accessoires de la boutique, filtrés par catégorie, profil et prix.",
+    "description": "Parcourez les jeux de touches, touches uniques et accessoires de la boutique, filtrés par catégorie, région, profil et prix.",
     "nav": true
   },
   {
     "route": "/a-propos",
     "label": "À propos",
     "title": "L’atelier et sa manière de faire",
-    "description": "L’histoire imaginaire de l’atelier WyziKeyCaps, ses matériaux, sa méthode et ses trois engagements.",
+    "description": "L’histoire imaginaire de l’atelier WyziCaps, projet de fan de League of Legends : ses matériaux, sa méthode et ses trois engagements.",
     "nav": true
   },
   {

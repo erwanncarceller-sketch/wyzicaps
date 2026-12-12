@@ -1,29 +1,28 @@
 {
   "$schemaVersion": 1,
   "project": {
-    "name": "WyziKeyCaps",
-    "slug": "wyzikeycaps"
+    "name": "WyziCaps",
+    "slug": "wyzicaps"
   },
   "colors": {
-    "background": "#F7F2E9",
-    "surface": "#F7F2E9",
-    "text": "#1F2233",
-    "muted": "#34456B",
-    "primary": "#34456B",
-    "primaryContrast": "#F7F2E9",
-    "border": "#E6DDCB",
-    "accent": "#FF6B4A",
-    "accentContrast": "#1F2233",
-    "sand": "#E6DDCB"
+    "background": "#070B14",
+    "surface": "#0E1A2B",
+    "text": "#F0E6D2",
+    "muted": "#B8B3A8",
+    "primary": "#C8AA6E",
+    "primaryContrast": "#070B14",
+    "border": "#4B4334",
+    "accent": "#0AC8B9",
+    "accentContrast": "#070B14"
   },
   "typography": {
     "sans": "system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
-    "display": "'Avenir Next', 'Segoe UI Variable Display', 'Segoe UI', system-ui, sans-serif",
+    "display": "var(--font-cinzel), 'Trajan Pro', Georgia, serif",
     "mono": "ui-monospace, 'Cascadia Code', 'SF Mono', Consolas, monospace"
   },
   "shape": {
-    "radiusSmall": "0.5rem",
-    "radiusLarge": "1rem"
+    "radiusSmall": "0.25rem",
+    "radiusLarge": "0.5rem"
   },
-  "theme": "wyzikeycaps"
+  "theme": "wyzicaps"
 }

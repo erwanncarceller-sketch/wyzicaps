@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { BrandMark } from "@/app/components/brand-mark";
+import { FAN_ART_ENABLED } from "@/app/lib/fan-art";
 import { SITE } from "@/content/site";
-
 export function SiteFooter() {
   return (
     <footer className="site-footer">
@@ -34,9 +34,17 @@ export function SiteFooter() {
             </ul>
           </nav>
         </div>
-        <p className="site-footer__copy">© {new Date().getFullYear()} {SITE.name}</p>
+        <div className="site-footer__legal">
+          <p className="site-footer__copy">© {new Date().getFullYear()} {SITE.name}</p>
+          <p className="site-footer__riot">
+            {SITE.name} est un projet de fan, ni affilié à Riot Games ni approuvé par Riot Games. League of Legends, ses champions et ses
+            régions sont des marques de Riot Games, Inc.
+            {FAN_ART_ENABLED
+              ? ` ${SITE.name} a été créé dans le cadre de la politique « Legal Jibber Jabber » de Riot Games, à l’aide de ressources appartenant à Riot Games. Riot Games ne cautionne ni ne sponsorise ce projet.`
+              : ""}
+          </p>
+        </div>
       </div>
     </footer>
   );
 }
-

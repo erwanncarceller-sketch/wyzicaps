@@ -1,0 +1,7 @@
+{
+  "enabled": true,
+  "owner": "Riot Games",
+  "source": "Data Dragon : illustrations officielles des champions de League of Legends",
+  "usage": "Démo locale non commerciale uniquement. Images non versionnées (public/fan-art/ est ignoré par git) ; scripts/release-check.mjs bloque la publication tant que enabled vaut true.",
+  "champions": ["Ahri", "Jinx", "Yasuo", "Lux", "Thresh", "Ekko", "Braum", "Jayce", "Garen", "Zed", "Ezreal", "Ashe", "Viktor", "Singed"]
+}

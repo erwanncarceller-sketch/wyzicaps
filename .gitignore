@@ -29,3 +29,5 @@ docs/private/
 # Private keys and certificates
 *.pem
 *.key
+# Illustrations League of Legends (© Riot Games) : démo locale uniquement, voir content/fan-art.json
+public/fan-art/

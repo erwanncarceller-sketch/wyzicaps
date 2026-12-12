@@ -1,72 +1,101 @@
-# Charte de marque WyziKeyCaps
+# Charte de marque WyziCaps
 
-WyziKeyCaps est un atelier français imaginaire de keycaps (touches de clavier mécanique). Le site est une boutique de démonstration : aucun paiement, aucune commande enregistrée.
+WyziCaps est un atelier français imaginaire de keycaps (touches de clavier mécanique) inspirées des champions de League of Legends. Le site est une boutique de démonstration : aucun paiement, aucune commande enregistrée. C'est un projet de fan, ni affilié à Riot Games ni approuvé par Riot Games.
 
 ## Positionnement
 
-Une sélection courte et soignée. Promesse : « Votre clavier, votre signature. » Baseline : « Votre clavier a de la personnalité. »
+Chaque création part d'un champion et de sa région de Runeterra : sa palette, ses matières, son caractère. On garde l'esprit du champion, pas son déguisement : un clavier doit rester lisible et agréable au quotidien.
+
+- Promesse : « Chaque champion mérite son clavier. »
+- Baseline : « Des touches dignes de la Faille. »
+- Collections : les six régions (Ionia, Zaun, Demacia, Piltover, Freljord, Îles obscures). Chaque région a une création phare.
 
 ## Ton éditorial
 
-Vouvoiement, phrases courtes, concret (matériau, profil, épaisseur), une pointe d'humour discrète. Pas de superlatifs, pas de jargon sans explication. On écrit « touches » et « jeu de touches » ; « keycaps » reste réservé à la marque et aux spécifications.
+Vouvoiement, phrases courtes, concret (matériau, profil, épaisseur), avec des clins d'œil au jeu que comprennent les joueurs sans exclure les autres. Le vocabulaire du jeu sert la description, jamais l'inverse : on écrit « touches » et « jeu de touches » ; « keycaps » reste réservé à la marque et aux accroches.
 
 Exemples de textes :
 
-1. **Titre d'accueil** : « Votre clavier a de la personnalité. »
-2. **Fiche produit** : « Le Set Brume habille tout le clavier de tons sable. Les légendes sont injectées en double couche : elles ne s'effacent pas. »
-3. **Panier vide** : « Votre panier est vide. Une touche Échap en Mandarine, peut-être ? »
-4. **Erreur de formulaire** : « Erreur : l'adresse e-mail semble incomplète. Il manque probablement le « @ ». »
+1. **Titre d'accueil** : « Des touches dignes de la Faille. »
+2. **Fiche produit** : « Le Set Renarde céleste s'inspire d'Ahri. Les légendes violettes sont injectées en double couche : elles ne s'effacent jamais. »
+3. **Panier vide** : « Votre panier est vide. Les champions vous attendent à l'atelier. »
+4. **Erreur de formulaire** : « Erreur : indiquez une adresse e-mail valide, par exemple nom@exemple.fr. »
 5. **Mention démo** : « Boutique de démonstration : aucun paiement n'est pris et aucune commande n'est enregistrée. »
-6. **Réponse de contact** : « Bonjour, merci pour votre message. Nous vous répondons sous deux jours ouvrés, avec plaisir et sans formule automatique. »
+6. **Contact** : « Écrivez-nous : nous répondons en quelques jours, entre deux parties. »
 
 ## Palette
 
-Cinq couleurs. Pas de blanc pur : le « blanc » est Papier.
+Cinq couleurs, un seul accent vif. L'interface est sombre, comme un écran de jeu la nuit ; les illustrations des champions apportent la couleur.
 
 | Nom | Hex | Rôle | Token CSS |
 | --- | --- | --- | --- |
-| Papier | `#F7F2E9` | fond de page, cartes, texte sur Ardoise et Encre | `--background`, `--surface`, `--primary-contrast` |
-| Encre | `#1F2233` | texte principal, pied de page, texte sur Mandarine | `--text`, `--accent-contrast` |
-| Ardoise | `#34456B` | couleur principale : liens, boutons secondaires, bandeaux, texte atténué, bordures de champs | `--primary`, `--muted` |
-| Sable | `#E6DDCB` | aplats secondaires, fond des visuels produit, bordures décoratives | `--sand`, `--border` |
-| Mandarine | `#FF6B4A` | seul accent vif : bouton « Ajouter au panier », pastilles, soulignements, détails des illustrations, anneau de focus sur fond sombre | `--accent` |
+| Abysse | `#070B14` | fond de page, texte sur Or et sur Rune | `--background`, `--primary-contrast`, `--accent-contrast` |
+| Nuit | `#0E1A2B` | surfaces : cartes, panneaux, pied de page | `--surface` |
+| Parchemin | `#F0E6D2` | texte principal, titres h1 | `--text` |
+| Or | `#C8AA6E` | couleur principale : titres h2 et h3, boutons, liens, cadres, prix | `--primary` |
+| Rune | `#0AC8B9` | seul accent vif : « Ajouter au panier », pastilles, surtitres, focus clavier | `--accent` |
+
+Dérivés autorisés (mélanges de la palette, pas de nouvelle teinte) :
+
+- Parchemin atténué `#B8B3A8` (Parchemin à 75 % sur Nuit) : texte secondaire, `--muted`.
+- Filet d'Or `#4B4334` (Or à 35 % sur Abysse) : bordures décoratives, `--border`.
+- Transparences d'Abysse pour les voiles posés sur les illustrations, d'Or et de Rune pour les lueurs.
+
+Chaque produit porte en plus une « lueur » propre à son champion (violet pour Ahri, rose néon pour Jinx, vert spectral pour Thresh…). Elle colore uniquement l'illustration, les halos et les bordures au survol, jamais du texte.
 
 ### Contrastes (WCAG 2.2)
 
 | Paire | Ratio | Usage |
 | --- | --- | --- |
-| Encre / Papier | 14,11 | texte principal |
-| Encre / Sable | 11,66 | texte sur aplat Sable |
-| Ardoise / Papier | 8,52 | liens, texte atténué, bordures de champs |
-| Ardoise / Sable | 7,05 | texte atténué sur Sable |
-| Papier / Ardoise | 8,52 | texte sur bandeau Ardoise |
-| Encre / Mandarine | 5,58 | texte du bouton d'accent |
-| Mandarine / Ardoise | 3,37 | anneau de focus et graphismes uniquement |
-| Mandarine / Papier | 2,53 | **interdit** pour du texte et pour une bordure porteuse de sens |
+| Parchemin / Abysse | 15,8 | texte principal |
+| Parchemin / Nuit | 14,1 | texte des cartes et panneaux |
+| Parchemin atténué / Nuit | 8,4 | texte secondaire |
+| Or / Abysse | 8,8 | titres, liens, prix |
+| Or / Nuit | 7,9 | titres et bordures de champs dans les panneaux |
+| Rune / Abysse | 9,3 | surtitres, anneau de focus |
+| Abysse / Or | 8,8 | texte des boutons principaux |
+| Abysse / Rune | 9,3 | texte du bouton « Ajouter au panier » et des pastilles |
+| Filet d'Or / Abysse | 2,0 | **décoratif uniquement**, jamais porteur de sens |
 
-### Teintes produit
-
-Hors palette du site : Sauge `#9DB19A`, Rose poudré `#E5B5A6`, Glacier `#A9C1D6`, Moutarde `#D9A94A`. Elles servent uniquement dans les illustrations de touches, jamais dans l'interface, et ne portent jamais une information à elles seules (le nom du produit l'indique toujours).
+Sur une illustration, le texte est toujours posé sur un voile d'Abysse d'au moins 80 % d'opacité.
 
 ## Typographie
 
-Polices système uniquement. La politique de sécurité (CSP) impose `font-src 'self'` et aucune police n'est chargée, donc aucune licence à gérer.
+- Titres, boutons, logo (`--font-display`) : **Cinzel**, capitales romaines gravées, l'esprit des inscriptions de Runeterra. Police auto-hébergée (`app/fonts/Cinzel-Variable.ttf`, SIL Open Font License 1.1, licence dans `app/fonts/OFL.txt`) : aucune requête vers un tiers, compatible avec `font-src 'self'`. Repli : Trajan Pro, Georgia.
+- Texte courant (`--font-sans`) : polices système (system-ui, Segoe UI, Roboto, Helvetica Neue, Arial).
+- Prix, profils, spécifications (`--font-mono`) : ui-monospace, Cascadia Code, SF Mono, Consolas.
 
-- Titres (`--font-display`) : Avenir Next, Segoe UI Variable Display, Segoe UI, system-ui. Graisse 800, interlettrage −0,03 em, pas de serif.
-- Texte (`--font-sans`) : system-ui, Segoe UI, Roboto, Helvetica Neue, Arial.
-- Spécifications, prix, profils (`--font-mono`) : ui-monospace, Cascadia Code, SF Mono, Consolas.
-
-Échelle : corps 1 rem / 1,6 ; h1 `clamp(2.25rem, 6vw, 4.25rem)` ; h2 `clamp(1.75rem, 3.5vw, 2.75rem)`.
+Échelle : corps 1 rem / 1,65 ; h1 `clamp(2.3rem, 5.6vw, 4.4rem)` ; h2 `clamp(1.75rem, 3.4vw, 2.75rem)`. Cinzel ne descend jamais sous 0,875 rem.
 
 ## Formes et mouvement
 
-Coins `--radius-sm` 0,5 rem et `--radius-lg` 1 rem. Ombre quasi nulle (`0 1px 0 var(--sand)`). Style plat, calme. Les transitions durent 200 ms au plus, sur la couleur et le transform seulement, et sont désactivées sous `prefers-reduced-motion: reduce`.
+Coins vifs (`--radius-sm` 0,25 rem, `--radius-lg` 0,5 rem), cadres fins en Filet d'Or avec des équerres d'Or aux angles, comme l'interface du jeu. Ombres profondes, halos lumineux à la couleur du champion.
+
+Le mouvement sert la mise en scène :
+
+- Accueil : fondu entre quatre champions (7 s chacun) avec un lent zoom et des particules. Un bouton « Mettre l'animation en pause » est toujours présent (WCAG 2.2.2).
+- Fiche produit : l'illustration du champion apparaît par un zoom arrière de 1,6 s, une seule fois.
+- Survol : 200 ms au plus, sur la couleur, l'ombre et le transform.
+- Sous `prefers-reduced-motion: reduce`, tout est figé : première scène fixe, aucune particule, aucune transition.
 
 ## Règles d'usage
 
-- Mandarine n'est jamais une couleur de texte sur Papier. Un seul accent Mandarine par écran.
-- Le focus clavier est toujours visible : Ardoise sur fond clair, Mandarine sur fond sombre.
+- Rune est réservé à l'action et à l'attention : un seul bouton Rune par écran.
+- Le focus clavier est toujours visible : anneau Rune de 3 px.
 - La couleur ne porte jamais seule une information.
+- Les illustrations des champions sont décoratives : elles ne remplacent jamais le nom du produit ni l'illustration des touches.
 
-**À faire** : écrire en phrases courtes, indiquer matière et profil, garder beaucoup de Papier autour des produits.
-**À éviter** : blanc pur, rouge d'erreur supplémentaire, majuscules criées, effets d'ombre lourds, polices distantes.
+**À faire** : poser le texte sur un voile sombre, citer matière et profil, garder le champion reconnaissable.
+
+**À éviter** : texte sur une zone claire de l'illustration, plusieurs accents vifs, majuscules criées en dehors de Cinzel, polices distantes.
+
+## Riot Games et propriété intellectuelle
+
+League of Legends, ses champions, ses régions et leurs illustrations appartiennent à Riot Games, Inc. La politique « Legal Jibber Jabber » de Riot Games autorise les projets de fans gratuits et non commerciaux, mais interdit les projets commerciaux et l'usage des noms et marques de Riot sans licence écrite.
+
+Conséquences pour ce projet :
+
+- Les illustrations officielles (Data Dragon) sont téléchargées par `pnpm fan-art:fetch` dans `public/fan-art/`, dossier ignoré par git : elles ne sont jamais versionnées.
+- Le pied de page affiche la mention de projet de fan exigée par Riot Games tant que `content/fan-art.json` les active.
+- `scripts/release-check.mjs` bloque toute publication tant que les illustrations sont actives ou que des produits citent un champion.
+- Pour vendre réellement : obtenir une licence de Riot Games, ou remplacer champions, régions et illustrations par un univers original.

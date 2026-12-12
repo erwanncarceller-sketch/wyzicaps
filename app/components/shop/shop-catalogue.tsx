@@ -1,25 +1,25 @@
 "use client";
-
 import { useState } from "react";
 import { ProductCard } from "@/app/components/shop/product-card";
-import { CATEGORIES, PRODUCTS, type ProductCategory } from "@/content/products";
-
+import { CATEGORIES, PRODUCTS, REGIONS, type ProductCategory } from "@/content/products";
 const PROFILES = ["Cherry", "OEM", "XDA", "SA", "MT3"] as const;
 type SortKey = "selection" | "prix-asc" | "prix-desc";
-
-export function ShopCatalogue() {
+export function ShopCatalogue({ portraits }: { portraits: Readonly<Record<string, string | undefined>> }) {
   const [category, setCategory] = useState<ProductCategory | "all">("all");
+  const [region, setRegion] = useState("all");
   const [profile, setProfile] = useState("all");
   const [sort, setSort] = useState<SortKey>("selection");
-
-  const visible = PRODUCTS.filter((product) => (category === "all" || product.category === category) && (profile === "all" || product.profile === profile)).sort((a, b) => {
+  const visible = PRODUCTS.filter(
+    (product) =>
+      (category === "all" || product.category === category) &&
+      (region === "all" || product.region === region) &&
+      (profile === "all" || product.profile === profile)
+  ).sort((a, b) => {
     if (sort === "prix-asc") return a.priceCents - b.priceCents;
     if (sort === "prix-desc") return b.priceCents - a.priceCents;
     return 0;
   });
-
   const options = [{ id: "all" as const, label: "Tout" }, ...CATEGORIES.map((item) => ({ id: item.id, label: item.label }))];
-
   return (
     <div className="catalogue">
       <div className="catalogue__filters">
@@ -31,6 +31,13 @@ export function ShopCatalogue() {
           ))}
         </div>
         <div className="catalogue__selects">
+          <label>
+            Région
+            <select value={region} onChange={(event) => setRegion(event.target.value)}>
+              <option value="all">Toutes les régions</option>
+              {REGIONS.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
+            </select>
+          </label>
           <label>
             Profil
             <select value={profile} onChange={(event) => setProfile(event.target.value)}>
@@ -54,11 +61,11 @@ export function ShopCatalogue() {
       {visible.length > 0 ? (
         <ul className="product-grid">
           {visible.map((product) => (
-            <li key={product.slug}><ProductCard product={product} /></li>
+            <li key={product.slug}><ProductCard product={product} portrait={portraits[product.slug]} /></li>
           ))}
         </ul>
       ) : (
-        <p className="empty">Aucune touche ne correspond à ces filtres. Essayez un autre profil ou revenez à « Tout ».</p>
+        <p className="empty">Aucune touche ne correspond à ces filtres. Essayez une autre région, un autre profil, ou revenez à « Tout ».</p>
       )}
     </div>
   );

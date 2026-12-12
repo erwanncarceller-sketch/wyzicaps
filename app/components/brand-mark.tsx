@@ -1,16 +1,21 @@
 import { SITE } from "@/content/site";
-
-/** Logo : touche stylisée « W » (Ardoise, avec un point Mandarine) suivie du mot-symbole. */
+/** Logo : touche hexagonale cerclée d'Or, « W » Parchemin et rune turquoise, suivie du mot-symbole. */
 export function BrandMark({ showName = true }: { showName?: boolean }) {
   return (
     <span className="brand-mark">
       <svg className="brand-mark__key" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
-        <rect width="64" height="64" rx="14" fill="#34456B" />
-        <rect x="8" y="7" width="48" height="42" rx="9" fill="none" stroke="#F7F2E9" strokeOpacity="0.35" strokeWidth="2" />
-        <path d="M14 18l7 24 11-16 11 16 7-24" fill="none" stroke="#F7F2E9" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
-        <circle cx="52" cy="14" r="5" fill="#FF6B4A" />
+        <path d="M32 3 L57 17.5 V46.5 L32 61 L7 46.5 V17.5 Z" fill="#0E1A2B" stroke="#C8AA6E" strokeWidth="2.5" strokeLinejoin="round" />
+        <path d="M32 9.5 L51.5 20.75 V43.25 L32 54.5 L12.5 43.25 V20.75 Z" fill="none" stroke="#C8AA6E" strokeOpacity="0.4" strokeWidth="1" />
+        <path d="M18.5 25 l5.5 16.5 l8 -10.5 l8 10.5 l5.5 -16.5" fill="none" stroke="#F0E6D2" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M32 13 l3.2 3.2 l-3.2 3.2 l-3.2 -3.2 Z" fill="#0AC8B9" />
       </svg>
-      {showName ? <span className="brand-mark__name">{SITE.name}</span> : <span className="sr-only">{SITE.name}</span>}
+      {showName ? (
+        <span className="brand-mark__name">
+          Wyzi<span>Caps</span>
+        </span>
+      ) : (
+        <span className="sr-only">{SITE.name}</span>
+      )}
     </span>
   );
 }

@@ -1,12 +1,12 @@
-# WyziKeyCaps — fiche projet
+# WyziCaps — fiche projet
 
 ## Résultat attendu
 
-Boutique de démonstration WyziKeyCaps (keycaps et accessoires de clavier, fictifs) : le visiteur parcourt le catalogue, ouvre une fiche produit et remplit un panier local. Aucun paiement réel.
+Boutique de démonstration WyziCaps (keycaps et accessoires de clavier fictifs, inspirés des champions de League of Legends ; projet de fan non affilié à Riot Games) : le visiteur parcourt le catalogue, ouvre une fiche produit et remplit un panier local. Aucun paiement réel.
 
 ## Public
 
-Passionnés de claviers mécaniques et débutants qui personnalisent leur clavier ; francophones uniquement ; usage mobile (360 px) et bureau.
+Joueurs de League of Legends et passionnés de claviers mécaniques qui personnalisent leur clavier ; francophones uniquement ; usage mobile (360 px) et bureau.
 
 ## Pages et parcours
 
@@ -26,9 +26,9 @@ Passionnés de claviers mécaniques et débutants qui personnalisent leur clavie
 
 ## Suivi d’avancement
 
-- État courant : boutique de démonstration implémentée (charte `docs/BRAND.md`, catalogue de 14 produits, fiches, panier local, tests e2e) ;
+- État courant : refonte WyziCaps (charte sombre Abysse/Nuit/Parchemin/Or/Rune, police Cinzel, 14 produits liés à un champion et à une région, scènes des champions en fond des fiches, accueil animé avec pause, panier local, tests e2e) ;
 - Prochaine action : contrôle visuel et clavier, puis compléter `content/legal.ts` avant toute publication ;
-- Points à confirmer : contenus, identité, légal et solution de contact ;
+- Points à confirmer : contenus, identité, légal, solution de contact, et droits Riot Games (licence ou univers original) avant toute vente ;
 - Contrôles exécutés : pnpm check (voir le dernier commit pour le résultat) ;
 - Livraison : non autorisée.
 

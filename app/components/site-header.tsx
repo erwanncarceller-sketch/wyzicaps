@@ -2,6 +2,7 @@ import Link from "next/link";
 import { BrandMark } from "@/app/components/brand-mark";
 import { CartLink } from "@/app/components/cart/cart-link";
 import { PAGES } from "@/content/pages";
+import { SITE } from "@/content/site";
 
 const links = PAGES.filter((page) => page.nav).map((page) => ({ href: page.route, label: page.label }));
 
@@ -9,7 +10,7 @@ export function SiteHeader({ current }: { current: string }) {
   return (
     <header className="site-header">
       <div className="site-header__inner shell">
-        <Link className="site-header__brand" href="/" aria-label="WyziKeyCaps, accueil">
+        <Link className="site-header__brand" href="/" aria-label={`${SITE.name}, accueil`}>
           <BrandMark />
         </Link>
         <nav className="site-header__nav" aria-label="Navigation principale">

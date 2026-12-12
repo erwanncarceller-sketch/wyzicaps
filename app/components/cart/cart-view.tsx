@@ -18,7 +18,7 @@ export function CartView() {
   if (rows.length === 0) {
     return (
       <div className="empty">
-        <p>Votre panier est vide. Les touches vous attendent à l’atelier.</p>
+        <p>Votre panier est vide. Les champions vous attendent à l’atelier.</p>
         <Link className="button" href="/boutique">Voir la boutique</Link>
       </div>
     );
@@ -32,7 +32,7 @@ export function CartView() {
       <ul className="cart__lines">
         {rows.map(({ product, qty }) => (
           <li className="cart-line" key={product.slug}>
-            <div className="cart-line__visual"><ProductArt product={product} decorative /></div>
+            <div className="cart-line__visual"><ProductArt product={product} decorative variant="cart" /></div>
             <div className="cart-line__info">
               <h2><Link href={`/boutique/${product.slug}`}>{product.name}</Link></h2>
               <p className="cart-line__unit">{formatPrice(product.priceCents)} l’unité</p>

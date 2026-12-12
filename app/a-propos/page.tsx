@@ -2,15 +2,13 @@ import { CardGrid } from "@/app/components/patterns/card-grid";
 import { SectionBlock } from "@/app/components/patterns/section-block";
 import { SiteHeader } from "@/app/components/site-header";
 import { pageMetadata } from "@/content/pages";
-
+import { SITE } from "@/content/site";
 export const metadata = pageMetadata("/a-propos");
-
 const commitments = [
+  { title: "Fidélité", text: "Chaque création part d’un champion : sa palette, ses matières, son caractère. Nous gardons l’esprit, pas le déguisement." },
   { title: "Précision", text: "Matière, épaisseur, profil et disposition sont écrits sur chaque fiche. Rien n’est laissé à deviner." },
-  { title: "Sobriété", text: "Une sélection courte de quatorze références : mieux vaut peu de produits bien choisis que un catalogue sans fin." },
   { title: "Écoute", text: "Un doute sur la compatibilité ? Nous répondons avec votre clavier en tête.", href: "/contact", linkLabel: "Nous écrire" }
 ] as const;
-
 export default function AboutPage() {
   return (
     <>
@@ -19,16 +17,20 @@ export default function AboutPage() {
         <div className="section-heading section">
           <p className="eyebrow">À propos</p>
           <h1>L’atelier et sa manière de faire</h1>
-          <p className="lead">WyziKeyCaps est un atelier imaginaire, né d’une idée simple : un clavier se choisit comme un bon stylo.</p>
+          <p className="lead">{SITE.name} est un atelier imaginaire, né entre deux parties classées : et si chaque champion avait son clavier ?</p>
         </div>
         <section className="prose" aria-labelledby="histoire-title">
           <h2 id="histoire-title">Une histoire inventée</h2>
-          <p>L’atelier est né sur un coin de bureau, avec un extracteur, un tapis de feutre et un clavier qui ne ressemblait à aucun autre. Les touches étaient belles, les descriptions vagues. Nous avons voulu faire l’inverse : des touches soignées et des fiches précises.</p>
+          <p>Tout a commencé sur un coin de bureau, avec un extracteur, un tapis de feutre et une Échap rose néon qui ne ressemblait à aucune autre. Nous avons voulu des touches qui racontent un champion sans crier, et des fiches qui disent précisément ce que l’on achète.</p>
           <p>Ce site est une boutique de démonstration. Les produits, les prix et les engagements sont fictifs : aucun paiement n’est possible et aucune commande n’est enregistrée.</p>
         </section>
         <section className="prose" aria-labelledby="methode-title">
           <h2 id="methode-title">La méthode</h2>
-          <p>Chaque jeu est pensé autour d’une palette réduite, d’un matériau choisi pour sa tenue et d’un profil expliqué en une phrase. Le PBT pour la durée, l’ABS pour la douceur, la résine et l’aluminium pour les touches qui se remarquent.</p>
+          <p>Chaque jeu part d’une région de Runeterra et d’un champion : une palette réduite, un matériau choisi pour sa tenue, un profil expliqué en une phrase. Le PBT pour la durée, l’ABS pour le son, la résine et l’aluminium pour les touches qui se remarquent.</p>
+        </section>
+        <section className="prose" aria-labelledby="fan-title">
+          <h2 id="fan-title">Un projet de fan</h2>
+          <p>{SITE.name} n’est ni affilié à Riot Games ni approuvé par Riot Games. League of Legends, ses champions, ses régions et leurs illustrations appartiennent à Riot Games, Inc. Les illustrations affichées dans cette démo servent uniquement à un usage local et non commercial.</p>
         </section>
         <SectionBlock id="engagements" title="Nos engagements">
           <CardGrid items={commitments} />
