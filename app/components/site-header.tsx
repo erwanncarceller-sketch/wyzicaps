@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { BrandMark } from "@/app/components/brand-mark";
 import { CartLink } from "@/app/components/cart/cart-link";
+import { SiteSearch } from "@/app/components/site-search";
 import { PAGES } from "@/content/pages";
 import { SITE } from "@/content/site";
 const links = PAGES.filter((page) => page.nav).map((page) => ({ href: page.route, label: page.label, universe: page.universe }));
@@ -27,6 +28,7 @@ export function SiteHeader({ current }: { current: string }) {
             );
           })}
         </nav>
+        <SiteSearch />
         <CartLink />
       </div>
     </header>

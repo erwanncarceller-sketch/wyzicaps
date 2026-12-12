@@ -42,20 +42,6 @@ export const PAGES: readonly PageEntry[] = [
     "nav": true
   },
   {
-    "route": "/a-propos",
-    "label": "À propos",
-    "title": "L’atelier et sa manière de faire",
-    "description": "L’histoire imaginaire de l’atelier WyziCaps, projet de fan de League of Legends et de Valorant : ses matériaux, sa méthode et ses engagements.",
-    "nav": true
-  },
-  {
-    "route": "/contact",
-    "label": "Contact",
-    "title": "Écrire à l’atelier",
-    "description": "Une question sur une touche, un tableau ou une commande ? Écrivez à l’atelier avec le formulaire : votre messagerie s’ouvre avec le message prêt.",
-    "nav": true
-  },
-  {
     "route": "/panier",
     "label": "Panier",
     "title": "Votre panier",

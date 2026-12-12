@@ -19,11 +19,11 @@ export function SiteFooter() {
               <li><Link href="/panier">Panier</Link></li>
             </ul>
           </nav>
-          <nav aria-label="Maison">
-            <h2>Maison</h2>
+          <nav aria-label="Univers">
+            <h2>Univers</h2>
             <ul>
-              <li><Link href="/a-propos">À propos</Link></li>
-              <li><Link href="/contact">Contact</Link></li>
+              <li><Link href="/league-of-legends">League of Legends</Link></li>
+              <li><Link href="/valorant">Valorant</Link></li>
             </ul>
           </nav>
           <nav aria-label="Informations légales">

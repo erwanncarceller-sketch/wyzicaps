@@ -1,18 +1,25 @@
 "use client";
 import { useState } from "react";
+import Link from "next/link";
 import { ProductCard, type CardVisual } from "@/app/components/shop/product-card";
 import { CATEGORIES, COLLECTIONS, PRODUCTS, UNIVERSES, type ProductCategory, type Universe } from "@/content/products";
+import { searchProducts } from "@/content/search";
 const PROFILES = ["Cherry", "OEM", "XDA", "SA", "MT3"] as const;
 type SortKey = "selection" | "prix-asc" | "prix-desc";
 
-/** Catalogue filtrable. Les résultats restent rangés par univers : chaque section porte sa propre identité visuelle. */
-export function ShopCatalogue({ visuals }: { visuals: Readonly<Record<string, CardVisual>> }) {
+/**
+ * Catalogue filtrable. Les résultats restent rangés par univers : chaque section porte sa propre identité visuelle.
+ * query vient de l'adresse (?q=), lue par la page côté serveur : les résultats sont dans le HTML dès le premier affichage.
+ */
+export function ShopCatalogue({ visuals, query = "" }: { visuals: Readonly<Record<string, CardVisual>>; query?: string }) {
   const [category, setCategory] = useState<ProductCategory | "all">("all");
   const [universe, setUniverse] = useState<Universe | "all">("all");
   const [collection, setCollection] = useState("all");
   const [profile, setProfile] = useState("all");
   const [sort, setSort] = useState<SortKey>("selection");
-  const visible = PRODUCTS.filter(
+  // Avec une recherche, l'ordre « Sélection » devient l'ordre de pertinence.
+  const base = query ? searchProducts(query) : PRODUCTS;
+  const visible = base.filter(
     (product) =>
       (category === "all" || product.category === category) &&
       (universe === "all" || product.universe === universe) &&
@@ -72,13 +79,19 @@ export function ShopCatalogue({ visuals }: { visuals: Readonly<Record<string, Ca
           <label>
             Trier par
             <select value={sort} onChange={(event) => setSort(event.target.value as SortKey)}>
-              <option value="selection">Sélection de l’atelier</option>
+              <option value="selection">{query ? "Pertinence" : "Sélection de l’atelier"}</option>
               <option value="prix-asc">Prix croissant</option>
               <option value="prix-desc">Prix décroissant</option>
             </select>
           </label>
         </div>
       </div>
+      {query ? (
+        <p className="catalogue__query">
+          Résultats pour « <strong>{query}</strong> »
+          <Link href="/boutique" scroll={false}>Effacer la recherche</Link>
+        </p>
+      ) : null}
       <p className="catalogue__count" role="status">
         {visible.length} {visible.length > 1 ? "produits" : "produit"}
       </p>
@@ -96,6 +109,8 @@ export function ShopCatalogue({ visuals }: { visuals: Readonly<Record<string, Ca
             </ul>
           </section>
         ))
+      ) : query && base.length === 0 ? (
+        <p className="empty">Aucun produit ne correspond à « {query} ». Essayez le nom d’un champion, d’un agent, d’une région ou d’un rôle.</p>
       ) : (
         <p className="empty">Aucun produit ne correspond à ces filtres. Essayez un autre univers, une autre collection, ou revenez à « Tout ».</p>
       )}

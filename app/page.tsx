@@ -101,14 +101,6 @@ export default function HomePage() {
           </ul>
         </section>
 
-        <section className="cta shell" aria-labelledby="cta-title">
-          <div className="cta__body">
-            <p className="eyebrow">Besoin d’un conseil ?</p>
-            <h2 id="cta-title">Un doute sur la compatibilité ?</h2>
-            <p>Toutes nos touches vont sur des switches à tige MX. Écrivez-nous, nous répondons avec le modèle de votre clavier en tête.</p>
-            <Link className="button button--buy" href="/contact">Écrire à l’atelier</Link>
-          </div>
-        </section>
       </main>
     </>
   );

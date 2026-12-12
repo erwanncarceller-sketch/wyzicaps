@@ -19,8 +19,8 @@ export default function PrivacyPage() {
 
       <section aria-labelledby="data-title">
         <h2 id="data-title">Données et finalités</h2>
-        <p>Le formulaire de contact prépare un e-mail dans la messagerie choisie par la personne. Le site ne stocke pas les informations saisies. Les données envoyées servent uniquement à répondre à la demande ; l’hébergeur peut aussi traiter des journaux techniques nécessaires à la sécurité et au fonctionnement du service.</p>
-        <p>Base juridique : intérêt légitime à assurer la sécurité du site et mesures précontractuelles ou consentement selon la nature du message adressé.</p>
+        <p>Le site ne propose ni formulaire, ni compte, ni paiement. La recherche s’effectue dans votre navigateur ; le terme recherché apparaît seulement dans l’adresse de la page de résultats et n’est associé à aucune donnée personnelle. Un e-mail adressé à l’adresse ci-dessus sert uniquement à y répondre. L’hébergeur peut traiter des journaux techniques nécessaires à la sécurité et au fonctionnement du service.</p>
+        <p>Base juridique : intérêt légitime à assurer la sécurité du site ; pour un e-mail reçu, mesures précontractuelles ou consentement selon la nature du message.</p>
       </section>
 
       <section aria-labelledby="retention-title">

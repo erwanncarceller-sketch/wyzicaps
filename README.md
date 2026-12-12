@@ -16,7 +16,8 @@ Puis ouvrir <http://localhost:3000>.
 - `/` : écran de choix entre les deux univers, puis une vitrine par univers.
 - `/league-of-legends` : keycaps et tableaux, classés par région de Runeterra.
 - `/valorant` : keycaps, classées par rôle d'agent.
-- `/boutique` : tout le catalogue, filtrable, rangé en une section par univers.
+- `/boutique` : tout le catalogue, filtrable, rangé en une section par univers ; `/boutique?q=…` affiche les résultats d'une recherche.
+- Barre de recherche dans l'en-tête (`app/components/site-search.tsx`) : suggestions au fil de la frappe, au clavier comme à la souris. Le moteur (`content/search.ts`) tourne dans le navigateur, sans service externe.
 - `/boutique/<slug>` : fiche produit, décorée par le personnage de son univers.
 
 Le socle WyziCaps (en-tête, pied de page, pages communes) est neutre ; chaque univers remplace les jetons CSS dans sa zone (`[data-universe="lol"]`, `[data-universe="valorant"]`). Voir `docs/BRAND.md`.

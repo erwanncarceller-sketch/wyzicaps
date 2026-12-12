@@ -99,10 +99,10 @@ test.describe("catalogue", () => {
 
   test("filtre par univers puis par collection", async ({ page }) => {
     await page.goto("/boutique");
-    await page.getByLabel("Univers").selectOption("valorant");
+    await page.locator(".catalogue").getByLabel("Univers").selectOption("valorant");
     await expect(page.locator(".product-grid .product-card")).toHaveCount(productsOf("valorant").length);
     await expect(page.locator('.catalogue__universe[data-universe="lol"]')).toHaveCount(0);
-    await page.getByLabel("Collection").selectOption("duellistes");
+    await page.locator(".catalogue").getByLabel("Collection").selectOption("duellistes");
     const expected = PRODUCTS.filter((product) => product.collection === "duellistes");
     await expect(page.locator(".product-grid .product-card")).toHaveCount(expected.length);
   });
@@ -312,5 +312,5 @@ test("prefers-reduced-motion neutralise les transitions", async ({ page }) => {
   await page.goto("/boutique");
   const durations = await page.locator(".button, .chip").evaluateAll((nodes) => nodes.map((node) => getComputedStyle(node).transitionDuration));
   expect(durations.length).toBeGreaterThan(0);
-  for (const duration of durations) expect(duration.split(",").every((part) => parseFloat(part) === 0)).toBe(true);
+  expect(durations.filter((duration) => !duration.split(",").every((part) => parseFloat(part) === 0))).toEqual([]);
 });

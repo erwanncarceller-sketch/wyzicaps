@@ -51,10 +51,13 @@ test("les en-têtes de sécurité sont déclarés", async () => {
 });
 test("socle SEO et accessibilité présent", async () => {
   const layout = await readFile("app/layout.tsx", "utf8");
-  const form = await readFile("app/components/contact-form.tsx", "utf8");
+  const search = await readFile("app/components/site-search.tsx", "utf8");
   const robots = await readFile("app/robots.ts", "utf8");
   assert.match(layout, /skip-link/);
-  assert.match(form, /aria-describedby/);
+  assert.match(layout, /data-scroll-behavior="smooth"/);
+  assert.match(search, /role="combobox"/);
+  assert.match(search, /htmlFor=\{INPUT_ID\}/);
+  assert.match(search, /aria-activedescendant/);
   assert.match(robots, /NEXT_PUBLIC_SITE_INDEXABLE/);
   for (const file of ["app/sitemap.ts", "app/not-found.tsx", "app/icon.svg", "app/opengraph-image.tsx", "public/ASSETS.md"]) {
     await access(file);

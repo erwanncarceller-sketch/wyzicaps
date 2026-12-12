@@ -13,7 +13,7 @@ WyziCaps est un atelier français imaginaire de keycaps (touches de clavier méc
 
 Le site est construit en trois couches, pour que les deux univers cohabitent sans se marcher dessus :
 
-1. **Le socle WyziCaps** habille l'en-tête, le pied de page et les pages communes (accueil, boutique, panier, contact, pages légales). Il est neutre : Abysse, Nuit et Parchemin, polices système. Il ne prend jamais la couleur d'un univers.
+1. **Le socle WyziCaps** habille l'en-tête (avec la barre de recherche), le pied de page et les pages communes (accueil, boutique, panier, pages légales). Il est neutre : Abysse, Nuit et Parchemin, polices système. Il ne prend jamais la couleur d'un univers.
 2. **L'univers League of Legends** (`[data-universe="lol"]`) : Or et Rune, police Cinzel, équerres d'Or aux angles, trame hexagonale.
 3. **L'univers Valorant** (`[data-universe="valorant"]`) : Rouge et Os, police Teko en capitales, angles coupés, trait rouge, grille tactique.
 

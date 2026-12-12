@@ -10,10 +10,10 @@ Joueurs de League of Legends et de Valorant, passionnés de claviers mécaniques
 
 ## Pages et parcours
 
-- [x] arborescence : `/`, `/league-of-legends`, `/valorant`, `/boutique`, `/boutique/<slug>`, `/panier`, `/a-propos`, `/contact`, pages légales ;
+- [x] arborescence : `/`, `/league-of-legends`, `/valorant`, `/boutique` (avec recherche `?q=`), `/boutique/<slug>`, `/panier`, pages légales ; les pages À propos et Contact ont été retirées (récupérables dans l’historique git) ;
 - [x] appel à l’action principal : « Ajouter au panier » ;
 - [ ] contenus réels disponibles (le catalogue est fictif) ;
-- [x] états vide, erreur et succès identifiés (panier vide, filtres sans résultat, erreurs du formulaire de contact, validation de démonstration).
+- [x] états vide, erreur et succès identifiés (panier vide, filtres ou recherche sans résultat, validation de démonstration).
 - [ ] identité, statut, adresse et identifiants professionnels de l’éditeur confirmés ;
 - [ ] hébergeur et traitements de données confirmés ;
 - [ ] décision relative aux cookies documentée.
@@ -50,5 +50,5 @@ Joueurs de League of Legends et de Valorant, passionnés de claviers mécaniques
 Pages demandées (à construire) :
 
 - [ ] `/boutique` : Boutique
-- [ ] `/a-propos` : À propos
-- [ ] `/contact` : Contact
+- [ ] `/a-propos` : À propos (retirée à la demande, à recréer si besoin)
+- [ ] `/contact` : Contact (retirée à la demande, à recréer si besoin)

@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
-const pages = ["/", "/league-of-legends", "/valorant", "/boutique", "/boutique/renarde-celeste", "/boutique/set-vent-arriere", "/boutique/tableau-renarde-neuf-queues", "/a-propos", "/contact", "/panier", "/mentions-legales", "/confidentialite"] as const;
+const pages = ["/", "/league-of-legends", "/valorant", "/boutique", "/boutique/renarde-celeste", "/boutique/set-vent-arriere", "/boutique/tableau-renarde-neuf-queues", "/panier", "/mentions-legales", "/confidentialite"] as const;
 for (const path of pages) {
   test.describe(path, () => {
     test("aucune violation axe WCAG 2.2 AA", async ({ page }) => {
