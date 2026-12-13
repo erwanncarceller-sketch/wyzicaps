@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { UniverseHero } from "@/app/components/scene-stack";
 import { ProductCard } from "@/app/components/shop/product-card";
 import { SiteHeader } from "@/app/components/site-header";
-import { getCatalogByUniverse } from "@/app/lib/catalog";
+import { getCatalog } from "@/app/lib/catalog";
 import { getCardVisual } from "@/app/lib/fan-art";
 import { getLocale } from "@/app/lib/locale-server";
 import { UI_COPY, UNIVERSES_COPY } from "@/content/i18n";
@@ -16,7 +16,8 @@ export async function generateMetadata(): Promise<Metadata> {
 const HERO = ["faux-des-ombres", "renarde-celeste", "dame-de-lumiere", "epee-des-darkin"] as const;
 
 export default async function LeagueOfLegendsPage() {
-  const [locale, keycaps] = await Promise.all([getLocale(), getCatalogByUniverse("lol")]);
+  const [locale, catalog] = await Promise.all([getLocale(), getCatalog()]);
+  const keycaps = catalog.products.filter((product) => product.universe === "lol");
   const copy = UI_COPY[locale].universePage;
   const uInfo = UNIVERSES_COPY[locale].lol;
   const universe = getUniverse("lol");
@@ -36,6 +37,7 @@ export default async function LeagueOfLegendsPage() {
             { href: "#keycaps", label: copy.lolCtaPrimary, primary: true }
           ]}
           locale={locale}
+          translations={catalog.translations}
         />
 
         <section className="section shell" id="keycaps" aria-labelledby="keycaps-title">
@@ -46,7 +48,7 @@ export default async function LeagueOfLegendsPage() {
           </div>
           <ul className="product-grid">
             {keycaps.map((product) => (
-              <li key={product.slug}><ProductCard product={product} visual={getCardVisual(product)} locale={locale} /></li>
+              <li key={product.slug}><ProductCard product={product} visual={getCardVisual(product)} locale={locale} translations={catalog.translations} /></li>
             ))}
           </ul>
         </section>

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { UniverseHero } from "@/app/components/scene-stack";
 import { ProductCard } from "@/app/components/shop/product-card";
 import { SiteHeader } from "@/app/components/site-header";
-import { getCatalogByUniverse } from "@/app/lib/catalog";
+import { getCatalog } from "@/app/lib/catalog";
 import { getCardVisual } from "@/app/lib/fan-art";
 import { getLocale } from "@/app/lib/locale-server";
 import { UI_COPY, UNIVERSES_COPY } from "@/content/i18n";
@@ -16,7 +16,8 @@ export async function generateMetadata(): Promise<Metadata> {
 const HERO = ["set-vent-arriere", "set-imperatrice", "set-nid-de-viper", "set-revanche-ardente"] as const;
 
 export default async function ValorantPage() {
-  const [locale, keycaps] = await Promise.all([getLocale(), getCatalogByUniverse("valorant")]);
+  const [locale, catalog] = await Promise.all([getLocale(), getCatalog()]);
+  const keycaps = catalog.products.filter((product) => product.universe === "valorant");
   const copy = UI_COPY[locale].universePage;
   const uInfo = UNIVERSES_COPY[locale].valorant;
   const universe = getUniverse("valorant");
@@ -36,6 +37,7 @@ export default async function ValorantPage() {
             { href: "#keycaps", label: copy.valoCtaPrimary, primary: true }
           ]}
           locale={locale}
+          translations={catalog.translations}
         />
 
         <section className="section shell" id="keycaps" aria-labelledby="keycaps-title">
@@ -46,7 +48,7 @@ export default async function ValorantPage() {
           </div>
           <ul className="product-grid">
             {keycaps.map((product) => (
-              <li key={product.slug}><ProductCard product={product} visual={getCardVisual(product)} locale={locale} /></li>
+              <li key={product.slug}><ProductCard product={product} visual={getCardVisual(product)} locale={locale} translations={catalog.translations} /></li>
             ))}
           </ul>
         </section>

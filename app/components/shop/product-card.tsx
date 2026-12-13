@@ -4,7 +4,7 @@ import { ProductArt } from "@/app/components/shop/product-art";
 import { ProductCardInteractive } from "@/app/components/shop/product-card-interactive";
 import { DEFAULT_LOCALE, type Locale } from "@/content/i18n";
 import { categoryShortLabel, getLocalizedCardPrice, localizeBadge, localizeProduct, type ProductTranslationsMap } from "@/content/product-i18n";
-import { getVariantPhoto, type Product } from "@/content/products";
+import { getVariantPhoto, type Product } from "@/content/product-helpers";
 
 /** Visuels Riot Games en petit format (voir getCardVisual dans app/lib/fan-art.ts), absents si non téléchargés. */
 export type CardVisual = { backdrop?: string; figure?: string; portrait?: string; print?: string };

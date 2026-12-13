@@ -108,6 +108,7 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
       <main id="contenu" tabIndex={-1} data-universe={product.universe}>
         <ProductDetail
           product={product}
+          productTranslation={catalog.translations[product.slug]}
           universe={universe}
           categoryLabel={categoryLabel}
           figureName={figureDisplayName(product.figure, locale)}
@@ -124,7 +125,7 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
               <h2 id="related-title">{copy.relatedTitle}</h2>
               <ul className="product-grid">
                 {related.map((item) => (
-                  <li key={item.slug}><ProductCard product={item} visual={getCardVisual(item)} locale={locale} /></li>
+                  <li key={item.slug}><ProductCard product={item} visual={getCardVisual(item)} locale={locale} translations={catalog.translations} /></li>
                 ))}
               </ul>
             </section>

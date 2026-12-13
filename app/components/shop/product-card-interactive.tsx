@@ -9,7 +9,7 @@ import { useLocale } from "@/app/components/locale-provider";
 import type { CardVisual } from "@/app/components/shop/product-card";
 import { UI_COPY, formatLocalizedPrice } from "@/content/i18n";
 import { categoryShortLabel, localizeBadge, localizeProduct, variantShortChip } from "@/content/product-i18n";
-import { getVariantPhoto, type Product } from "@/content/products";
+import { getVariantPhoto, type Product } from "@/content/product-helpers";
 
 type ProductCardInteractiveProps = {
   product: Product;
@@ -68,6 +68,7 @@ export function ProductCardInteractive({ product: rawProduct, visual = {}, style
               aria-hidden="true"
               width={1024}
               height={768}
+              loading="lazy"
               unoptimized
               decoding="async"
             />

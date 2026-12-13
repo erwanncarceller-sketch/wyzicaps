@@ -6,7 +6,7 @@ import { useCatalog } from "@/app/components/catalog-provider";
 import { useLocale } from "@/app/components/locale-provider";
 import { CATEGORIES_COPY, UI_COPY } from "@/content/i18n";
 import { getLocalizedCardPrice, localizeProduct } from "@/content/product-i18n";
-import { getUniverse } from "@/content/products";
+import { getUniverse } from "@/content/product-helpers";
 import { searchProducts } from "@/content/search";
 
 const MAX_SUGGESTIONS = 6;

@@ -5,7 +5,7 @@ import { useCatalog } from "@/app/components/catalog-provider";
 import { useLocale } from "@/app/components/locale-provider";
 import { ProductCard, type CardVisual } from "@/app/components/shop/product-card";
 import { CATEGORIES_COPY, UI_COPY } from "@/content/i18n";
-import { CATEGORIES, UNIVERSES, getMinPriceCents, type ProductCategory, type Universe } from "@/content/products";
+import { CATEGORIES, UNIVERSES, getMinPriceCents, type ProductCategory, type Universe } from "@/content/product-helpers";
 import { searchProducts } from "@/content/search";
 
 type SortKey = "selection" | "prix-asc" | "prix-desc";

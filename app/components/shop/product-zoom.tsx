@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { useLocale } from "@/app/components/locale-provider";
 import { ProductArt } from "@/app/components/shop/product-art";
 import { UI_COPY } from "@/content/i18n";
-import type { Product, ProductMedia, Universe } from "@/content/products";
+import type { Product, ProductMedia, Universe } from "@/content/product-helpers";
 
 type ProductZoomProps = {
   product: Pick<Product, "slug" | "name" | "art" | "photo" | "photos">;

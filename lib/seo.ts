@@ -1,4 +1,9 @@
+import { preconnect } from "react-dom";
 import type { Locale } from "@/content/i18n";
+
+export function preconnectSanityCdn() {
+  preconnect("https://cdn.sanity.io", { crossOrigin: "anonymous" });
+}
 import { localizeProduct } from "@/content/product-i18n";
 import type { ProductCopy } from "@/content/product-translations";
 import {

@@ -4,11 +4,11 @@ import type { ReactNode } from "react";
 import { CatalogProvider } from "@/app/components/catalog-provider";
 import { LocaleProvider } from "@/app/components/locale-provider";
 import { SiteFooter } from "@/app/components/site-footer";
-import { getCatalog } from "@/app/lib/catalog";
+import { getCatalog, toClientCatalog } from "@/app/lib/catalog";
 import { getLocale } from "@/app/lib/locale-server";
 import { LOCALE_OPTIONS, UI_COPY } from "@/content/i18n";
 import { SITE } from "@/content/site";
-import { buildOrganizationJsonLd, serializeJsonLd } from "@/lib/seo";
+import { buildOrganizationJsonLd, preconnectSanityCdn, serializeJsonLd } from "@/lib/seo";
 import "./globals.css";
 
 // Polices des univers, auto-hébergées (SIL Open Font License 1.1, licences dans app/fonts/) : compatibles avec font-src 'self'.
@@ -72,7 +72,9 @@ export const viewport: Viewport = {
 };
 
 export default async function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
+  preconnectSanityCdn();
   const [locale, catalog] = await Promise.all([getLocale(), getCatalog()]);
+  const clientCatalog = toClientCatalog(catalog);
   const copy = UI_COPY[locale];
   return (
     // data-scroll-behavior : depuis Next 16, sans cet attribut, le défilement doux (globals.css) reste actif pendant
@@ -84,7 +86,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
           dangerouslySetInnerHTML={{ __html: serializeJsonLd(buildOrganizationJsonLd(siteUrl)) }}
         />
         <LocaleProvider initialLocale={locale}>
-          <CatalogProvider products={catalog.products} translations={catalog.translations}>
+          <CatalogProvider products={clientCatalog.products} translations={clientCatalog.translations}>
             <a className="skip-link" href="#contenu">{copy.skipLink}</a>
             {children}
             <SiteFooter />

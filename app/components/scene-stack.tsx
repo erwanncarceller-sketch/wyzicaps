@@ -4,8 +4,8 @@ import { HeroStage } from "@/app/components/hero-stage";
 import { ProductArt } from "@/app/components/shop/product-art";
 import { cssSized, getSceneVisual } from "@/app/lib/fan-art";
 import { DEFAULT_LOCALE, UI_COPY, formatLocalizedPrice, type Locale } from "@/content/i18n";
-import { figureDisplayName, localizeProduct } from "@/content/product-i18n";
-import { type Product, type UniverseInfo } from "@/content/products";
+import { figureDisplayName, localizeProduct, type ProductTranslationsMap } from "@/content/product-i18n";
+import { type Product, type UniverseInfo } from "@/content/product-helpers";
 
 /**
  * Pile de quatre scènes en fondu (7 s chacune, voir .hero__scene dans globals.css).
@@ -55,6 +55,7 @@ export function UniverseHero({
   lead,
   actions,
   locale = DEFAULT_LOCALE,
+  translations,
   children
 }: {
   universe: UniverseInfo;
@@ -64,6 +65,7 @@ export function UniverseHero({
   lead: string;
   actions: readonly Action[];
   locale?: Locale;
+  translations?: ProductTranslationsMap;
   children?: ReactNode;
 }) {
   const copy = UI_COPY[locale].hero;
@@ -89,7 +91,7 @@ export function UniverseHero({
       </div>
       <div className="hero__captions" aria-hidden="true">
         {scenes.map((product, index) => {
-          const localized = localizeProduct(product, locale);
+          const localized = localizeProduct(product, locale, translations);
           const figure = figureDisplayName(product.figure, locale);
           return (
             <div key={`${product.slug}-${index}`} className="hero__caption" style={{ "--i": index, "--glow": product.art.colors[2] } as CSSProperties}>

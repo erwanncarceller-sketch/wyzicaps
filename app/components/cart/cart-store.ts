@@ -1,7 +1,6 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { getProduct, getVariant } from "@/content/products";
 
 export type CartLine = { readonly slug: string; readonly variantId?: string; readonly qty: number };
 
@@ -32,12 +31,10 @@ function parse(raw: string | null): readonly CartLine[] {
       if (cleanSlug.length === 0 || cleanSlug.length > 120) continue;
       if (typeof qty !== "number" || !Number.isInteger(qty) || qty < 1 || qty > MAX_QTY) continue;
       const cleanVariant = typeof variantId === "string" && variantId.trim().length > 0 ? variantId.trim() : undefined;
-      const product = getProduct(cleanSlug);
-      const resolvedVariantId = product ? getVariant(product, cleanVariant)?.id : cleanVariant;
-      const key = lineKey(cleanSlug, resolvedVariantId);
+      const key = lineKey(cleanSlug, cleanVariant);
       if (seen.has(key)) continue;
       seen.add(key);
-      lines.push(resolvedVariantId ? { slug: cleanSlug, variantId: resolvedVariantId, qty } : { slug: cleanSlug, qty });
+      lines.push(cleanVariant ? { slug: cleanSlug, variantId: cleanVariant, qty } : { slug: cleanSlug, qty });
     }
     return lines;
   } catch {
@@ -88,17 +85,15 @@ function write(lines: readonly CartLine[]) {
   for (const listener of listeners) listener();
 }
 
-function resolveVariantId(slug: string, variantId?: string): string | undefined {
-  const product = getProduct(slug);
-  return product ? getVariant(product, variantId)?.id : variantId;
+function normalizeVariantId(variantId?: string): string | undefined {
+  const clean = variantId?.trim();
+  return clean && clean.length > 0 ? clean : undefined;
 }
 
 export function addItem(slug: string, variantId?: string) {
   const cleanSlug = slug.trim();
   if (cleanSlug.length === 0 || cleanSlug.length > 120) return;
-  const cleanVariant = typeof variantId === "string" && variantId.trim().length > 0 ? variantId.trim() : undefined;
-  const product = getProduct(cleanSlug);
-  const resolvedVariantId = product ? getVariant(product, cleanVariant)?.id : cleanVariant;
+  const resolvedVariantId = normalizeVariantId(variantId);
   const targetKey = lineKey(cleanSlug, resolvedVariantId);
   const lines = getSnapshot();
   const existing = lines.find((line) => lineKey(line.slug, line.variantId) === targetKey);
@@ -117,12 +112,12 @@ export function addItem(slug: string, variantId?: string) {
 
 export function setQty(slug: string, qty: number, variantId?: string) {
   const next = Math.min(MAX_QTY, Math.max(1, Math.trunc(qty)));
-  const targetKey = lineKey(slug, resolveVariantId(slug, variantId));
+  const targetKey = lineKey(slug, normalizeVariantId(variantId));
   write(getSnapshot().map((line) => (lineKey(line.slug, line.variantId) === targetKey ? { ...line, qty: next } : line)));
 }
 
 export function removeItem(slug: string, variantId?: string) {
-  const targetKey = lineKey(slug, resolveVariantId(slug, variantId));
+  const targetKey = lineKey(slug, normalizeVariantId(variantId));
   write(getSnapshot().filter((line) => lineKey(line.slug, line.variantId) !== targetKey));
 }
 

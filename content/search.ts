@@ -1,10 +1,10 @@
-import { PRODUCT_TRANSLATIONS, type ProductCopy } from "./product-translations";
-import { getUniverse, PRODUCTS, type Product, type ProductCategory, type Universe } from "./products";
+import { getUniverse, type Product, type ProductCategory, type Universe } from "./product-helpers";
+import type { ProductCopy } from "./product-translations";
 
 /**
  * Recherche dans le catalogue, entièrement dans le navigateur (aucune requête).
  * Insensible à la casse et aux accents ; tous les mots doivent correspondre (EN, FR, DE).
- * Pertinence : nom et personnage, puis univers et type, puis accroche et matière.
+ * L'index est construit paresseusement à la première saisie et mis en cache par référence de catalogue.
  */
 
 const STOP_WORDS = new Set([
@@ -39,13 +39,16 @@ export function tokenize(query: string): string[] {
     .filter((word) => word.length > 1 && !STOP_WORDS.has(word));
 }
 
+type TranslationsMap = Readonly<Record<string, { readonly en: ProductCopy; readonly de: ProductCopy }>>;
 type Entry = { product: Product; order: number; primary: string; secondary: string; rest: string };
 
-function buildEntries(
-  products: readonly Product[],
-  translations: Readonly<Record<string, { readonly en: ProductCopy; readonly de: ProductCopy }>>
-): readonly Entry[] {
-  return products.map((product, order) => {
+const indexCache = new WeakMap<readonly Product[], { translations?: TranslationsMap; entries: readonly Entry[] }>();
+
+function buildEntries(products: readonly Product[], translations: TranslationsMap): readonly Entry[] {
+  const cached = indexCache.get(products);
+  if (cached && cached.translations === translations) return cached.entries;
+
+  const entries = products.map((product, order) => {
     const tr = translations[product.slug];
     const names = [product.name, tr?.en.name ?? "", tr?.de.name ?? "", product.figure].join(" ");
     const taglines = [product.tagline, tr?.en.tagline ?? "", tr?.de.tagline ?? ""].join(" ");
@@ -59,22 +62,20 @@ function buildEntries(
       rest: normalize(`${taglines} ${product.material} ${product.profile ?? ""} ${product.layout ?? ""}`),
     };
   });
-}
 
-const DEFAULT_INDEX: readonly Entry[] = buildEntries(PRODUCTS, PRODUCT_TRANSLATIONS);
+  indexCache.set(products, { translations, entries });
+  return entries;
+}
 
 /** Produits correspondant à la recherche, du plus pertinent au moins pertinent. */
 export function searchProducts(
   query: string,
-  productsOverride?: readonly Product[],
-  translationsOverride?: Readonly<Record<string, { readonly en: ProductCopy; readonly de: ProductCopy }>>
+  productsOverride: readonly Product[] = [],
+  translationsOverride: TranslationsMap = {}
 ): Product[] {
   const words = tokenize(query);
-  if (words.length === 0) return [];
-  const entries =
-    productsOverride && productsOverride !== PRODUCTS
-      ? buildEntries(productsOverride, translationsOverride ?? PRODUCT_TRANSLATIONS)
-      : DEFAULT_INDEX;
+  if (words.length === 0 || productsOverride.length === 0) return [];
+  const entries = buildEntries(productsOverride, translationsOverride);
   const scored: { product: Product; score: number; order: number }[] = [];
   for (const entry of entries) {
     let score = 0;

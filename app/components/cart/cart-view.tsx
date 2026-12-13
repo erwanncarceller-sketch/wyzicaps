@@ -15,7 +15,7 @@ import {
   getVariantPhoto,
   type Product,
   type ProductVariant
-} from "@/content/products";
+} from "@/content/product-helpers";
 
 type CartRow = {
   product: Product;

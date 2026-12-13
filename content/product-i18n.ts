@@ -1,6 +1,6 @@
 import { CATEGORIES_COPY, DEFAULT_LOCALE, formatLocalizedPrice, type Locale } from "@/content/i18n";
-import { PRODUCT_TRANSLATIONS, type ProductCopy } from "@/content/product-translations";
-import type { Product, ProductMedia, ProductVariant } from "@/content/products";
+import type { Product, ProductMedia, ProductVariant } from "@/content/product-helpers";
+import type { ProductCopy } from "@/content/product-translations";
 
 export type ProductTranslationsMap = Readonly<Record<string, { readonly en: ProductCopy; readonly de: ProductCopy }>>;
 
@@ -159,10 +159,10 @@ function localizeMediaList(media: readonly ProductMedia[] | undefined, keyCount:
 export function localizeProduct(
   product: Product,
   locale: Locale = DEFAULT_LOCALE,
-  translationsMap: ProductTranslationsMap = PRODUCT_TRANSLATIONS
+  translationsMap: ProductTranslationsMap = {}
 ): Product {
   if (locale === "fr") return product;
-  const tr = translationsMap[product.slug]?.[locale] ?? PRODUCT_TRANSLATIONS[product.slug]?.[locale];
+  const tr = translationsMap[product.slug]?.[locale];
   const isPrint = product.category === "tableaux";
   const baseCount = product.variants?.[0]?.keyCount;
 
@@ -170,7 +170,7 @@ export function localizeProduct(
     ...product,
     name: tr?.name ?? product.name,
     tagline: tr?.tagline ?? product.tagline,
-    description: tr ? [...tr.description] : product.description,
+    description: tr?.description && tr.description.length > 0 ? [...tr.description] : product.description,
     material: localizeMaterial(product.material, locale),
     layout: localizeLayout(product.layout, baseCount, isPrint, locale),
     compatibility: localizeCompatibility(product.compatibility, locale),

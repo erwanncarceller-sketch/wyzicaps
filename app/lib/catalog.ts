@@ -1,3 +1,4 @@
+import { cache } from "react";
 import type { ProductCopy } from "@/content/product-translations";
 import { PRODUCT_TRANSLATIONS } from "@/content/product-translations";
 import {
@@ -82,14 +83,14 @@ const CATALOG_QUERY = `*[_type == "product" && inStock != false] | order(order a
   art
 }`;
 
-function optimizeSanityImage(url: string | undefined, width: number): string | undefined {
+function optimizeSanityImage(url: string | undefined, width: number, quality = 82): string | undefined {
   if (!url) return undefined;
   try {
     const parsed = new URL(url);
     if (parsed.hostname === "cdn.sanity.io") {
       parsed.searchParams.set("w", String(width));
       parsed.searchParams.set("auto", "format");
-      parsed.searchParams.set("q", "82");
+      parsed.searchParams.set("q", String(quality));
       return parsed.toString();
     }
   } catch {
@@ -206,7 +207,7 @@ function mapSanityProduct(row: SanityProductRow): { product: Product; translatio
     layout: defaultVariant?.layout ?? "14 touches · ISO-FR / ANSI",
     compatibility: row.compatibility || "Switches à tige MX (Cherry MX, Gateron, Kailh). Non compatible Topre / Alps.",
     includes: defaultVariant?.includes ?? packIncludes(14, universe),
-    ...(defaultMedia[0]?.src ? { photo: defaultMedia[0].src } : {}),
+    ...(defaultMedia[0]?.src ? { photo: optimizeSanityImage(defaultMedia[0].src, 640, 78) ?? defaultMedia[0].src } : {}),
     ...(defaultMedia.length > 0 ? { photos: defaultMedia } : {}),
     ...(variants.length > 0 ? { variants } : {}),
     ...(sharedMedia.length > 0 ? { sharedMedia } : {}),
@@ -228,13 +229,15 @@ function mapSanityProduct(row: SanityProductRow): { product: Product; translatio
   };
 }
 
-export async function getCatalog(): Promise<CatalogData> {
+export const getCatalog = cache(async (): Promise<CatalogData> => {
   try {
-    const rows = await client.fetch<SanityProductRow[]>(
-      CATALOG_QUERY,
-      {},
-      { next: { tags: ["products"], revalidate: 60 } }
-    );
+    const rows = await client
+      .withConfig({ useCdn: true })
+      .fetch<SanityProductRow[]>(
+        CATALOG_QUERY,
+        {},
+        { next: { tags: ["products"], revalidate: 300 } }
+      );
     if (Array.isArray(rows) && rows.length > 0) {
       const products: Product[] = [];
       const translations: Record<string, { en: ProductCopy; de: ProductCopy }> = {};
@@ -253,6 +256,45 @@ export async function getCatalog(): Promise<CatalogData> {
     console.warn("[Sanity] Fallback to static catalog:", err instanceof Error ? err.message : err);
   }
   return { products: PRODUCTS, translations: PRODUCT_TRANSLATIONS, source: "fallback" };
+});
+
+export function toClientCatalog(catalog: CatalogData): CatalogData {
+  const products: Product[] = catalog.products.map((p) => {
+    const slimPhoto = optimizeSanityImage(p.photo, 640, 78);
+    const slimVariants = p.variants?.map((v) => {
+      const firstImg = v.media?.find((m) => m.kind !== "video");
+      const slimSrc = firstImg ? optimizeSanityImage(firstImg.src, 640, 78) ?? firstImg.src : undefined;
+      return {
+        id: v.id,
+        label: v.label,
+        ...(v.keyCount ? { keyCount: v.keyCount } : {}),
+        priceCents: v.priceCents,
+        includes: [],
+        ...(firstImg && slimSrc ? { media: [{ ...firstImg, src: slimSrc }] } : {}),
+      };
+    });
+    return {
+      ...p,
+      description: [],
+      includes: [],
+      material: "",
+      compatibility: "",
+      ...(slimPhoto ? { photo: slimPhoto } : {}),
+      photos: undefined,
+      sharedMedia: undefined,
+      ...(slimVariants ? { variants: slimVariants } : {}),
+    };
+  });
+
+  const translations: Record<string, { en: ProductCopy; de: ProductCopy }> = {};
+  for (const [slug, tr] of Object.entries(catalog.translations)) {
+    translations[slug] = {
+      en: { name: tr.en.name, tagline: tr.en.tagline, description: [] },
+      de: { name: tr.de.name, tagline: tr.de.tagline, description: [] },
+    };
+  }
+
+  return { products, translations, source: catalog.source };
 }
 
 export async function getCatalogProducts(): Promise<readonly Product[]> {

@@ -4,7 +4,7 @@ import { HeroStage } from "@/app/components/hero-stage";
 import { SceneStack } from "@/app/components/scene-stack";
 import { ProductCard } from "@/app/components/shop/product-card";
 import { SiteHeader } from "@/app/components/site-header";
-import { getCatalogProducts } from "@/app/lib/catalog";
+import { getCatalog } from "@/app/lib/catalog";
 import { getCardVisual } from "@/app/lib/fan-art";
 import { getLocale } from "@/app/lib/locale-server";
 import { UI_COPY, UNIVERSES_COPY } from "@/content/i18n";
@@ -26,7 +26,8 @@ function bySlugs(slugs: readonly string[], products: readonly Product[]): Produc
 }
 
 export default async function HomePage() {
-  const [locale, allProducts] = await Promise.all([getLocale(), getCatalogProducts()]);
+  const [locale, catalog] = await Promise.all([getLocale(), getCatalog()]);
+  const allProducts = catalog.products;
   const copy = UI_COPY[locale];
   const uCopy = UNIVERSES_COPY[locale];
 
@@ -81,7 +82,7 @@ export default async function HomePage() {
                 </div>
                 <ul className="product-grid product-grid--pair">
                   {featured.map((product) => (
-                    <li key={product.slug}><ProductCard product={product} visual={getCardVisual(product)} locale={locale} /></li>
+                    <li key={product.slug}><ProductCard product={product} visual={getCardVisual(product)} locale={locale} translations={catalog.translations} /></li>
                   ))}
                 </ul>
                 <div className="showcase__footer">

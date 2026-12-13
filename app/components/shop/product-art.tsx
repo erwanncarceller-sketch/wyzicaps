@@ -1,7 +1,7 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { DEFAULT_LOCALE, UI_COPY, type Locale } from "@/content/i18n";
-import type { Product } from "@/content/products";
+import type { Product } from "@/content/product-helpers";
 
 const ABYSS = "#070B14";
 const NIGHT = "#0E1A2B";
@@ -329,6 +329,7 @@ export function ProductArt({ product, decorative = false, bare = false, variant 
         width={1024}
         height={768}
         unoptimized
+        loading={variant === "page" ? undefined : "lazy"}
         decoding="async"
         priority={variant === "page"}
       />

@@ -1134,6 +1134,8 @@ main:focus {
   border-radius: var(--radius-lg);
   background: linear-gradient(180deg, var(--surface), var(--background));
   box-shadow: var(--shadow);
+  content-visibility: auto;
+  contain-intrinsic-size: 0 26rem;
   transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
 }
 .product-card:hover {

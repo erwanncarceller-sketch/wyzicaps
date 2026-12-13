@@ -9,16 +9,18 @@ import { useLocale } from "@/app/components/locale-provider";
 import { ProductZoom } from "@/app/components/shop/product-zoom";
 import { CATEGORIES_COPY, UI_COPY, UNIVERSES_COPY, formatLocalizedPrice, type Locale } from "@/content/i18n";
 import { figureDisplayName, localizeBadge, localizeProduct } from "@/content/product-i18n";
+import type { ProductCopy } from "@/content/product-translations";
 import {
   SHIPPING,
   getVariant,
   getVariantMedia,
   type Product,
   type UniverseInfo
-} from "@/content/products";
+} from "@/content/product-helpers";
 
 type ProductDetailProps = {
   product: Product;
+  productTranslation?: { readonly en: ProductCopy; readonly de: ProductCopy };
   universe: UniverseInfo;
   categoryLabel?: string;
   figureName: string;
@@ -55,6 +57,7 @@ const emptySubscribe = () => () => {};
 
 export function ProductDetail({
   product: rawProduct,
+  productTranslation,
   universe,
   isPrint,
   hasFigure,
@@ -63,9 +66,12 @@ export function ProductDetail({
   credit
 }: ProductDetailProps) {
   const locale = useLocale();
-  const { translations } = useCatalog();
+  const { translations: ctxTranslations } = useCatalog();
+  const mergedTranslations = productTranslation
+    ? { ...ctxTranslations, [rawProduct.slug]: productTranslation }
+    : ctxTranslations;
   const copy = UI_COPY[locale].product;
-  const product = localizeProduct(rawProduct, locale, translations);
+  const product = localizeProduct(rawProduct, locale, mergedTranslations);
   const figureName = figureDisplayName(rawProduct.figure, locale);
   const categoryLabel = CATEGORIES_COPY[locale][rawProduct.category].label;
   const badgeText = localizeBadge(rawProduct.badge, locale);

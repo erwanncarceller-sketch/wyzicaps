@@ -1,8 +1,8 @@
 "use client";
 
 import { createContext, useContext, type ReactNode } from "react";
-import { PRODUCT_TRANSLATIONS, type ProductCopy } from "@/content/product-translations";
-import { PRODUCTS, type Product } from "@/content/products";
+import type { Product } from "@/content/product-helpers";
+import type { ProductCopy } from "@/content/product-translations";
 
 type CatalogContextValue = {
   products: readonly Product[];
@@ -10,8 +10,8 @@ type CatalogContextValue = {
 };
 
 const CatalogContext = createContext<CatalogContextValue>({
-  products: PRODUCTS,
-  translations: PRODUCT_TRANSLATIONS,
+  products: [],
+  translations: {},
 });
 
 export function CatalogProvider({
