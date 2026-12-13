@@ -172,23 +172,6 @@ export async function POST(request: Request) {
     const session = await stripe.checkout.sessions.create(sessionParams);
     return NextResponse.json({ url: session.url, id: session.id });
   } catch (err) {
-    if (err instanceof Error && /No valid payment method types/i.test(err.message)) {
-      try {
-        // stripe@23 omits payment_method_types from TS types even though the Checkout API accepts it as fallback.
-        const fallbackParams = {
-          ...sessionParams,
-          payment_method_types: ["card"],
-        } as unknown as Stripe.Checkout.SessionCreateParams;
-        const fallbackSession = await stripe.checkout.sessions.create(fallbackParams);
-        return NextResponse.json({ url: fallbackSession.url, id: fallbackSession.id });
-      } catch (fallbackErr) {
-        console.error(
-          "[Stripe] Checkout card fallback error:",
-          fallbackErr instanceof Error ? fallbackErr.message : fallbackErr
-        );
-        return NextResponse.json({ error: "stripe_session_failed" }, { status: 500 });
-      }
-    }
     console.error("[Stripe] Checkout session error:", err instanceof Error ? err.message : err);
     return NextResponse.json({ error: "stripe_session_failed" }, { status: 500 });
   }

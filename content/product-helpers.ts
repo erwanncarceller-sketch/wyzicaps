@@ -154,8 +154,8 @@ export type ResolvedPrice = {
 
 export const DEFAULT_PRICING_CONFIG: PricingConfig = {
   USD: {
-    smallPack: { priceCents: 4500, compareAtCents: 6000 },
-    largePack: { priceCents: 6000, compareAtCents: 7100 },
+    smallPack: { priceCents: 4900, compareAtCents: 6500 },
+    largePack: { priceCents: 6500, compareAtCents: 7650 },
   },
   EUR: {
     smallPack: { priceCents: 4500, compareAtCents: 6000 },
