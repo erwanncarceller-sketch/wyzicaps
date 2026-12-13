@@ -10,9 +10,9 @@ import { UI_COPY, formatLocalizedPrice } from "@/content/i18n";
 import { localizeProduct } from "@/content/product-i18n";
 import {
   computeShippingCents,
-  getLinePriceCents,
   getVariant,
   getVariantPhoto,
+  resolveVariantPricing,
   type Product,
   type ProductVariant
 } from "@/content/product-helpers";
@@ -22,6 +22,7 @@ type CartRow = {
   variant?: ProductVariant;
   variantId?: string;
   unitPriceCents: number;
+  compareAtCents?: number;
   photo?: string;
   qty: number;
 };
@@ -50,9 +51,17 @@ export function CartView({
     const product = localizeProduct(raw, locale, translations);
     const variant = getVariant(product, line.variantId);
     const variantId = variant?.id ?? line.variantId;
-    const unitPriceCents = getLinePriceCents(product, variantId);
+    const pricing = resolveVariantPricing(product, variant, currency);
     const photo = getVariantPhoto(product, variant);
-    return [{ product, variant, variantId, unitPriceCents, photo, qty: line.qty }];
+    return [{
+      product,
+      variant,
+      variantId,
+      unitPriceCents: pricing.priceCents,
+      compareAtCents: pricing.compareAtCents,
+      photo,
+      qty: line.qty,
+    }];
   });
 
   if (rows.length === 0) {
@@ -105,7 +114,7 @@ export function CartView({
   return (
     <div className="cart">
       <ul className="cart__lines">
-        {rows.map(({ product, variant, variantId, unitPriceCents, photo, qty }) => {
+        {rows.map(({ product, variant, variantId, unitPriceCents, compareAtCents, photo, qty }) => {
           const itemLabel = variant ? `${product.name} (${variant.label})` : product.name;
           return (
             <li className="cart-line" key={lineKey(product.slug, variantId)}>
@@ -121,7 +130,12 @@ export function CartView({
               <div className="cart-line__info">
                 <h2><Link href={`/boutique/${product.slug}`}>{product.name}</Link></h2>
                 {variant ? <p className="cart-line__variant">{variant.label}</p> : null}
-                <p className="cart-line__unit">{copy.unitPrice(formatLocalizedPrice(unitPriceCents, locale, currency))}</p>
+                <p className="cart-line__unit">
+                  {copy.unitPrice(formatLocalizedPrice(unitPriceCents, locale, currency))}
+                  {compareAtCents ? (
+                    <> <del className="price-compare">{formatLocalizedPrice(compareAtCents, locale, currency)}</del></>
+                  ) : null}
+                </p>
                 <button className="link-button" type="button" onClick={() => removeItem(product.slug, variantId)}>
                   {copy.remove}<span className="sr-only"> {itemLabel}</span>
                 </button>

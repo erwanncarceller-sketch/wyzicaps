@@ -13,6 +13,7 @@ import type { ProductCopy } from "@/content/product-translations";
 import {
   getVariant,
   getVariantMedia,
+  resolveVariantPricing,
   type Product,
   type UniverseInfo
 } from "@/content/product-helpers";
@@ -89,7 +90,7 @@ export function ProductDetail({
   const validQueryPack = queryPack && product.variants?.some((variant) => variant.id === queryPack) ? queryPack : undefined;
   const variantId = pickedVariantId ?? validQueryPack ?? product.variants?.[0]?.id;
   const activeVariant = getVariant(product, variantId);
-  const activePriceCents = activeVariant?.priceCents ?? product.priceCents;
+  const activePricing = resolveVariantPricing(product, activeVariant, currency);
   const activeIncludes = activeVariant?.includes ?? product.includes;
   const activeLayout = activeVariant?.layout ?? product.layout;
   const activeMedia = getVariantMedia(product, activeVariant);
@@ -121,6 +122,7 @@ export function ProductDetail({
                   <div className="variant-picker__list">
                     {product.variants.map((variant) => {
                       const pressed = variant.id === activeVariant?.id;
+                      const vp = resolveVariantPricing(product, variant, currency);
                       return (
                         <button
                           key={variant.id}
@@ -130,7 +132,15 @@ export function ProductDetail({
                           onClick={() => setPickedVariantId(variant.id)}
                         >
                           <span className="variant-option__name">{variant.label}</span>
-                          <span className="variant-option__price">{formatLocalizedPrice(variant.priceCents, locale, currency)}</span>
+                          <span className="variant-option__price">
+                            <span>{formatLocalizedPrice(vp.priceCents, locale, currency)}</span>
+                            {vp.compareAtCents ? (
+                              <del className="price-compare">{formatLocalizedPrice(vp.compareAtCents, locale, currency)}</del>
+                            ) : null}
+                            {vp.discountPercent ? (
+                              <span className="price-badge">-{vp.discountPercent}%</span>
+                            ) : null}
+                          </span>
                         </button>
                       );
                     })}
@@ -138,7 +148,15 @@ export function ProductDetail({
                 </div>
               ) : null}
 
-              <p className="product-page__price">{formatLocalizedPrice(activePriceCents, locale, currency)}</p>
+              <p className="product-page__price">
+                <span>{formatLocalizedPrice(activePricing.priceCents, locale, currency)}</span>
+                {activePricing.compareAtCents ? (
+                  <del className="price-compare">{formatLocalizedPrice(activePricing.compareAtCents, locale, currency)}</del>
+                ) : null}
+                {activePricing.discountPercent ? (
+                  <span className="price-badge">-{activePricing.discountPercent}%</span>
+                ) : null}
+              </p>
               <p className="product-page__tax">
                 {copy.taxNotice(
                   shippingRule.flatCents > 0 && shippingRule.freeFromCents > 0

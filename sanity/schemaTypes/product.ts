@@ -1,5 +1,6 @@
 import { defineArrayMember, defineField, defineType } from "sanity";
 import { PriceEurosInput } from "../components/PriceEurosInput";
+import { ShippingAmountInput } from "../components/ShippingAmountInput";
 
 export const productType = defineType({
   name: "product",
@@ -194,12 +195,54 @@ export const productType = defineType({
             }),
             defineField({
               name: "priceCents",
-              title: "Prix (€)",
+              title: "Prix Europe (€)",
               fieldset: "formatRow",
               type: "number",
-              initialValue: 2900,
+              initialValue: 4500,
               components: { input: PriceEurosInput },
               validation: (r) => r.required().integer().positive(),
+            }),
+            defineField({
+              name: "usdPriceCents",
+              title: "Prix US ($ USD — optionnel)",
+              fieldset: "formatRow",
+              type: "number",
+              options: {
+                currencySymbol: "$",
+                presets: [
+                  { label: "$45", cents: 4500 },
+                  { label: "$60", cents: 6000 },
+                ],
+              } as Record<string, unknown>,
+              components: { input: ShippingAmountInput },
+            }),
+            defineField({
+              name: "compareAtPriceCents",
+              title: "Prix barré Europe (€ — optionnel)",
+              fieldset: "formatRow",
+              type: "number",
+              options: {
+                currencySymbol: "€",
+                presets: [
+                  { label: "Aucun", cents: 0 },
+                  { label: "60 €", cents: 6000 },
+                ],
+              } as Record<string, unknown>,
+              components: { input: ShippingAmountInput },
+            }),
+            defineField({
+              name: "usdCompareAtPriceCents",
+              title: "Prix barré US ($ — optionnel)",
+              fieldset: "formatRow",
+              type: "number",
+              options: {
+                currencySymbol: "$",
+                presets: [
+                  { label: "Aucun", cents: 0 },
+                  { label: "$60", cents: 6000 },
+                ],
+              } as Record<string, unknown>,
+              components: { input: ShippingAmountInput },
             }),
             defineField({
               name: "keyboardImage",

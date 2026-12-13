@@ -5,12 +5,12 @@ export const structure: StructureResolver = (S) =>
     .title("Catalogue WyZiCaps")
     .items([
       S.listItem()
-        .title("Livraison & Frais de port")
+        .title("Tarifs & Livraison")
         .child(
           S.document()
             .schemaType("storeSettings")
             .documentId("storeSettings")
-            .title("Livraison & Frais de port")
+            .title("Tarifs & Livraison")
         ),
       S.divider(),
       S.listItem()

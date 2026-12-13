@@ -19,6 +19,9 @@ export type ProductVariant = {
   readonly label: string;
   readonly keyCount?: number;
   readonly priceCents: number;
+  readonly usdPriceCents?: number;
+  readonly compareAtPriceCents?: number;
+  readonly usdCompareAtPriceCents?: number;
   readonly layout?: string;
   readonly includes: readonly string[];
   readonly media?: readonly ProductMedia[];
@@ -34,6 +37,9 @@ export type Product = {
   readonly tagline: string;
   readonly description: string[];
   readonly priceCents: number;
+  readonly usdPriceCents?: number;
+  readonly compareAtPriceCents?: number;
+  readonly usdCompareAtPriceCents?: number;
   readonly badge?: "Nouveau" | "Édition limitée";
   readonly material: string;
   readonly profile?: "Cherry" | "OEM" | "XDA" | "SA" | "MT3";
@@ -125,13 +131,67 @@ export function getVariantPhoto(product: Product, variant?: ProductVariant): str
   return firstImage?.src ?? product.photo;
 }
 
-export function getMinPriceCents(product: Product): number {
-  if (!product.variants || product.variants.length === 0) return product.priceCents;
-  return Math.min(...product.variants.map((variant) => variant.priceCents));
+export type PackPricing = {
+  readonly priceCents: number;
+  readonly compareAtCents: number;
+};
+
+export type CurrencyPricing = {
+  readonly smallPack: PackPricing;
+  readonly largePack: PackPricing;
+};
+
+export type PricingConfig = {
+  readonly USD: CurrencyPricing;
+  readonly EUR: CurrencyPricing;
+};
+
+export type ResolvedPrice = {
+  readonly priceCents: number;
+  readonly compareAtCents?: number;
+  readonly discountPercent?: number;
+};
+
+export const DEFAULT_PRICING_CONFIG: PricingConfig = {
+  USD: {
+    smallPack: { priceCents: 4500, compareAtCents: 6000 },
+    largePack: { priceCents: 6000, compareAtCents: 0 },
+  },
+  EUR: {
+    smallPack: { priceCents: 4500, compareAtCents: 6000 },
+    largePack: { priceCents: 6000, compareAtCents: 0 },
+  },
+};
+
+export function resolveVariantPricing(
+  product: Product,
+  variant: ProductVariant | undefined,
+  currency: "USD" | "EUR" = "USD"
+): ResolvedPrice {
+  const isUsd = currency === "USD";
+  const priceCents = isUsd
+    ? (variant?.usdPriceCents ?? variant?.priceCents ?? product.usdPriceCents ?? product.priceCents)
+    : (variant?.priceCents ?? product.priceCents);
+  const rawCompare = isUsd
+    ? (variant?.usdCompareAtPriceCents ?? variant?.compareAtPriceCents ?? product.usdCompareAtPriceCents ?? product.compareAtPriceCents)
+    : (variant?.compareAtPriceCents ?? product.compareAtPriceCents);
+  const compareAtCents = rawCompare && rawCompare > priceCents ? rawCompare : undefined;
+  const discountPercent = compareAtCents
+    ? Math.round(((compareAtCents - priceCents) / compareAtCents) * 100)
+    : undefined;
+  return { priceCents, compareAtCents, discountPercent };
 }
 
-export function getLinePriceCents(product: Product, variantId?: string): number {
-  return getVariant(product, variantId)?.priceCents ?? product.priceCents;
+export function getMinPriceCents(product: Product, currency: "USD" | "EUR" = "USD"): number {
+  if (!product.variants || product.variants.length === 0) {
+    return resolveVariantPricing(product, undefined, currency).priceCents;
+  }
+  return Math.min(...product.variants.map((variant) => resolveVariantPricing(product, variant, currency).priceCents));
+}
+
+export function getLinePriceCents(product: Product, variantId?: string, currency: "USD" | "EUR" = "USD"): number {
+  const variant = getVariant(product, variantId);
+  return resolveVariantPricing(product, variant, currency).priceCents;
 }
 
 const eurFormatter = new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR" });

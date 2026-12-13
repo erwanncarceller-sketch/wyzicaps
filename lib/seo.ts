@@ -12,6 +12,7 @@ import {
   getMinPriceCents,
   getVariantMedia,
   getVariantPhoto,
+  resolveVariantPricing,
   type Product,
   type ShippingRule,
 } from "@/content/products";
@@ -115,20 +116,21 @@ export function buildProductJsonLd({
   }
 
   const variants = product.variants ?? [];
+  const variantPrices = variants.map((v) => resolveVariantPricing(product, v, currency).priceCents);
   const offers =
     variants.length > 1
       ? {
           "@type": "AggregateOffer",
           priceCurrency: currency,
-          lowPrice: (Math.min(...variants.map((v) => v.priceCents)) / 100).toFixed(2),
-          highPrice: (Math.max(...variants.map((v) => v.priceCents)) / 100).toFixed(2),
+          lowPrice: (Math.min(...variantPrices) / 100).toFixed(2),
+          highPrice: (Math.max(...variantPrices) / 100).toFixed(2),
           offerCount: variants.length,
           availability: "https://schema.org/InStock",
-          offers: variants.map((v) => ({
+          offers: variants.map((v, idx) => ({
             "@type": "Offer",
             sku: `${product.slug}-${v.id}`,
             name: v.label,
-            price: (v.priceCents / 100).toFixed(2),
+            price: (variantPrices[idx] / 100).toFixed(2),
             priceCurrency: currency,
             availability: "https://schema.org/InStock",
             itemCondition: "https://schema.org/NewCondition",
@@ -138,7 +140,11 @@ export function buildProductJsonLd({
       : {
           "@type": "Offer",
           sku: variants[0] ? `${product.slug}-${variants[0].id}` : product.slug,
-          price: ((variants[0]?.priceCents ?? getMinPriceCents(product)) / 100).toFixed(2),
+          price: (
+            (variants[0]
+              ? resolveVariantPricing(product, variants[0], currency).priceCents
+              : getMinPriceCents(product, currency)) / 100
+          ).toFixed(2),
           priceCurrency: currency,
           availability: "https://schema.org/InStock",
           itemCondition: "https://schema.org/NewCondition",
@@ -245,7 +251,12 @@ export function buildMerchantFeedXml({
       const profileTag = product.profile ? ` ${product.profile}` : "";
       const title = `${baseTitle} — ${suffix}${profileTag}`.slice(0, 150);
       const description = product.description.join(" ") || product.tagline;
-      const shippingCents = computeShippingCents(variant.priceCents, shippingRule);
+      const resolvedPrice = resolveVariantPricing(product, variant, currency);
+      const shippingCents = computeShippingCents(resolvedPrice.priceCents, shippingRule);
+      const regularCents = resolvedPrice.compareAtCents ?? resolvedPrice.priceCents;
+      const salePriceXml = resolvedPrice.compareAtCents
+        ? `      <g:sale_price>${(resolvedPrice.priceCents / 100).toFixed(2)} ${currency}</g:sale_price>\n`
+        : "";
 
       const shippingXml = shippingCountries
         .map(
@@ -266,8 +277,8 @@ ${itemGroupLine}      <g:title>${escapeXml(title)}</g:title>
       <g:image_link>${escapeXml(primaryPhoto)}</g:image_link>
 ${additionalImagesXml ? `${additionalImagesXml}\n` : ""}      <g:availability>in_stock</g:availability>
       <g:condition>new</g:condition>
-      <g:price>${(variant.priceCents / 100).toFixed(2)} ${currency}</g:price>
-      <g:brand>${escapeXml(SITE.name)}</g:brand>
+      <g:price>${(regularCents / 100).toFixed(2)} ${currency}</g:price>
+${salePriceXml}      <g:brand>${escapeXml(SITE.name)}</g:brand>
       <g:identifier_exists>false</g:identifier_exists>
       <g:google_product_category>Electronics &gt; Electronics Accessories &gt; Computer Accessories &gt; Keyboard &amp; Mouse Accessories</g:google_product_category>
 ${shippingXml}

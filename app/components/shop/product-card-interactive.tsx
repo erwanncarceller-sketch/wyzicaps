@@ -9,7 +9,7 @@ import { useCurrency, useLocale } from "@/app/components/locale-provider";
 import type { CardVisual } from "@/app/components/shop/product-card";
 import { UI_COPY, formatLocalizedPrice, type Currency } from "@/content/i18n";
 import { categoryShortLabel, localizeBadge, localizeProduct, variantShortChip } from "@/content/product-i18n";
-import { getVariantPhoto, type Product } from "@/content/product-helpers";
+import { getVariantPhoto, resolveVariantPricing, type Product } from "@/content/product-helpers";
 
 type ProductCardInteractiveProps = {
   product: Product;
@@ -45,7 +45,7 @@ export function ProductCardInteractive({
 
   const baseSrc = (defaultVariant ? getVariantPhoto(product, defaultVariant) : undefined) ?? product.photo ?? "";
   const activeId = activeVariant?.id ?? "";
-  const activePrice = activeVariant?.priceCents ?? product.priceCents;
+  const activePricing = resolveVariantPricing(product, activeVariant, currency);
   const href =
     activeVariant && defaultVariant && activeVariant.id !== defaultVariant.id
       ? `/boutique/${product.slug}?pack=${activeVariant.id}`
@@ -112,7 +112,15 @@ export function ProductCardInteractive({
         </h3>
         <p className="product-card__tagline">{product.tagline}</p>
         <div className="product-card__footer">
-          <p className="product-card__price">{formatLocalizedPrice(activePrice, locale, currency)}</p>
+          <p className="product-card__price">
+            <span>{formatLocalizedPrice(activePricing.priceCents, locale, currency)}</span>
+            {activePricing.compareAtCents ? (
+              <del className="price-compare">{formatLocalizedPrice(activePricing.compareAtCents, locale, currency)}</del>
+            ) : null}
+            {activePricing.discountPercent ? (
+              <span className="price-badge">-{activePricing.discountPercent}%</span>
+            ) : null}
+          </p>
           <div className="product-card__swatches" role="group" aria-label={copy.card.formatGroupAria}>
             {variants.map((variant) => {
               const pressed = activeId === variant.id;

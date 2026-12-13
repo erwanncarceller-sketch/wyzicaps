@@ -1,5 +1,5 @@
-import { CATEGORIES_COPY, DEFAULT_LOCALE, formatLocalizedPrice, type Currency, type Locale } from "@/content/i18n";
-import type { Product, ProductMedia, ProductVariant } from "@/content/product-helpers";
+import { CATEGORIES_COPY, DEFAULT_LOCALE, defaultCurrencyForLocale, formatLocalizedPrice, type Currency, type Locale } from "@/content/i18n";
+import { resolveVariantPricing, type Product, type ProductMedia, type ProductVariant } from "@/content/product-helpers";
 import type { ProductCopy } from "@/content/product-translations";
 
 export type ProductTranslationsMap = Readonly<Record<string, { readonly en: ProductCopy; readonly de: ProductCopy }>>;
@@ -188,9 +188,14 @@ export function localizeProduct(
 }
 
 export function getLocalizedCardPrice(product: Product, locale: Locale = DEFAULT_LOCALE, currency?: Currency): string {
-  const min = product.variants && product.variants.length > 0 ? Math.min(...product.variants.map((v) => v.priceCents)) : product.priceCents;
-  const distinctPrices = new Set(product.variants?.map((v) => v.priceCents) ?? [product.priceCents]);
-  const formatted = formatLocalizedPrice(min, locale, currency);
+  const activeCurrency = currency ?? defaultCurrencyForLocale(locale);
+  const resolvedPrices =
+    product.variants && product.variants.length > 0
+      ? product.variants.map((v) => resolveVariantPricing(product, v, activeCurrency).priceCents)
+      : [resolveVariantPricing(product, undefined, activeCurrency).priceCents];
+  const min = Math.min(...resolvedPrices);
+  const distinctPrices = new Set(resolvedPrices);
+  const formatted = formatLocalizedPrice(min, locale, activeCurrency);
   if (distinctPrices.size <= 1) return formatted;
   if (locale === "fr") return `Dès ${formatted}`;
   if (locale === "de") return `Ab ${formatted}`;

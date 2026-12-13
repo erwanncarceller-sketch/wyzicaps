@@ -80,11 +80,11 @@ export function PriceEurosInput(props: NumberInputProps) {
         }}
       />
       <span style={{ fontWeight: 600 }}>$ / €</span>
-      <button type="button" disabled={readOnly} onClick={() => applyPreset(2900)} style={presetButtonStyle}>
-        29
+      <button type="button" disabled={readOnly} onClick={() => applyPreset(4500)} style={presetButtonStyle}>
+        45
       </button>
-      <button type="button" disabled={readOnly} onClick={() => applyPreset(4900)} style={presetButtonStyle}>
-        49
+      <button type="button" disabled={readOnly} onClick={() => applyPreset(6000)} style={presetButtonStyle}>
+        60
       </button>
       {typeof value === "number" && (
         <span style={{ fontSize: 12, opacity: 0.65 }}>= {value} centimes</span>

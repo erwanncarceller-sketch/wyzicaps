@@ -2,9 +2,11 @@ import { cache } from "react";
 import type { ProductCopy } from "@/content/product-translations";
 import { PRODUCT_TRANSLATIONS } from "@/content/product-translations";
 import {
+  DEFAULT_PRICING_CONFIG,
   DEFAULT_SHIPPING_CONFIG,
   PRODUCTS,
   type ArtKind,
+  type PricingConfig,
   type Product,
   type ProductCategory,
   type ProductMedia,
@@ -24,6 +26,9 @@ type SanityVariantRow = {
   id?: string;
   keyCount?: number;
   priceCents?: number;
+  usdPriceCents?: number;
+  compareAtPriceCents?: number;
+  usdCompareAtPriceCents?: number;
   keyboardImage?: { asset?: SanityAssetRef };
   detailsImage?: { asset?: SanityAssetRef };
   fallbackKbdSrc?: string;
@@ -76,6 +81,9 @@ const CATALOG_QUERY = `*[_type == "product" && inStock != false] | order(order a
     id,
     keyCount,
     priceCents,
+    usdPriceCents,
+    compareAtPriceCents,
+    usdCompareAtPriceCents,
     fallbackKbdSrc,
     fallbackDetailsSrc,
     keyboardImage { asset->{ url, metadata { dimensions { width, height } } } },
@@ -113,7 +121,57 @@ function packIncludes(count: number, universe: Universe): readonly string[] {
   ];
 }
 
-function mapSanityProduct(row: SanityProductRow): { product: Product; translation: { en: ProductCopy; de: ProductCopy } } | null {
+function resolvePackPricingFromGrid(
+  keyCount: number | undefined,
+  overrides: {
+    priceCents?: number;
+    usdPriceCents?: number;
+    compareAtPriceCents?: number;
+    usdCompareAtPriceCents?: number;
+  },
+  pricingConfig: PricingConfig
+) {
+  const isLarge = (keyCount ?? 14) >= 30;
+  const eurRule = isLarge ? pricingConfig.EUR.largePack : pricingConfig.EUR.smallPack;
+  const usdRule = isLarge ? pricingConfig.USD.largePack : pricingConfig.USD.smallPack;
+
+  const isLegacyEur =
+    typeof overrides.priceCents !== "number" ||
+    (!isLarge && overrides.priceCents === 2900) ||
+    (isLarge && overrides.priceCents === 4900);
+
+  const priceCents = isLegacyEur ? eurRule.priceCents : overrides.priceCents!;
+  const usdPriceCents =
+    typeof overrides.usdPriceCents === "number" && overrides.usdPriceCents > 0
+      ? overrides.usdPriceCents
+      : isLegacyEur
+        ? usdRule.priceCents
+        : priceCents;
+
+  const rawCompareEur =
+    typeof overrides.compareAtPriceCents === "number"
+      ? overrides.compareAtPriceCents
+      : eurRule.compareAtCents;
+  const compareAtPriceCents = rawCompareEur > priceCents ? rawCompareEur : undefined;
+
+  const rawCompareUsd =
+    typeof overrides.usdCompareAtPriceCents === "number"
+      ? overrides.usdCompareAtPriceCents
+      : usdRule.compareAtCents;
+  const usdCompareAtPriceCents = rawCompareUsd > usdPriceCents ? rawCompareUsd : undefined;
+
+  return {
+    priceCents,
+    usdPriceCents,
+    ...(compareAtPriceCents ? { compareAtPriceCents } : {}),
+    ...(usdCompareAtPriceCents ? { usdCompareAtPriceCents } : {}),
+  };
+}
+
+function mapSanityProduct(
+  row: SanityProductRow,
+  pricingConfig: PricingConfig
+): { product: Product; translation: { en: ProductCopy; de: ProductCopy } } | null {
   const slug = row.slug?.trim();
   if (!slug || !row.universe) return null;
 
@@ -124,7 +182,7 @@ function mapSanityProduct(row: SanityProductRow): { product: Product; translatio
   const variants: ProductVariant[] = (row.variants ?? []).map((v) => {
     const keyCount = v.keyCount ?? 14;
     const id = v.keyCount ? `${v.keyCount}-touches` : (v.id || "14-touches");
-    const priceCents = v.priceCents ?? (keyCount >= 30 ? 4900 : 2900);
+    const resolvedPrices = resolvePackPricingFromGrid(keyCount, v, pricingConfig);
     const kbdUrl = optimizeSanityImage(v.keyboardImage?.asset?.url, 1080) ?? v.fallbackKbdSrc;
     const detUrl = optimizeSanityImage(v.detailsImage?.asset?.url, 1080) ?? v.fallbackDetailsSrc;
     const kbdDims = v.keyboardImage?.asset?.metadata?.dimensions;
@@ -152,7 +210,7 @@ function mapSanityProduct(row: SanityProductRow): { product: Product; translatio
       id,
       label: `Pack ${keyCount} touches`,
       keyCount,
-      priceCents,
+      ...resolvedPrices,
       layout: `${keyCount} touches · ISO-FR / ANSI`,
       includes: packIncludes(keyCount, universe),
       media
@@ -193,6 +251,7 @@ function mapSanityProduct(row: SanityProductRow): { product: Product; translatio
   const enDesc = row.description?.en?.length ? row.description.en : frDesc;
   const deDesc = row.description?.de?.length ? row.description.de : enDesc;
 
+  const defaultFallbackPrice = resolvePackPricingFromGrid(14, {}, pricingConfig);
   const product: Product = {
     slug,
     name: frName,
@@ -202,7 +261,18 @@ function mapSanityProduct(row: SanityProductRow): { product: Product; translatio
     ...(row.scene ? { scene: row.scene } : {}),
     tagline: frTagline,
     description: frDesc,
-    priceCents: defaultVariant?.priceCents ?? 2900,
+    priceCents: defaultVariant?.priceCents ?? defaultFallbackPrice.priceCents,
+    usdPriceCents: defaultVariant?.usdPriceCents ?? defaultFallbackPrice.usdPriceCents,
+    ...(defaultVariant?.compareAtPriceCents
+      ? { compareAtPriceCents: defaultVariant.compareAtPriceCents }
+      : !defaultVariant && defaultFallbackPrice.compareAtPriceCents
+        ? { compareAtPriceCents: defaultFallbackPrice.compareAtPriceCents }
+        : {}),
+    ...(defaultVariant?.usdCompareAtPriceCents
+      ? { usdCompareAtPriceCents: defaultVariant.usdCompareAtPriceCents }
+      : !defaultVariant && defaultFallbackPrice.usdCompareAtPriceCents
+        ? { usdCompareAtPriceCents: defaultFallbackPrice.usdCompareAtPriceCents }
+        : {}),
     ...(row.badge ? { badge: row.badge } : {}),
     material: row.material || "PBT sublimation (dye-sub), 1,5 mm",
     ...(row.profile ? { profile: row.profile } : {}),
@@ -232,6 +302,7 @@ function mapSanityProduct(row: SanityProductRow): { product: Product; translatio
 }
 
 export const getCatalog = cache(async (): Promise<CatalogData> => {
+  const pricingConfig = await getPricingConfig();
   try {
     const rows = await client
       .withConfig({ useCdn: true })
@@ -244,7 +315,7 @@ export const getCatalog = cache(async (): Promise<CatalogData> => {
       const products: Product[] = [];
       const translations: Record<string, { en: ProductCopy; de: ProductCopy }> = {};
       for (const row of rows) {
-        const mapped = mapSanityProduct(row);
+        const mapped = mapSanityProduct(row, pricingConfig);
         if (mapped) {
           products.push(mapped.product);
           translations[mapped.product.slug] = mapped.translation;
@@ -257,7 +328,31 @@ export const getCatalog = cache(async (): Promise<CatalogData> => {
   } catch (err) {
     console.warn("[Sanity] Fallback to static catalog:", err instanceof Error ? err.message : err);
   }
-  return { products: PRODUCTS, translations: PRODUCT_TRANSLATIONS, source: "fallback" };
+  const fallbackProducts: Product[] = PRODUCTS.map((p) => {
+    const variants = p.variants?.map((v) => ({
+      ...v,
+      ...resolvePackPricingFromGrid(v.keyCount, v, pricingConfig),
+    }));
+    const first = variants?.[0];
+    const rootResolved = resolvePackPricingFromGrid(first?.keyCount ?? 14, { priceCents: p.priceCents }, pricingConfig);
+    return {
+      ...p,
+      priceCents: first?.priceCents ?? rootResolved.priceCents,
+      usdPriceCents: first?.usdPriceCents ?? rootResolved.usdPriceCents,
+      ...(first?.compareAtPriceCents
+        ? { compareAtPriceCents: first.compareAtPriceCents }
+        : rootResolved.compareAtPriceCents
+          ? { compareAtPriceCents: rootResolved.compareAtPriceCents }
+          : {}),
+      ...(first?.usdCompareAtPriceCents
+        ? { usdCompareAtPriceCents: first.usdCompareAtPriceCents }
+        : rootResolved.usdCompareAtPriceCents
+          ? { usdCompareAtPriceCents: rootResolved.usdCompareAtPriceCents }
+          : {}),
+      ...(variants ? { variants } : {}),
+    };
+  });
+  return { products: fallbackProducts, translations: PRODUCT_TRANSLATIONS, source: "fallback" };
 });
 
 export function toClientCatalog(catalog: CatalogData): CatalogData {
@@ -271,6 +366,9 @@ export function toClientCatalog(catalog: CatalogData): CatalogData {
         label: v.label,
         ...(v.keyCount ? { keyCount: v.keyCount } : {}),
         priceCents: v.priceCents,
+        ...(typeof v.usdPriceCents === "number" ? { usdPriceCents: v.usdPriceCents } : {}),
+        ...(typeof v.compareAtPriceCents === "number" ? { compareAtPriceCents: v.compareAtPriceCents } : {}),
+        ...(typeof v.usdCompareAtPriceCents === "number" ? { usdCompareAtPriceCents: v.usdCompareAtPriceCents } : {}),
         includes: [],
         ...(firstImg && slimSrc ? { media: [{ ...firstImg, src: slimSrc }] } : {}),
       };
@@ -313,6 +411,17 @@ export async function getCatalogByUniverse(universe: Universe): Promise<readonly
   return products.filter((p) => p.universe === universe);
 }
 
+type SanityPricingRow = {
+  usdSmallPriceCents?: number;
+  usdSmallCompareAtCents?: number;
+  usdLargePriceCents?: number;
+  usdLargeCompareAtCents?: number;
+  eurSmallPriceCents?: number;
+  eurSmallCompareAtCents?: number;
+  eurLargePriceCents?: number;
+  eurLargeCompareAtCents?: number;
+};
+
 type SanityShippingRow = {
   usdFlatCents?: number;
   usdFreeFromCents?: number;
@@ -323,6 +432,45 @@ type SanityShippingRow = {
 function sanitizeCents(value: unknown, fallback: number): number {
   return typeof value === "number" && Number.isFinite(value) && value >= 0 ? Math.round(value) : fallback;
 }
+
+export const getPricingConfig = cache(async (): Promise<PricingConfig> => {
+  try {
+    const row = await client
+      .withConfig({ useCdn: true })
+      .fetch<SanityPricingRow | null>(
+        `*[_type == "storeSettings" && _id == "storeSettings"][0]{ usdSmallPriceCents, usdSmallCompareAtCents, usdLargePriceCents, usdLargeCompareAtCents, eurSmallPriceCents, eurSmallCompareAtCents, eurLargePriceCents, eurLargeCompareAtCents }`,
+        {},
+        { next: { tags: ["products", "settings"], revalidate: 60 } }
+      );
+    if (row) {
+      return {
+        USD: {
+          smallPack: {
+            priceCents: sanitizeCents(row.usdSmallPriceCents, DEFAULT_PRICING_CONFIG.USD.smallPack.priceCents),
+            compareAtCents: sanitizeCents(row.usdSmallCompareAtCents, DEFAULT_PRICING_CONFIG.USD.smallPack.compareAtCents),
+          },
+          largePack: {
+            priceCents: sanitizeCents(row.usdLargePriceCents, DEFAULT_PRICING_CONFIG.USD.largePack.priceCents),
+            compareAtCents: sanitizeCents(row.usdLargeCompareAtCents, DEFAULT_PRICING_CONFIG.USD.largePack.compareAtCents),
+          },
+        },
+        EUR: {
+          smallPack: {
+            priceCents: sanitizeCents(row.eurSmallPriceCents, DEFAULT_PRICING_CONFIG.EUR.smallPack.priceCents),
+            compareAtCents: sanitizeCents(row.eurSmallCompareAtCents, DEFAULT_PRICING_CONFIG.EUR.smallPack.compareAtCents),
+          },
+          largePack: {
+            priceCents: sanitizeCents(row.eurLargePriceCents, DEFAULT_PRICING_CONFIG.EUR.largePack.priceCents),
+            compareAtCents: sanitizeCents(row.eurLargeCompareAtCents, DEFAULT_PRICING_CONFIG.EUR.largePack.compareAtCents),
+          },
+        },
+      };
+    }
+  } catch (err) {
+    console.warn("[Sanity] Pricing settings fallback:", err instanceof Error ? err.message : err);
+  }
+  return DEFAULT_PRICING_CONFIG;
+});
 
 export const getShippingConfig = cache(async (): Promise<ShippingConfig> => {
   try {

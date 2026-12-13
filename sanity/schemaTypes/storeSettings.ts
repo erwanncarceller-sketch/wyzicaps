@@ -3,13 +3,155 @@ import { ShippingAmountInput } from "../components/ShippingAmountInput";
 
 export const storeSettingsType = defineType({
   name: "storeSettings",
-  title: "Livraison & Frais de port",
+  title: "Tarifs & Livraison",
   type: "document",
   groups: [
-    { name: "us", title: "États-Unis & International ($ USD)", default: true },
-    { name: "eu", title: "Europe (€ EUR)" },
+    { name: "pricingUs", title: "Tarifs US ($ USD)", default: true },
+    { name: "pricingEu", title: "Tarifs Europe (€ EUR)" },
+    { name: "us", title: "Livraison US ($ USD)" },
+    { name: "eu", title: "Livraison Europe (€ EUR)" },
   ],
   fields: [
+    defineField({
+      name: "usdSmallPriceCents",
+      title: "Prix pack 12 / 14 touches US ($ USD)",
+      type: "number",
+      group: "pricingUs",
+      initialValue: 4500,
+      validation: (Rule) => Rule.required().min(100).integer(),
+      options: {
+        currencySymbol: "$",
+        presets: [
+          { label: "$39", cents: 3900 },
+          { label: "$45", cents: 4500 },
+          { label: "$49", cents: 4900 },
+        ],
+      } as Record<string, unknown>,
+      components: { input: ShippingAmountInput },
+    }),
+    defineField({
+      name: "usdSmallCompareAtCents",
+      title: "Prix barré (promo) 12 / 14 touches US ($ USD)",
+      type: "number",
+      group: "pricingUs",
+      initialValue: 6000,
+      description: "Laisser à 0 pour masquer le prix barré.",
+      validation: (Rule) => Rule.required().min(0).integer(),
+      options: {
+        currencySymbol: "$",
+        presets: [
+          { label: "Aucune", cents: 0 },
+          { label: "$55", cents: 5500 },
+          { label: "$60", cents: 6000 },
+        ],
+      } as Record<string, unknown>,
+      components: { input: ShippingAmountInput },
+    }),
+    defineField({
+      name: "usdLargePriceCents",
+      title: "Prix pack 30 touches US ($ USD)",
+      type: "number",
+      group: "pricingUs",
+      initialValue: 6000,
+      validation: (Rule) => Rule.required().min(100).integer(),
+      options: {
+        currencySymbol: "$",
+        presets: [
+          { label: "$55", cents: 5500 },
+          { label: "$60", cents: 6000 },
+          { label: "$69", cents: 6900 },
+        ],
+      } as Record<string, unknown>,
+      components: { input: ShippingAmountInput },
+    }),
+    defineField({
+      name: "usdLargeCompareAtCents",
+      title: "Prix barré 30 touches US ($ USD)",
+      type: "number",
+      group: "pricingUs",
+      initialValue: 0,
+      description: "Mettre 0 pour ne pas afficher de prix barré.",
+      validation: (Rule) => Rule.required().min(0).integer(),
+      options: {
+        currencySymbol: "$",
+        presets: [
+          { label: "Aucune", cents: 0 },
+          { label: "$75", cents: 7500 },
+          { label: "$80", cents: 8000 },
+        ],
+      } as Record<string, unknown>,
+      components: { input: ShippingAmountInput },
+    }),
+    defineField({
+      name: "eurSmallPriceCents",
+      title: "Prix pack 12 / 14 touches Europe (€ EUR)",
+      type: "number",
+      group: "pricingEu",
+      initialValue: 4500,
+      validation: (Rule) => Rule.required().min(100).integer(),
+      options: {
+        currencySymbol: "€",
+        presets: [
+          { label: "39 €", cents: 3900 },
+          { label: "45 €", cents: 4500 },
+          { label: "49 €", cents: 4900 },
+        ],
+      } as Record<string, unknown>,
+      components: { input: ShippingAmountInput },
+    }),
+    defineField({
+      name: "eurSmallCompareAtCents",
+      title: "Prix barré (promo) 12 / 14 touches Europe (€ EUR)",
+      type: "number",
+      group: "pricingEu",
+      initialValue: 6000,
+      description: "Laisser à 0 pour masquer le prix barré.",
+      validation: (Rule) => Rule.required().min(0).integer(),
+      options: {
+        currencySymbol: "€",
+        presets: [
+          { label: "Aucune", cents: 0 },
+          { label: "55 €", cents: 5500 },
+          { label: "60 €", cents: 6000 },
+        ],
+      } as Record<string, unknown>,
+      components: { input: ShippingAmountInput },
+    }),
+    defineField({
+      name: "eurLargePriceCents",
+      title: "Prix pack 30 touches Europe (€ EUR)",
+      type: "number",
+      group: "pricingEu",
+      initialValue: 6000,
+      validation: (Rule) => Rule.required().min(100).integer(),
+      options: {
+        currencySymbol: "€",
+        presets: [
+          { label: "55 €", cents: 5500 },
+          { label: "60 €", cents: 6000 },
+          { label: "69 €", cents: 6900 },
+        ],
+      } as Record<string, unknown>,
+      components: { input: ShippingAmountInput },
+    }),
+    defineField({
+      name: "eurLargeCompareAtCents",
+      title: "Prix barré 30 touches Europe (€ EUR)",
+      type: "number",
+      group: "pricingEu",
+      initialValue: 0,
+      description: "Mettre 0 pour ne pas afficher de prix barré.",
+      validation: (Rule) => Rule.required().min(0).integer(),
+      options: {
+        currencySymbol: "€",
+        presets: [
+          { label: "Aucune", cents: 0 },
+          { label: "75 €", cents: 7500 },
+          { label: "80 €", cents: 8000 },
+        ],
+      } as Record<string, unknown>,
+      components: { input: ShippingAmountInput },
+    }),
     defineField({
       name: "usdFlatCents",
       title: "Frais de port US / International ($ USD)",
@@ -90,8 +232,8 @@ export const storeSettingsType = defineType({
   preview: {
     prepare() {
       return {
-        title: "Livraison & Frais de port",
-        subtitle: "Paramètres US ($ USD) et Europe (€ EUR)",
+        title: "Tarifs & Livraison",
+        subtitle: "Prix US / Europe, promos et frais de port",
       };
     },
   },

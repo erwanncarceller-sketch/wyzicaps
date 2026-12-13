@@ -87,7 +87,7 @@ export async function POST(request: Request) {
     }
     const product = localizeProduct(raw, locale, translations);
     const variant = getVariant(product, item.variantId);
-    const unitPriceCents = Math.round(getLinePriceCents(product, variant?.id));
+    const unitPriceCents = Math.round(getLinePriceCents(product, variant?.id, currency));
     const photo = getVariantPhoto(product, variant);
     const absPhoto = resolveHttpsImage(photo, origin);
 

@@ -4,6 +4,7 @@ import type {
 } from "./product-helpers";
 export {
   CATEGORIES,
+  DEFAULT_PRICING_CONFIG,
   DEFAULT_SHIPPING_CONFIG,
   SHIPPING,
   UNIVERSES,
@@ -16,15 +17,20 @@ export {
   getVariant,
   getVariantMedia,
   getVariantPhoto,
+  resolveVariantPricing,
 } from "./product-helpers";
 export type {
   ArtKind,
   ArtMotif,
+  CurrencyPricing,
+  PackPricing,
+  PricingConfig,
   Product,
   ProductCategory,
   ProductMedia,
   ProductPhoto,
   ProductVariant,
+  ResolvedPrice,
   ShippingConfig,
   ShippingRule,
   Universe,

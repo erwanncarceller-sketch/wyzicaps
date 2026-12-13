@@ -5,7 +5,7 @@ import { ProductArt } from "@/app/components/shop/product-art";
 import { cssSized, getSceneVisual } from "@/app/lib/fan-art";
 import { DEFAULT_LOCALE, UI_COPY, defaultCurrencyForLocale, formatLocalizedPrice, type Currency, type Locale } from "@/content/i18n";
 import { figureDisplayName, localizeProduct, type ProductTranslationsMap } from "@/content/product-i18n";
-import { type Product, type UniverseInfo } from "@/content/product-helpers";
+import { resolveVariantPricing, type Product, type UniverseInfo } from "@/content/product-helpers";
 
 /**
  * Pile de quatre scènes en fondu (7 s chacune, voir .hero__scene dans globals.css).
@@ -103,7 +103,13 @@ export function UniverseHero({
                 <span>{copy.inspiredBy(figure)}</span>
                 {localized.name}
               </p>
-              <p className="hero__caption-price">{formatLocalizedPrice(product.priceCents, locale, activeCurrency)}</p>
+              <p className="hero__caption-price">
+                {formatLocalizedPrice(
+                  resolveVariantPricing(product, product.variants?.[0], activeCurrency).priceCents,
+                  locale,
+                  activeCurrency
+                )}
+              </p>
             </div>
           );
         })}
