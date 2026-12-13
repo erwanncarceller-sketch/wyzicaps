@@ -160,7 +160,7 @@ export const CATEGORIES_COPY: Record<
 export const UI_COPY = {
   en: {
     skipLink: "Skip to main content",
-    siteDescription: "Demo shop featuring League of Legends & Valorant inspired keycaps.",
+    siteDescription: "Custom illustrated PBT keycaps inspired by League of Legends & Valorant.",
     siteTagline: "Two universes, one keyboard.",
     nav: {
       homeAria: "home",
@@ -367,7 +367,7 @@ export const UI_COPY = {
       backToShop: "Back to shop",
     },
     footer: {
-      demoNotice: "Secure checkout via Stripe · Prices include VAT.",
+      demoNotice: "Secure checkout via Stripe · Worldwide tracked delivery.",
       shopTitle: "Shop",
       allShop: "Full catalog",
       cart: "Cart",
@@ -375,6 +375,7 @@ export const UI_COPY = {
       legalTitle: "Legal",
       legalNotice: "Legal notice",
       privacy: "Privacy policy",
+      terms: "Terms, Shipping & Returns",
       riotDisclaimer: (name: string, fanArt: boolean) =>
         `${name} is a fan project and isn’t endorsed by Riot Games and doesn’t reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. League of Legends, Valorant, and Riot Games are trademarks or registered trademarks of Riot Games, Inc.${
           fanArt
@@ -391,7 +392,7 @@ export const UI_COPY = {
   },
   fr: {
     skipLink: "Aller au contenu principal",
-    siteDescription: "Boutique de démonstration de keycaps inspirées de League of Legends et de Valorant.",
+    siteDescription: "Keycaps illustrées en PBT inspirées de League of Legends et de Valorant.",
     siteTagline: "Deux univers, un seul clavier.",
     nav: {
       homeAria: "accueil",
@@ -600,6 +601,7 @@ export const UI_COPY = {
       legalTitle: "Légal",
       legalNotice: "Mentions légales",
       privacy: "Confidentialité",
+      terms: "CGV, Livraison & Retours",
       riotDisclaimer: (name: string, fanArt: boolean) =>
         `${name} est un projet de fan, ni affilié à Riot Games ni approuvé par Riot Games. League of Legends, Valorant, leurs personnages, leurs lieux et leurs illustrations sont des marques et des œuvres de Riot Games, Inc.${
           fanArt
@@ -616,7 +618,7 @@ export const UI_COPY = {
   },
   de: {
     skipLink: "Zum Hauptinhalt springen",
-    siteDescription: "Demo-Shop für von League of Legends und Valorant inspirierte Keycaps.",
+    siteDescription: "Illustrierte PBT-Keycaps inspiriert von League of Legends und Valorant.",
     siteTagline: "Zwei Universen, eine Tastatur.",
     nav: {
       homeAria: "Startseite",
@@ -825,6 +827,7 @@ export const UI_COPY = {
       legalTitle: "Rechtliches",
       legalNotice: "Impressum",
       privacy: "Datenschutz",
+      terms: "AGB, Versand & Rückgabe",
       riotDisclaimer: (name: string, fanArt: boolean) =>
         `${name} ist ein Fan-Projekt und steht in keiner Verbindung zu Riot Games und wird nicht von Riot Games unterstützt. League of Legends, Valorant sowie deren Charaktere und Illustrationen sind Marken der Riot Games, Inc.${
           fanArt

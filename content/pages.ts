@@ -18,7 +18,7 @@ export const PAGES: readonly PageEntry[] = [
     route: "/",
     label: "Home",
     title: "League of Legends & Valorant Keycaps",
-    description: "Custom keycap sets inspired by League of Legends champions and Valorant agents in a demo storefront.",
+    description: "Custom illustrated PBT keycap sets inspired by League of Legends champions and Valorant agents.",
     nav: false,
   },
   {
@@ -48,7 +48,7 @@ export const PAGES: readonly PageEntry[] = [
     route: "/panier",
     label: "Cart",
     title: "Your cart",
-    description: "Review your cart items, adjust quantities, and check shipping and totals in the demo store.",
+    description: "Review your cart items, adjust quantities, check shipping, and pay securely via Stripe.",
     nav: false,
   },
 ];
@@ -59,7 +59,7 @@ const PAGES_LOCALE: Record<Locale, Record<string, { label: string; title: string
     "/": {
       label: "Accueil",
       title: "Keycaps League of Legends et Valorant",
-      description: "Keycaps inspirées des champions de League of Legends et des agents de Valorant, dans une boutique de démonstration.",
+      description: "Keycaps illustrées en PBT inspirées des champions de League of Legends et des agents de Valorant.",
     },
     "/league-of-legends": {
       label: "League of Legends",
@@ -79,14 +79,14 @@ const PAGES_LOCALE: Record<Locale, Record<string, { label: string; title: string
     "/panier": {
       label: "Panier",
       title: "Votre panier",
-      description: "Relisez les articles de votre panier, ajustez les quantités et consultez la livraison et le total de la commande de démonstration.",
+      description: "Relisez les articles de votre panier, ajustez les quantités, vérifiez la livraison et payez en toute sécurité via Stripe.",
     },
   },
   de: {
     "/": {
       label: "Startseite",
       title: "Keycaps für League of Legends und Valorant",
-      description: "Von League-of-Legends-Champions und Valorant-Agenten inspirierte Keycaps im Demo-Shop.",
+      description: "Illustrierte PBT-Keycaps inspiriert von League-of-Legends-Champions und Valorant-Agenten.",
     },
     "/league-of-legends": {
       label: "League of Legends",
@@ -106,7 +106,7 @@ const PAGES_LOCALE: Record<Locale, Record<string, { label: string; title: string
     "/panier": {
       label: "Warenkorb",
       title: "Dein Warenkorb",
-      description: "Überprüfe deine Artikel im Warenkorb, passe Mengen an und sieh dir Versand sowie Gesamtsumme im Demo-Shop an.",
+      description: "Überprüfe deine Artikel im Warenkorb, passe Mengen an und bezahle sicher über Stripe.",
     },
   },
 };

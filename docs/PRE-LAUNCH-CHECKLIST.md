@@ -6,18 +6,12 @@ Ce document regroupe tout ce qu’il faut compléter avant l’ouverture officie
 
 ## 1. Mentions légales, e-mail officiel & CGV (avec ton collègue)
 
-- [ ] **Remplacer l’e-mail de démo** dans `content/site.ts` (`bonjour@wyzicaps.test`) par votre vraie adresse professionnelle (ex. `contact@wyzicaps.com`).
-- [ ] **Compléter `content/legal.ts`** (mentions légales & confidentialité) :
-  - Raison sociale / statut juridique (ex. micro-entreprise, SASU…),
-  - Adresse postale du siège / domiciliation,
-  - Numéro SIREN / SIRET / RCS ou RM,
-  - Numéro de TVA intracommunautaire (ou mention « TVA non applicable, art. 293 B du CGI »),
-  - Téléphone et directeur de publication,
-  - Hébergeur (`Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, USA`).
-- [ ] **Ajouter une page CGV / Livraison & Retours** (obligatoire pour vendre en France/UE et vérifiée par Stripe lors de l’activation Live) :
-  - Délais de fabrication / expédition, zones livrées, frais de port (`4,90 €`, offert dès `80,00 €`), droit de rétractation 14 jours, modalités de retour & garantie.
+- [x] **Remplacer l’e-mail de démo** dans `content/site.ts` par l’adresse officielle (`contact@wyzicaps.com`).
+- [x] **Compléter `content/legal.ts`** avec l’identité légale de **WyZiCorp — Dorthe Logan** (`Entrepreneur individuel (EI)`, `28 rue de la Visitation, 26200 Montélimar, France`, `SIRET 108 111 436 00011`, `TVA non applicable, art. 293 B du CGI`, `+33 6 79 37 44 53`, `wyzicorp@gmail.com`) et hébergeur `Vercel Inc.`.
+- [x] **Ajouter la page CGV / Livraison & Retours** (`/cgv`, reliée au pied de page et au sitemap, avec tarifs live US/EU depuis Sanity).
+- [ ] **Préciser les délais moyens d’expédition** (en jours ouvrés selon le fournisseur) dès confirmation de ton collègue.
 - [ ] **Configurer les factures Stripe PDF** :
-  - Dans **Stripe → Paramètres → Facturation → Factures** : renseigner nom légal, adresse, SIRET et mention TVA (ex. « TVA non applicable, art. 293 B du CGI ») afin que chaque facture PDF générée automatiquement soit conforme.
+  - Dans **Stripe → Paramètres → Facturation → Factures** : renseigner **Dorthe Logan / WyZiCorp**, `28 rue de la Visitation, 26200 Montélimar, France`, `SIRET 108 111 436 00011` et la mention `TVA non applicable, art. 293 B du CGI` afin que chaque facture PDF générée automatiquement soit conforme.
 
 ---
 

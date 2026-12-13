@@ -36,6 +36,7 @@ export async function SiteFooter() {
             <h2>{copy.footer.legalTitle}</h2>
             <ul>
               <li><Link href="/mentions-legales">{copy.footer.legalNotice}</Link></li>
+              <li><Link href="/cgv">{copy.footer.terms}</Link></li>
               <li><Link href="/confidentialite">{copy.footer.privacy}</Link></li>
             </ul>
           </nav>

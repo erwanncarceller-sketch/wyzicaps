@@ -35,7 +35,7 @@ const COPY: Record<
     back: "← Back to home",
     eyebrow: "Legal information",
     title: "Legal notice",
-    lead: "The details below must be reviewed and completed before any public launch.",
+    lead: "Publisher, business registration, and hosting details for the WyZiCaps online store (operated by WyZiCorp — Dorthe Logan).",
     publisherTitle: "Publisher",
     name: "Name",
     legalForm: "Legal form",
@@ -58,7 +58,7 @@ const COPY: Record<
     back: "← Retour à l’accueil",
     eyebrow: "Informations légales",
     title: "Mentions légales",
-    lead: "Les informations ci-dessous doivent être vérifiées et complétées avant toute publication.",
+    lead: "Informations légales de l’éditeur, immatriculation et hébergement de la boutique WyZiCaps (exploitée par WyZiCorp — Dorthe Logan).",
     publisherTitle: "Éditeur du site",
     name: "Nom",
     legalForm: "Statut ou forme juridique",
@@ -81,7 +81,7 @@ const COPY: Record<
     back: "← Zurück zur Startseite",
     eyebrow: "Rechtliche Hinweise",
     title: "Impressum",
-    lead: "Die nachstehenden Angaben müssen vor einer öffentlichen Freischaltung geprüft und vervollständigt werden.",
+    lead: "Angaben zum Betreiber, zur Unternehmensregistrierung und zum Hosting des WyZiCaps Online-Shops (betrieben durch WyZiCorp — Dorthe Logan).",
     publisherTitle: "Herausgeber",
     name: "Name",
     legalForm: "Rechtsform",
@@ -101,18 +101,18 @@ const COPY: Record<
   },
 };
 
-function placeholderText(value: string, locale: Locale): string {
+function localizeLegalField(value: string, locale: Locale): string {
   if (locale === "fr") return value;
   if (locale === "de") {
     return value
-      .replace("À compléter avant publication", "Vor Veröffentlichung ergänzen")
-      .replace("À compléter si applicable (SIREN, RCS ou RM)", "Bei Bedarf ergänzen (Handelsregister / Steuer-Nr.)")
-      .replace("À compléter si applicable", "Bei Bedarf ergänzen");
+      .replace("Entrepreneur individuel (EI)", "Einzelunternehmen (Entrepreneur individuel, Frankreich)")
+      .replace("TVA non applicable, art. 293 B du CGI", "Nicht mehrwertsteuerpflichtig gemäß franz. Art. 293 B CGI")
+      .replace("Support en ligne (vercel.com/contact)", "Online-Support (vercel.com/contact)");
   }
   return value
-    .replace("À compléter avant publication", "To be completed before launch")
-    .replace("À compléter si applicable (SIREN, RCS ou RM)", "To be completed if applicable (Company registration)")
-    .replace("À compléter si applicable", "To be completed if applicable");
+    .replace("Entrepreneur individuel (EI)", "Sole Proprietorship (Entrepreneur individuel, France)")
+    .replace("TVA non applicable, art. 293 B du CGI", "VAT not applicable (France Art. 293 B CGI)")
+    .replace("Support en ligne (vercel.com/contact)", "Online support (vercel.com/contact)");
 }
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -134,24 +134,24 @@ export default async function LegalNoticePage() {
         <h2 id="publisher-title">{c.publisherTitle}</h2>
         <dl>
           <div><dt>{c.name}</dt><dd>{LEGAL.publisher.name}</dd></div>
-          <div><dt>{c.legalForm}</dt><dd>{placeholderText(LEGAL.publisher.legalForm, locale)}</dd></div>
-          <div><dt>{c.address}</dt><dd>{placeholderText(LEGAL.publisher.postalAddress, locale)}</dd></div>
-          <div><dt>{c.registration}</dt><dd>{placeholderText(LEGAL.publisher.registration, locale)}</dd></div>
-          <div><dt>{c.vat}</dt><dd>{placeholderText(LEGAL.publisher.vatNumber, locale)}</dd></div>
+          <div><dt>{c.legalForm}</dt><dd>{localizeLegalField(LEGAL.publisher.legalForm, locale)}</dd></div>
+          <div><dt>{c.address}</dt><dd>{LEGAL.publisher.postalAddress}</dd></div>
+          <div><dt>{c.registration}</dt><dd>{LEGAL.publisher.registration}</dd></div>
+          <div><dt>{c.vat}</dt><dd>{localizeLegalField(LEGAL.publisher.vatNumber, locale)}</dd></div>
           <div><dt>{c.email}</dt><dd>{LEGAL.publisher.email}</dd></div>
-          <div><dt>{c.phone}</dt><dd>{placeholderText(LEGAL.publisher.phone, locale)}</dd></div>
-          <div><dt>{c.director}</dt><dd>{placeholderText(LEGAL.publisher.publicationDirector, locale)}</dd></div>
+          <div><dt>{c.phone}</dt><dd>{LEGAL.publisher.phone}</dd></div>
+          <div><dt>{c.director}</dt><dd>{LEGAL.publisher.publicationDirector}</dd></div>
         </dl>
       </section>
 
       <section aria-labelledby="hosting-title">
         <h2 id="hosting-title">{c.hostingTitle}</h2>
         <dl>
-          <div><dt>{c.provider}</dt><dd>{placeholderText(LEGAL.hosting.provider, locale)}</dd></div>
-          <div><dt>{c.companyName}</dt><dd>{placeholderText(LEGAL.hosting.legalName, locale)}</dd></div>
-          <div><dt>{c.address}</dt><dd>{placeholderText(LEGAL.hosting.postalAddress, locale)}</dd></div>
-          <div><dt>{c.phone}</dt><dd>{placeholderText(LEGAL.hosting.phone, locale)}</dd></div>
-          <div><dt>{c.email}</dt><dd>{placeholderText(LEGAL.hosting.email, locale)}</dd></div>
+          <div><dt>{c.provider}</dt><dd>{LEGAL.hosting.provider}</dd></div>
+          <div><dt>{c.companyName}</dt><dd>{LEGAL.hosting.legalName}</dd></div>
+          <div><dt>{c.address}</dt><dd>{LEGAL.hosting.postalAddress}</dd></div>
+          <div><dt>{c.phone}</dt><dd>{localizeLegalField(LEGAL.hosting.phone, locale)}</dd></div>
+          <div><dt>{c.email}</dt><dd>{LEGAL.hosting.email}</dd></div>
         </dl>
       </section>
 

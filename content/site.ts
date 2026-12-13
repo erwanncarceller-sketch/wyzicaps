@@ -1,8 +1,8 @@
 export const SITE = {
   name: "WyZiCaps",
   slug: "wyzicaps",
-  description: "Demo shop featuring League of Legends & Valorant inspired keycaps and League of Legends champion wall art.",
+  description: "Custom illustrated PBT keycaps inspired by League of Legends champions and Valorant agents.",
   tagline: "Two universes, one keyboard.",
-  email: "bonjour@wyzicaps.test",
+  email: "contact@wyzicaps.com",
   locale: "en_US"
 } as const;

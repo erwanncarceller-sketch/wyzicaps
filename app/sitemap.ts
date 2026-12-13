@@ -12,6 +12,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...PAGES.map((page) => page.route),
     ...products.map((product) => `/boutique/${product.slug}`),
     "/mentions-legales",
+    "/cgv",
     "/confidentialite",
   ];
   const now = new Date();
