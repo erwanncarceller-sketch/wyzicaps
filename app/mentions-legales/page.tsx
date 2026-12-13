@@ -139,8 +139,8 @@ export default async function LegalNoticePage() {
           <div><dt>{c.registration}</dt><dd>{LEGAL.publisher.registration}</dd></div>
           <div><dt>{c.vat}</dt><dd>{localizeLegalField(LEGAL.publisher.vatNumber, locale)}</dd></div>
           <div><dt>{c.email}</dt><dd>{LEGAL.publisher.email}</dd></div>
-          <div><dt>{c.phone}</dt><dd>{LEGAL.publisher.phone}</dd></div>
-          <div><dt>{c.director}</dt><dd>{LEGAL.publisher.publicationDirector}</dd></div>
+          {LEGAL.publisher.phone ? <div><dt>{c.phone}</dt><dd>{LEGAL.publisher.phone}</dd></div> : null}
+          {LEGAL.publisher.publicationDirector ? <div><dt>{c.director}</dt><dd>{LEGAL.publisher.publicationDirector}</dd></div> : null}
         </dl>
       </section>
 

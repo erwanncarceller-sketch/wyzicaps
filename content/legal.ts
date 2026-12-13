@@ -8,8 +8,8 @@ export const LEGAL = {
     registration: "SIRET 108 111 436 00011",
     vatNumber: "TVA non applicable, art. 293 B du CGI",
     email: `${SITE.email} / wyzicorp@gmail.com`,
-    phone: "+33 6 79 37 44 53",
-    publicationDirector: "Dorthe Logan",
+    phone: "",
+    publicationDirector: "",
   },
   hosting: {
     provider: "Vercel",
