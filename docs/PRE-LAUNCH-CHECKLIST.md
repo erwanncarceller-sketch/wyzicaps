@@ -118,3 +118,20 @@ Uniquement **après** validation des étapes 1 à 4 :
 ### D. Avis clients (étoiles sur Google & confiance)
 - [ ] Pour un e-commerce sans boutique physique, privilégier **Trustpilot** (offre gratuite de départ, compatible avec les étoiles Google Shopping / Google Ads) plutôt que Google Business Profile.
 - [ ] Optionnel plus tard : envoyer automatiquement un e-mail via Resend 7 jours après passage en statut `Livré` invitant le client à laisser un avis.
+
+---
+
+## 9. Réception d’e-mails, SAV & dernières finitions e-commerce
+
+- [ ] **Cloudflare Email Routing (`wyzicaps.com`)** :
+  - Une fois que le collègue a cliqué sur le lien de vérification reçu par e-mail, aller dans **Cloudflare → `wyzicaps.com` → Email Routing → Routing rules → Create routing rule** et créer :
+    - `orders@wyzicaps.com` → *Send to an email* (vers l’e-mail vérifié, pour recevoir les réponses clients aux confirmations de commande).
+    - `contact@wyzicaps.com` → *Send to an email* (SAV / contact général).
+- [ ] **Inviter le collègue dans Sanity Studio** :
+  - Dans **sanity.io/manage → projet `5z5obt8c` → Members → Invite member**, ajouter l’e-mail du collègue avec le rôle **Editor** pour qu’il puisse se connecter sur `https://wyzicaps.com/studio`, voir les commandes et saisir les liens de suivi.
+- [ ] **Délai de livraison clair avant paiement** :
+  - Afficher le délai réel estimé (selon le fournisseur du collègue, ex. « Livraison estimée : 7–12 jours ouvrés ») sur les fiches produits et dans `/panier` pour éviter les litiges bancaires Stripe (*chargebacks*).
+- [ ] **Mini-FAQ compatibilité & conversion** :
+  - Ajouter un court bloc FAQ sur les fiches produits / la boutique : switches compatibles (tige MX : Cherry MX, Gateron, Kailh, Wooting, etc.), compatible ISO-FR (AZERTY) et ANSI (QWERTY), précision « keycaps seules, clavier non inclus », et délais.
+- [ ] **Synchroniser les remboursements Stripe (`charge.refunded`)** :
+  - Ajouter la gestion de l’événement Stripe `charge.refunded` dans `/api/stripe/webhook` (et l’activer dans les événements Webhook Stripe) pour passer automatiquement une commande remboursée au statut `Remboursée` dans `/studio`.
