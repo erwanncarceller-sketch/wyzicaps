@@ -62,7 +62,10 @@ export async function generateMetadata(): Promise<Metadata> {
     robots: {
       index: indexable,
       follow: indexable
-    }
+    },
+    verification: {
+      google: "fFpF23UsZ1Ai4G0fotIdme05c3XrEdqT8yErKcRfvug",
+    },
   };
 }
 
