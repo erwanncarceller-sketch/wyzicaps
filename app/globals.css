@@ -2947,6 +2947,61 @@ main:focus {
     grid-template-columns: 1fr;
   }
 }
+.product-faq h2 {
+  margin-bottom: 1.25rem;
+}
+.faq-list {
+  display: grid;
+  gap: 0.75rem;
+}
+.faq-item {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: rgb(14 26 43 / 0.55);
+  transition: border-color 160ms ease;
+}
+[data-universe="valorant"] .faq-item {
+  border-radius: 0;
+}
+.faq-item[open],
+.faq-item:hover {
+  border-color: color-mix(in srgb, var(--primary) 55%, var(--line));
+}
+.faq-item__q {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--text);
+  list-style: none;
+}
+.faq-item__q::-webkit-details-marker {
+  display: none;
+}
+.faq-item__q::after {
+  content: "+";
+  flex: none;
+  color: var(--primary);
+  font-family: var(--font-mono);
+  font-size: 1.25rem;
+  line-height: 1;
+}
+.faq-item[open] .faq-item__q::after {
+  content: "−";
+}
+.faq-item__q:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
+}
+.faq-item__a {
+  margin: 0;
+  padding: 0 1.25rem 1.1rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
 @media print {
   .site-header,
   .site-footer,

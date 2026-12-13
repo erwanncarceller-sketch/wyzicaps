@@ -131,7 +131,7 @@ Uniquement **après** validation des étapes 1 à 4 :
   - Dans **sanity.io/manage → projet `5z5obt8c` → Members → Invite member**, ajouter l’e-mail du collègue avec le rôle **Editor** pour qu’il puisse se connecter sur `https://wyzicaps.com/studio`, voir les commandes et saisir les liens de suivi.
 - [ ] **Délai de livraison clair avant paiement** :
   - Afficher le délai réel estimé (selon le fournisseur du collègue, ex. « Livraison estimée : 7–12 jours ouvrés ») sur les fiches produits et dans `/panier` pour éviter les litiges bancaires Stripe (*chargebacks*).
-- [ ] **Mini-FAQ compatibilité & conversion** :
-  - Ajouter un court bloc FAQ sur les fiches produits / la boutique : switches compatibles (tige MX : Cherry MX, Gateron, Kailh, Wooting, etc.), compatible ISO-FR (AZERTY) et ANSI (QWERTY), précision « keycaps seules, clavier non inclus », et délais.
+- [x] **Mini-FAQ compatibilité & conversion** :
+  - Ajoutée sur toutes les fiches produits (`app/components/shop/product-faq.tsx` + `FAQPage` JSON-LD en EN/FR/DE) : switches MX (Cherry, Gateron, Kailh, Wooting, etc.), ISO-FR AZERTY / ANSI QWERTY, « touches seules », livraison et retours.
 - [ ] **Synchroniser les remboursements Stripe (`charge.refunded`)** :
   - Ajouter la gestion de l’événement Stripe `charge.refunded` dans `/api/stripe/webhook` (et l’activer dans les événements Webhook Stripe) pour passer automatiquement une commande remboursée au statut `Remboursée` dans `/studio`.

@@ -256,6 +256,28 @@ export const UI_COPY = {
       hintVideo: "Swipe or use ← / → keys to switch media",
       hintImage: "Tap or click image to zoom ×2",
     },
+    productFaq: {
+      eyebrow: "FAQ",
+      title: "Compatibility & Shipping",
+      items: [
+        {
+          question: "Is this compatible with my keyboard (AZERTY ISO-FR / QWERTY ANSI / Wooting)?",
+          answer: "Yes. Every keycap uses a standard cross-shaped MX stem (Cherry MX, Gateron, Kailh, Akko, Wooting, Razer/Corsair/HyperX MX switches) and fits both ISO-FR (AZERTY) and ANSI (QWERTY) layouts. Not compatible with membrane, low-profile proprietary, Topre, or Alps switches.",
+        },
+        {
+          question: "Is the mechanical keyboard included?",
+          answer: "No — this pack includes the illustrated PBT dye-sub keycaps only (12, 14, or 30 keys depending on your selected pack), plus a keycap puller and a protective fabric pouch. The keyboard shown is for illustration.",
+        },
+        {
+          question: "How do delivery and order tracking work?",
+          answer: "Shipping is €4.90 flat rate and free from €80.00. After checkout via Stripe, you receive a confirmation email with your PDF invoice and a live tracking page that updates with your carrier link once shipped.",
+        },
+        {
+          question: "Can I return a pack if it doesn’t fit?",
+          answer: "Yes, unused packs in their original packaging can be returned within 14 days of delivery. Contact us at contact@wyzicaps.com for return instructions.",
+        },
+      ],
+    },
     cart: {
       eyebrow: "Cart",
       title: "Your cart",
@@ -457,6 +479,28 @@ export const UI_COPY = {
       hintVideo: "Balayez ou utilisez ← / → pour changer de média",
       hintImage: "Touchez ou cliquez l’image pour zoomer ×2",
     },
+    productFaq: {
+      eyebrow: "FAQ",
+      title: "Compatibilité & Livraison",
+      items: [
+        {
+          question: "Est-ce compatible avec mon clavier (AZERTY ISO-FR / QWERTY ANSI / Wooting) ?",
+          answer: "Oui. Chaque touche utilise une tige en croix standard MX (Cherry MX, Gateron, Kailh, Akko, Wooting, Razer/Corsair/HyperX à tige MX) et convient aux claviers mécaniques ISO-FR (AZERTY) et ANSI (QWERTY). Non compatible membrane, low-profile propriétaire, Topre ou Alps.",
+        },
+        {
+          question: "Le clavier mécanique est-il inclus dans le pack ?",
+          answer: "Non — vous recevez uniquement les keycaps illustrées en PBT sublimation (12, 14 ou 30 touches selon l’option choisie), un extracteur de touches et un sachet de protection en tissu. Le clavier sur les photos sert à visualiser le rendu monté.",
+        },
+        {
+          question: "Comment fonctionnent la livraison et le suivi de colis ?",
+          answer: "La livraison est à 4,90 € et offerte dès 80,00 €. Dès le paiement Stripe validé, vous recevez votre facture PDF et votre lien de suivi personnel, mis à jour en direct avec le lien transporteur dès l’expédition.",
+        },
+        {
+          question: "Puis-je retourner un pack s’il ne convient pas ?",
+          answer: "Oui, vous disposez d’un délai de 14 jours après réception pour retourner un pack non utilisé dans son emballage d’origine en écrivant à contact@wyzicaps.com.",
+        },
+      ],
+    },
     cart: {
       eyebrow: "Panier",
       title: "Votre panier",
@@ -657,6 +701,28 @@ export const UI_COPY = {
       zoomToggleAria: (isZoomed: boolean) => (isZoomed ? "Zoom zurücksetzen" : "Bild ×2 vergrößern"),
       hintVideo: "Wische oder nutze ← / → zum Wechseln",
       hintImage: "Tippe oder klicke auf das Bild für ×2-Zoom",
+    },
+    productFaq: {
+      eyebrow: "FAQ",
+      title: "Kompatibilität & Versand",
+      items: [
+        {
+          question: "Passt das Set auf meine Tastatur (ISO / ANSI / Wooting)?",
+          answer: "Ja. Alle Tastenkappen besitzen einen standardmäßigen MX-Kreuzstiel (Cherry MX, Gateron, Kailh, Akko, Wooting, Razer/Corsair/HyperX mit MX-Kreuz) und passen sowohl auf ISO- als auch auf ANSI-Layouts. Nicht kompatibel mit Membran-, proprietären Low-Profile-, Topre- oder Alps-Tastaturen.",
+        },
+        {
+          question: "Ist die mechanische Tastatur im Lieferumfang enthalten?",
+          answer: "Nein — du erhältst ausschließlich das Set aus illustrierten PBT-Dye-Sub-Keycaps (je nach Paket 12, 14 oder 30 Tasten), inklusive Keycap-Puller und Stoffbeutel. Die gezeigte Tastatur dient nur der Darstellung.",
+        },
+        {
+          question: "Wie funktionieren Versand und Sendungsverfolgung?",
+          answer: "Der Versand kostet pauschal 4,90 € und ist ab 80,00 € kostenlos. Nach der Stripe-Zahlung erhältst du deine PDF-Rechnung sowie deine persönliche Statusseite mit Live-Tracking-Link nach dem Versand.",
+        },
+        {
+          question: "Kann ich ein Paket zurückgeben, falls es nicht passt?",
+          answer: "Ja, unbenutzte Sets in Originalverpackung können innerhalb von 14 Tagen nach Lieferung zurückgegeben werden. Schreibe uns einfach an contact@wyzicaps.com.",
+        },
+      ],
     },
     cart: {
       eyebrow: "Warenkorb",

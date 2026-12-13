@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ProductCard } from "@/app/components/shop/product-card";
 import { ProductDetail } from "@/app/components/shop/product-detail";
+import { ProductFaq } from "@/app/components/shop/product-faq";
 import { SiteHeader } from "@/app/components/site-header";
 import { getCatalog, getCatalogProducts } from "@/app/lib/catalog";
 import { cssSized, getCardVisual, getSceneVisual, visualCredit } from "@/app/lib/fan-art";
@@ -12,7 +13,7 @@ import { getPageCopy } from "@/content/pages";
 import { figureDisplayName, localizeProduct } from "@/content/product-i18n";
 import { getUniverse, getVariantPhoto, type Product } from "@/content/products";
 import { SITE } from "@/content/site";
-import { buildBreadcrumbJsonLd, buildProductJsonLd, serializeJsonLd } from "@/lib/seo";
+import { buildBreadcrumbJsonLd, buildFaqJsonLd, buildProductJsonLd, serializeJsonLd } from "@/lib/seo";
 
 export const dynamicParams = true;
 
@@ -91,6 +92,7 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
       { name: universeLabel, url: `${siteUrl}${universe.route}` },
       { name: localizedProduct.name, url: `${siteUrl}/boutique/${localizedProduct.slug}` },
     ]),
+    buildFaqJsonLd(UI_COPY[locale].productFaq.items),
   ]);
 
   const sceneStyle = {
@@ -115,6 +117,7 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
           sceneStyle={sceneStyle}
           credit={credit}
         />
+        <ProductFaq />
         {related.length > 0 ? (
           <div className="shell">
             <section className="section section--tight" aria-labelledby="related-title">
