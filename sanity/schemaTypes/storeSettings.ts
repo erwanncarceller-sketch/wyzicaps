@@ -69,13 +69,14 @@ export const storeSettingsType = defineType({
       title: "Prix barré 30 touches US ($ USD)",
       type: "number",
       group: "pricingUs",
-      initialValue: 0,
+      initialValue: 7100,
       description: "Mettre 0 pour ne pas afficher de prix barré.",
       validation: (Rule) => Rule.required().min(0).integer(),
       options: {
         currencySymbol: "$",
         presets: [
           { label: "Aucune", cents: 0 },
+          { label: "$71", cents: 7100 },
           { label: "$75", cents: 7500 },
           { label: "$80", cents: 8000 },
         ],
@@ -139,13 +140,14 @@ export const storeSettingsType = defineType({
       title: "Prix barré 30 touches Europe (€ EUR)",
       type: "number",
       group: "pricingEu",
-      initialValue: 0,
+      initialValue: 7100,
       description: "Mettre 0 pour ne pas afficher de prix barré.",
       validation: (Rule) => Rule.required().min(0).integer(),
       options: {
         currencySymbol: "€",
         presets: [
           { label: "Aucune", cents: 0 },
+          { label: "71 €", cents: 7100 },
           { label: "75 €", cents: 7500 },
           { label: "80 €", cents: 8000 },
         ],
