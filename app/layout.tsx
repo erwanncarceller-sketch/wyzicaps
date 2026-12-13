@@ -43,6 +43,15 @@ export async function generateMetadata(): Promise<Metadata> {
       template: `%s | ${SITE.name}`
     },
     description,
+    icons: {
+      icon: [
+        { url: "/brand/wyzicaps-icon-48.png", sizes: "48x48", type: "image/png" },
+        { url: "/brand/wyzicaps-icon-192.png", sizes: "192x192", type: "image/png" },
+        { url: "/brand/wyzicaps-icon.png", sizes: "512x512", type: "image/png" },
+        { url: "/icon.svg", type: "image/svg+xml" },
+      ],
+      shortcut: "/brand/wyzicaps-icon-48.png",
+    },
     openGraph: {
       type: "website",
       siteName: SITE.name,

@@ -39,7 +39,7 @@ export function buildOrganizationJsonLd(siteUrl: string) {
     "@type": "Organization",
     name: SITE.name,
     url: cleanUrl,
-    logo: `${cleanUrl}/brand/wyzicaps-logo.svg`,
+    logo: `${cleanUrl}/brand/wyzicaps-icon.png`,
   };
 }
 
