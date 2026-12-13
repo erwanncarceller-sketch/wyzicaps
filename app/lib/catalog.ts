@@ -2,12 +2,14 @@ import { cache } from "react";
 import type { ProductCopy } from "@/content/product-translations";
 import { PRODUCT_TRANSLATIONS } from "@/content/product-translations";
 import {
+  DEFAULT_SHIPPING_CONFIG,
   PRODUCTS,
   type ArtKind,
   type Product,
   type ProductCategory,
   type ProductMedia,
   type ProductVariant,
+  type ShippingConfig,
   type Universe
 } from "@/content/products";
 import { client } from "@/sanity/lib/client";
@@ -310,3 +312,41 @@ export async function getCatalogByUniverse(universe: Universe): Promise<readonly
   const { products } = await getCatalog();
   return products.filter((p) => p.universe === universe);
 }
+
+type SanityShippingRow = {
+  usdFlatCents?: number;
+  usdFreeFromCents?: number;
+  eurFlatCents?: number;
+  eurFreeFromCents?: number;
+};
+
+function sanitizeCents(value: unknown, fallback: number): number {
+  return typeof value === "number" && Number.isFinite(value) && value >= 0 ? Math.round(value) : fallback;
+}
+
+export const getShippingConfig = cache(async (): Promise<ShippingConfig> => {
+  try {
+    const row = await client
+      .withConfig({ useCdn: true })
+      .fetch<SanityShippingRow | null>(
+        `*[_type == "storeSettings" && _id == "storeSettings"][0]{ usdFlatCents, usdFreeFromCents, eurFlatCents, eurFreeFromCents }`,
+        {},
+        { next: { tags: ["products", "settings"], revalidate: 60 } }
+      );
+    if (row) {
+      return {
+        USD: {
+          flatCents: sanitizeCents(row.usdFlatCents, DEFAULT_SHIPPING_CONFIG.USD.flatCents),
+          freeFromCents: sanitizeCents(row.usdFreeFromCents, DEFAULT_SHIPPING_CONFIG.USD.freeFromCents),
+        },
+        EUR: {
+          flatCents: sanitizeCents(row.eurFlatCents, DEFAULT_SHIPPING_CONFIG.EUR.flatCents),
+          freeFromCents: sanitizeCents(row.eurFreeFromCents, DEFAULT_SHIPPING_CONFIG.EUR.freeFromCents),
+        },
+      };
+    }
+  } catch (err) {
+    console.warn("[Sanity] Shipping settings fallback:", err instanceof Error ? err.message : err);
+  }
+  return DEFAULT_SHIPPING_CONFIG;
+});

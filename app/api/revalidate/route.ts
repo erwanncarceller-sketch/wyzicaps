@@ -13,5 +13,6 @@ export async function POST(request: Request) {
   }
 
   revalidateTag("products", { expire: 0 });
-  return NextResponse.json({ revalidated: true, tag: "products", now: Date.now() });
+  revalidateTag("settings", { expire: 0 });
+  return NextResponse.json({ revalidated: true, tags: ["products", "settings"], now: Date.now() });
 }

@@ -134,10 +134,12 @@ export function getLinePriceCents(product: Product, variantId?: string): number 
   return getVariant(product, variantId)?.priceCents ?? product.priceCents;
 }
 
-const priceFormatter = new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR" });
+const eurFormatter = new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR" });
+const usdFormatter = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
 
-export function formatPrice(cents: number): string {
-  return priceFormatter.format(cents / 100);
+export function formatPrice(cents: number, currency?: string): string {
+  const formatter = currency?.toUpperCase() === "USD" ? usdFormatter : eurFormatter;
+  return formatter.format(cents / 100);
 }
 
 export function getProductCardPrice(product: Product): string {
@@ -146,4 +148,25 @@ export function getProductCardPrice(product: Product): string {
   return distinctPrices.size > 1 ? `Dès ${formatPrice(min)}` : formatPrice(min);
 }
 
+export type ShippingRule = {
+  readonly flatCents: number;
+  readonly freeFromCents: number;
+};
+
+export type ShippingConfig = {
+  readonly USD: ShippingRule;
+  readonly EUR: ShippingRule;
+};
+
 export const SHIPPING = { freeFromCents: 8000, flatCents: 490 } as const;
+
+export const DEFAULT_SHIPPING_CONFIG: ShippingConfig = {
+  USD: { flatCents: SHIPPING.flatCents, freeFromCents: SHIPPING.freeFromCents },
+  EUR: { flatCents: SHIPPING.flatCents, freeFromCents: SHIPPING.freeFromCents },
+};
+
+export function computeShippingCents(subtotalCents: number, rule: ShippingRule): number {
+  if (rule.flatCents <= 0) return 0;
+  if (rule.freeFromCents > 0 && subtotalCents >= rule.freeFromCents) return 0;
+  return rule.flatCents;
+}

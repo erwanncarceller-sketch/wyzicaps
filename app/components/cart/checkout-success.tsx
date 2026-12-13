@@ -5,7 +5,7 @@ import { useEffect } from "react";
 import { clear } from "@/app/components/cart/cart-store";
 import { useLocale } from "@/app/components/locale-provider";
 import type { OrderAddressRecord, OrderItemRecord } from "@/app/lib/order-emails";
-import { UI_COPY, formatLocalizedPrice } from "@/content/i18n";
+import { UI_COPY, formatLocalizedPrice, parseCurrency } from "@/content/i18n";
 
 export type CheckoutSuccessProps = {
   paid: boolean;
@@ -15,6 +15,7 @@ export type CheckoutSuccessProps = {
   subtotalCents?: number;
   shippingCents?: number;
   totalCents?: number;
+  currency?: string;
   email?: string;
   customerName?: string;
   customerPhone?: string;
@@ -49,6 +50,7 @@ export function CheckoutSuccess({
   subtotalCents,
   shippingCents,
   totalCents,
+  currency,
   email,
   customerName,
   customerPhone,
@@ -63,6 +65,7 @@ export function CheckoutSuccess({
   hasSessionParam,
 }: CheckoutSuccessProps) {
   const locale = useLocale();
+  const orderCurrency = currency ? parseCurrency(currency, locale) : "EUR";
   const copy = UI_COPY[locale].checkoutSuccess;
 
   useEffect(() => {
@@ -178,7 +181,7 @@ export function CheckoutSuccess({
                           </strong>
                           {item.variantLabel ? <span className="order-items__sub">{item.variantLabel}</span> : null}
                         </div>
-                        <span>{formatLocalizedPrice(lineTotal, locale)}</span>
+                        <span>{formatLocalizedPrice(lineTotal, locale, orderCurrency)}</span>
                       </li>
                     );
                   })}
@@ -187,19 +190,19 @@ export function CheckoutSuccess({
                   {typeof subtotalCents === "number" ? (
                     <div>
                       <dt>{copy.subtotalLabel}</dt>
-                      <dd>{formatLocalizedPrice(subtotalCents, locale)}</dd>
+                      <dd>{formatLocalizedPrice(subtotalCents, locale, orderCurrency)}</dd>
                     </div>
                   ) : null}
                   {typeof shippingCents === "number" ? (
                     <div>
                       <dt>{copy.shippingLabel}</dt>
-                      <dd>{shippingCents === 0 ? copy.freeShipping : formatLocalizedPrice(shippingCents, locale)}</dd>
+                      <dd>{shippingCents === 0 ? copy.freeShipping : formatLocalizedPrice(shippingCents, locale, orderCurrency)}</dd>
                     </div>
                   ) : null}
                   {typeof totalCents === "number" ? (
                     <div className="order-totals__grand">
                       <dt>{copy.totalLabel}</dt>
-                      <dd>{formatLocalizedPrice(totalCents, locale)}</dd>
+                      <dd>{formatLocalizedPrice(totalCents, locale, orderCurrency)}</dd>
                     </div>
                   ) : null}
                 </dl>

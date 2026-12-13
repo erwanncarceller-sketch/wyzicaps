@@ -3,13 +3,13 @@
 import Link from "next/link";
 import { useState } from "react";
 import { MAX_QTY, lineKey, removeItem, setQty, useCart } from "@/app/components/cart/cart-store";
-import { useCatalog } from "@/app/components/catalog-provider";
-import { useLocale } from "@/app/components/locale-provider";
+import { useCatalog, useShipping } from "@/app/components/catalog-provider";
+import { useCurrency, useLocale } from "@/app/components/locale-provider";
 import { ProductArt } from "@/app/components/shop/product-art";
 import { UI_COPY, formatLocalizedPrice } from "@/content/i18n";
 import { localizeProduct } from "@/content/product-i18n";
 import {
-  SHIPPING,
+  computeShippingCents,
   getLinePriceCents,
   getVariant,
   getVariantPhoto,
@@ -35,6 +35,9 @@ export function CartView({
   canceled?: boolean;
 }) {
   const locale = useLocale();
+  const currency = useCurrency();
+  const shippingConfig = useShipping();
+  const shippingRule = shippingConfig[currency];
   const { products: catalogProducts, translations } = useCatalog();
   const copy = UI_COPY[locale].cart;
   const lines = useCart();
@@ -62,7 +65,7 @@ export function CartView({
   }
 
   const subtotal = rows.reduce((sum, row) => sum + row.unitPriceCents * row.qty, 0);
-  const shipping = subtotal >= SHIPPING.freeFromCents ? 0 : SHIPPING.flatCents;
+  const shipping = computeShippingCents(subtotal, shippingRule);
 
   async function handleCheckout() {
     if (loading) return;
@@ -74,6 +77,7 @@ export function CartView({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           locale,
+          currency,
           items: rows.map((row) => ({
             slug: row.product.slug,
             variantId: row.variantId,
@@ -117,7 +121,7 @@ export function CartView({
               <div className="cart-line__info">
                 <h2><Link href={`/boutique/${product.slug}`}>{product.name}</Link></h2>
                 {variant ? <p className="cart-line__variant">{variant.label}</p> : null}
-                <p className="cart-line__unit">{copy.unitPrice(formatLocalizedPrice(unitPriceCents, locale))}</p>
+                <p className="cart-line__unit">{copy.unitPrice(formatLocalizedPrice(unitPriceCents, locale, currency))}</p>
                 <button className="link-button" type="button" onClick={() => removeItem(product.slug, variantId)}>
                   {copy.remove}<span className="sr-only"> {itemLabel}</span>
                 </button>
@@ -143,7 +147,7 @@ export function CartView({
                   +
                 </button>
               </div>
-              <p className="cart-line__total">{formatLocalizedPrice(unitPriceCents * qty, locale)}</p>
+              <p className="cart-line__total">{formatLocalizedPrice(unitPriceCents * qty, locale, currency)}</p>
             </li>
           );
         })}
@@ -151,11 +155,13 @@ export function CartView({
       <aside className="cart__summary" aria-labelledby="summary-title">
         <h2 id="summary-title">{copy.summaryTitle}</h2>
         <dl>
-          <div><dt>{copy.subtotal}</dt><dd>{formatLocalizedPrice(subtotal, locale)}</dd></div>
-          <div><dt>{copy.shipping}</dt><dd>{shipping === 0 ? copy.freeShipping : formatLocalizedPrice(shipping, locale)}</dd></div>
-          <div className="cart__total"><dt>{copy.total}</dt><dd>{formatLocalizedPrice(subtotal + shipping, locale)}</dd></div>
+          <div><dt>{copy.subtotal}</dt><dd>{formatLocalizedPrice(subtotal, locale, currency)}</dd></div>
+          <div><dt>{copy.shipping}</dt><dd>{shipping === 0 ? copy.freeShipping : formatLocalizedPrice(shipping, locale, currency)}</dd></div>
+          <div className="cart__total"><dt>{copy.total}</dt><dd>{formatLocalizedPrice(subtotal + shipping, locale, currency)}</dd></div>
         </dl>
-        <p className="cart__hint">{copy.freeHint(formatLocalizedPrice(SHIPPING.freeFromCents, locale))}</p>
+        {shippingRule.flatCents > 0 && shippingRule.freeFromCents > 0 ? (
+          <p className="cart__hint">{copy.freeHint(formatLocalizedPrice(shippingRule.freeFromCents, locale, currency))}</p>
+        ) : null}
         <button className="button button--buy" type="button" disabled={loading} onClick={handleCheckout}>
           {loading ? copy.checkoutLoading : copy.checkout}
         </button>

@@ -5,9 +5,9 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 import { useState } from "react";
 import { useCatalog } from "@/app/components/catalog-provider";
-import { useLocale } from "@/app/components/locale-provider";
+import { useCurrency, useLocale } from "@/app/components/locale-provider";
 import type { CardVisual } from "@/app/components/shop/product-card";
-import { UI_COPY, formatLocalizedPrice } from "@/content/i18n";
+import { UI_COPY, formatLocalizedPrice, type Currency } from "@/content/i18n";
 import { categoryShortLabel, localizeBadge, localizeProduct, variantShortChip } from "@/content/product-i18n";
 import { getVariantPhoto, type Product } from "@/content/product-helpers";
 
@@ -15,10 +15,18 @@ type ProductCardInteractiveProps = {
   product: Product;
   visual?: CardVisual;
   style: CSSProperties;
+  currency?: Currency;
 };
 
-export function ProductCardInteractive({ product: rawProduct, visual = {}, style }: ProductCardInteractiveProps) {
+export function ProductCardInteractive({
+  product: rawProduct,
+  visual = {},
+  style,
+  currency: currencyProp,
+}: ProductCardInteractiveProps) {
   const locale = useLocale();
+  const contextCurrency = useCurrency();
+  const currency = currencyProp ?? contextCurrency;
   const { translations } = useCatalog();
   const product = localizeProduct(rawProduct, locale, translations);
   const copy = UI_COPY[locale];
@@ -104,7 +112,7 @@ export function ProductCardInteractive({ product: rawProduct, visual = {}, style
         </h3>
         <p className="product-card__tagline">{product.tagline}</p>
         <div className="product-card__footer">
-          <p className="product-card__price">{formatLocalizedPrice(activePrice, locale)}</p>
+          <p className="product-card__price">{formatLocalizedPrice(activePrice, locale, currency)}</p>
           <div className="product-card__swatches" role="group" aria-label={copy.card.formatGroupAria}>
             {variants.map((variant) => {
               const pressed = activeId === variant.id;

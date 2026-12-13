@@ -1,5 +1,5 @@
 import { preconnect } from "react-dom";
-import type { Locale } from "@/content/i18n";
+import type { Currency, Locale } from "@/content/i18n";
 
 export function preconnectSanityCdn() {
   preconnect("https://cdn.sanity.io", { crossOrigin: "anonymous" });
@@ -7,11 +7,13 @@ export function preconnectSanityCdn() {
 import { localizeProduct } from "@/content/product-i18n";
 import type { ProductCopy } from "@/content/product-translations";
 import {
-  SHIPPING,
+  DEFAULT_SHIPPING_CONFIG,
+  computeShippingCents,
   getMinPriceCents,
   getVariantMedia,
   getVariantPhoto,
   type Product,
+  type ShippingRule,
 } from "@/content/products";
 import { SITE } from "@/content/site";
 
@@ -79,12 +81,22 @@ export function buildFaqJsonLd(items: readonly { question: string; answer: strin
 export function buildProductJsonLd({
   product,
   siteUrl,
+  currency = "USD",
 }: {
   product: Product;
   siteUrl: string;
+  currency?: Currency;
 }) {
   const cleanSiteUrl = siteUrl.replace(/\/+$/, "");
   const productUrl = `${cleanSiteUrl}/boutique/${product.slug}`;
+  const currencyQuery = currency === "EUR" ? "currency=eur" : "";
+  const buildVariantUrl = (variantId?: string) => {
+    const params = new URLSearchParams();
+    if (variantId) params.set("pack", variantId);
+    if (currency === "EUR") params.set("currency", "eur");
+    const qs = params.toString();
+    return qs ? `${productUrl}?${qs}` : productUrl;
+  };
 
   const imageSet = new Set<string>();
   const addImage = (src: string | undefined) => {
@@ -107,7 +119,7 @@ export function buildProductJsonLd({
     variants.length > 1
       ? {
           "@type": "AggregateOffer",
-          priceCurrency: "EUR",
+          priceCurrency: currency,
           lowPrice: (Math.min(...variants.map((v) => v.priceCents)) / 100).toFixed(2),
           highPrice: (Math.max(...variants.map((v) => v.priceCents)) / 100).toFixed(2),
           offerCount: variants.length,
@@ -117,20 +129,20 @@ export function buildProductJsonLd({
             sku: `${product.slug}-${v.id}`,
             name: v.label,
             price: (v.priceCents / 100).toFixed(2),
-            priceCurrency: "EUR",
+            priceCurrency: currency,
             availability: "https://schema.org/InStock",
             itemCondition: "https://schema.org/NewCondition",
-            url: `${productUrl}?pack=${encodeURIComponent(v.id)}`,
+            url: buildVariantUrl(v.id),
           })),
         }
       : {
           "@type": "Offer",
           sku: variants[0] ? `${product.slug}-${variants[0].id}` : product.slug,
           price: ((variants[0]?.priceCents ?? getMinPriceCents(product)) / 100).toFixed(2),
-          priceCurrency: "EUR",
+          priceCurrency: currency,
           availability: "https://schema.org/InStock",
           itemCondition: "https://schema.org/NewCondition",
-          url: productUrl,
+          url: currencyQuery ? `${productUrl}?${currencyQuery}` : productUrl,
         };
 
   return {
@@ -154,14 +166,21 @@ export function buildMerchantFeedXml({
   translations,
   siteUrl,
   locale,
+  currency = "USD",
+  shippingRule = DEFAULT_SHIPPING_CONFIG[currency],
 }: {
   products: readonly Product[];
   translations: Readonly<Record<string, { readonly en: ProductCopy; readonly de: ProductCopy }>>;
   siteUrl: string;
   locale: Locale;
+  currency?: Currency;
+  shippingRule?: ShippingRule;
 }): string {
   const cleanSiteUrl = siteUrl.replace(/\/+$/, "");
-  const shippingCountries = ["FR", "DE", "BE", "CH", "LU", "NL", "ES", "IT", "AT"];
+  const shippingCountries =
+    currency === "USD"
+      ? ["US", "CA", "GB", "AU"]
+      : ["FR", "DE", "BE", "CH", "LU", "NL", "ES", "IT", "AT", "PT", "IE", "PL", "SE", "DK", "FI"];
 
   const itemXmlParts: string[] = [];
 
@@ -197,20 +216,22 @@ export function buildMerchantFeedXml({
         .map((u) => `      <g:additional_image_link>${escapeXml(u)}</g:additional_image_link>`)
         .join("\n");
 
-      const variantUrl = isMultiVariant
-        ? `${productUrl}?pack=${encodeURIComponent(variant.id)}`
-        : productUrl;
+      const urlParams = new URLSearchParams();
+      if (isMultiVariant) urlParams.set("pack", variant.id);
+      if (currency === "EUR") urlParams.set("currency", "eur");
+      const variantQuery = urlParams.toString();
+      const variantUrl = variantQuery ? `${productUrl}?${variantQuery}` : productUrl;
       const baseTitle = isMultiVariant ? `${product.name} (${variant.label})` : product.name;
       const suffix = locale === "fr" ? "Keycaps PBT Custom" : "Custom PBT Keycaps";
       const profileTag = product.profile ? ` ${product.profile}` : "";
       const title = `${baseTitle} — ${suffix}${profileTag}`.slice(0, 150);
       const description = product.description.join(" ") || product.tagline;
-      const shippingCents = variant.priceCents >= SHIPPING.freeFromCents ? 0 : SHIPPING.flatCents;
+      const shippingCents = computeShippingCents(variant.priceCents, shippingRule);
 
       const shippingXml = shippingCountries
         .map(
           (country) =>
-            `      <g:shipping>\n        <g:country>${country}</g:country>\n        <g:service>Standard</g:service>\n        <g:price>${(shippingCents / 100).toFixed(2)} EUR</g:price>\n      </g:shipping>`
+            `      <g:shipping>\n        <g:country>${country}</g:country>\n        <g:service>Standard</g:service>\n        <g:price>${(shippingCents / 100).toFixed(2)} ${currency}</g:price>\n      </g:shipping>`
         )
         .join("\n");
 
@@ -226,7 +247,7 @@ ${itemGroupLine}      <g:title>${escapeXml(title)}</g:title>
       <g:image_link>${escapeXml(primaryPhoto)}</g:image_link>
 ${additionalImagesXml ? `${additionalImagesXml}\n` : ""}      <g:availability>in_stock</g:availability>
       <g:condition>new</g:condition>
-      <g:price>${(variant.priceCents / 100).toFixed(2)} EUR</g:price>
+      <g:price>${(variant.priceCents / 100).toFixed(2)} ${currency}</g:price>
       <g:brand>${escapeXml(SITE.name)}</g:brand>
       <g:identifier_exists>false</g:identifier_exists>
       <g:google_product_category>Electronics &gt; Electronics Accessories &gt; Computer Accessories &gt; Keyboard &amp; Mouse Accessories</g:google_product_category>

@@ -2,21 +2,44 @@
 
 import { useRouter } from "next/navigation";
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
-import { DEFAULT_LOCALE, LOCALE_COOKIE, type Locale } from "@/content/i18n";
+import {
+  CURRENCY_COOKIE,
+  DEFAULT_CURRENCY,
+  DEFAULT_LOCALE,
+  LOCALE_COOKIE,
+  defaultCurrencyForLocale,
+  type Currency,
+  type Locale,
+} from "@/content/i18n";
 
 type LocaleContextValue = {
   locale: Locale;
   setLocale: (next: Locale) => void;
+  currency: Currency;
+  setCurrency: (next: Currency) => void;
 };
 
 const LocaleContext = createContext<LocaleContextValue>({
   locale: DEFAULT_LOCALE,
   setLocale: () => {},
+  currency: DEFAULT_CURRENCY,
+  setCurrency: () => {},
 });
 
-export function LocaleProvider({ initialLocale, children }: { initialLocale: Locale; children: ReactNode }) {
+export function LocaleProvider({
+  initialLocale,
+  initialCurrency,
+  children,
+}: {
+  initialLocale: Locale;
+  initialCurrency?: Currency;
+  children: ReactNode;
+}) {
   const router = useRouter();
   const [locale, setLocale] = useState<Locale>(initialLocale);
+  const [currency, setCurrency] = useState<Currency>(
+    initialCurrency ?? defaultCurrencyForLocale(initialLocale)
+  );
   const pendingRefreshRef = useRef(false);
 
   useEffect(() => {
@@ -24,21 +47,37 @@ export function LocaleProvider({ initialLocale, children }: { initialLocale: Loc
     if (pendingRefreshRef.current) {
       pendingRefreshRef.current = false;
       document.cookie = `${LOCALE_COOKIE}=${locale}; path=/; max-age=31536000; samesite=lax`;
+      document.cookie = `${CURRENCY_COOKIE}=${currency}; path=/; max-age=31536000; samesite=lax`;
       router.refresh();
     }
-  }, [locale, router]);
+  }, [locale, currency, router]);
 
   function selectLocale(next: Locale) {
     if (next === locale) return;
     pendingRefreshRef.current = true;
     setLocale(next);
+    setCurrency(defaultCurrencyForLocale(next));
   }
 
-  return <LocaleContext.Provider value={{ locale, setLocale: selectLocale }}>{children}</LocaleContext.Provider>;
+  function selectCurrency(next: Currency) {
+    if (next === currency) return;
+    pendingRefreshRef.current = true;
+    setCurrency(next);
+  }
+
+  return (
+    <LocaleContext.Provider value={{ locale, setLocale: selectLocale, currency, setCurrency: selectCurrency }}>
+      {children}
+    </LocaleContext.Provider>
+  );
 }
 
 export function useLocale(): Locale {
   return useContext(LocaleContext).locale;
+}
+
+export function useCurrency(): Currency {
+  return useContext(LocaleContext).currency;
 }
 
 export function useLocaleState(): LocaleContextValue {

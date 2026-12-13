@@ -3,7 +3,7 @@ import type { CSSProperties, FormEvent, KeyboardEvent } from "react";
 import { useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useCatalog } from "@/app/components/catalog-provider";
-import { useLocale } from "@/app/components/locale-provider";
+import { useCurrency, useLocale } from "@/app/components/locale-provider";
 import { CATEGORIES_COPY, UI_COPY } from "@/content/i18n";
 import { getLocalizedCardPrice, localizeProduct } from "@/content/product-i18n";
 import { getUniverse } from "@/content/product-helpers";
@@ -24,6 +24,7 @@ type Option = { id: string; href: string; label: string; meta?: string; price?: 
 export function SiteSearch() {
   const router = useRouter();
   const locale = useLocale();
+  const currency = useCurrency();
   const { products: catalogProducts, translations } = useCatalog();
   const copy = UI_COPY[locale].search;
   const inputRef = useRef<HTMLInputElement>(null);
@@ -42,7 +43,7 @@ export function SiteSearch() {
         href: `/boutique/${product.slug}`,
         label: product.name,
         meta: `${getUniverse(product.universe).name} · ${CATEGORIES_COPY[locale][product.category].shortLabel}`,
-        price: getLocalizedCardPrice(product, locale),
+        price: getLocalizedCardPrice(product, locale, currency),
         glow: product.art.colors[2]
       };
     });
@@ -54,7 +55,7 @@ export function SiteSearch() {
       });
     }
     return list;
-  }, [copy, locale, results, translations, trimmed]);
+  }, [copy, currency, locale, results, translations, trimmed]);
 
   const expanded = open && trimmed.length > 0 && options.length > 0;
   const activeId = expanded && active >= 0 ? `${LIST_ID}-${options[active]?.id}` : undefined;

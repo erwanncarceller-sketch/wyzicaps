@@ -9,14 +9,41 @@ export function parseLocale(value?: string | null): Locale {
   return DEFAULT_LOCALE;
 }
 
-const PRICE_FORMATTERS: Record<Locale, Intl.NumberFormat> = {
-  en: new Intl.NumberFormat("en-IE", { style: "currency", currency: "EUR" }),
-  fr: new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR" }),
-  de: new Intl.NumberFormat("de-DE", { style: "currency", currency: "EUR" }),
+export const CURRENCIES = ["USD", "EUR"] as const;
+export type Currency = (typeof CURRENCIES)[number];
+
+export const DEFAULT_CURRENCY: Currency = "USD";
+export const CURRENCY_COOKIE = "wyzicaps_currency";
+
+export function defaultCurrencyForLocale(locale: Locale): Currency {
+  return locale === "en" ? "USD" : "EUR";
+}
+
+export function parseCurrency(value?: string | null, fallbackLocale: Locale = DEFAULT_LOCALE): Currency {
+  const upper = value?.trim().toUpperCase();
+  if (upper === "USD" || upper === "EUR") return upper;
+  return defaultCurrencyForLocale(fallbackLocale);
+}
+
+const PRICE_FORMATTERS: Record<Currency, Record<Locale, Intl.NumberFormat>> = {
+  USD: {
+    en: new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }),
+    fr: new Intl.NumberFormat("fr-FR", { style: "currency", currency: "USD" }),
+    de: new Intl.NumberFormat("de-DE", { style: "currency", currency: "USD" }),
+  },
+  EUR: {
+    en: new Intl.NumberFormat("en-IE", { style: "currency", currency: "EUR" }),
+    fr: new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR" }),
+    de: new Intl.NumberFormat("de-DE", { style: "currency", currency: "EUR" }),
+  },
 };
 
-export function formatLocalizedPrice(cents: number, locale: Locale = DEFAULT_LOCALE): string {
-  return PRICE_FORMATTERS[locale].format(cents / 100);
+export function formatLocalizedPrice(
+  cents: number,
+  locale: Locale = DEFAULT_LOCALE,
+  currency: Currency = defaultCurrencyForLocale(locale)
+): string {
+  return PRICE_FORMATTERS[currency][locale].format(cents / 100);
 }
 
 export const LOCALE_OPTIONS: readonly { id: Locale; short: string; name: string; ogLocale: string }[] = [
@@ -142,6 +169,7 @@ export const UI_COPY = {
       universesAria: "Universes",
       legalAria: "Legal information",
       langAria: "Language switcher",
+      currencyAria: "Currency switcher",
       cartAria: (count: number) => `Cart, ${count} ${count === 1 ? "item" : "items"}`,
     },
     search: {
@@ -220,7 +248,14 @@ export const UI_COPY = {
       basedOn: (universe: string, fig: string) => `${universe} · inspired by ${fig}`,
       chooseOptionAria: "Choose a pack option",
       packFormatLabel: "Pack size",
-      taxNotice: (freeFrom: string) => `Incl. VAT. Free shipping from ${freeFrom}.`,
+      taxNotice: (freeFrom: string, currency?: Currency) => {
+        if (!freeFrom) {
+          return currency === "EUR" ? "Incl. VAT. Tracked EU & worldwide delivery." : "Tracked US & worldwide delivery.";
+        }
+        return currency === "EUR"
+          ? `Incl. VAT. Free shipping from ${freeFrom}.`
+          : `Free shipping from ${freeFrom}. Tracked US & worldwide delivery.`;
+      },
       addToCart: "Add to cart",
       addedToCart: "Added to cart",
       descriptionTitle: "Description",
@@ -365,6 +400,7 @@ export const UI_COPY = {
       universesAria: "Univers",
       legalAria: "Informations légales",
       langAria: "Choix de la langue",
+      currencyAria: "Sélecteur de devise",
       cartAria: (count: number) => `Panier, ${count} ${count > 1 ? "articles" : "article"}`,
     },
     search: {
@@ -443,7 +479,8 @@ export const UI_COPY = {
       basedOn: (universe: string, fig: string) => `${universe} · d’après ${fig}`,
       chooseOptionAria: "Choisir une option",
       packFormatLabel: "Format du pack",
-      taxNotice: (freeFrom: string) => `TTC. Livraison offerte dès ${freeFrom}.`,
+      taxNotice: (freeFrom: string) =>
+        freeFrom ? `TTC. Livraison offerte dès ${freeFrom}.` : "TTC. Livraison suivie.",
       addToCart: "Ajouter au panier",
       addedToCart: "Ajouté au panier",
       descriptionTitle: "Description",
@@ -588,6 +625,7 @@ export const UI_COPY = {
       universesAria: "Universen",
       legalAria: "Rechtliches",
       langAria: "Sprachauswahl",
+      currencyAria: "Währungsauswahl",
       cartAria: (count: number) => `Warenkorb, ${count} ${count === 1 ? "Artikel" : "Artikel"}`,
     },
     search: {
@@ -666,7 +704,8 @@ export const UI_COPY = {
       basedOn: (universe: string, fig: string) => `${universe} · inspiriert von ${fig}`,
       chooseOptionAria: "Option wählen",
       packFormatLabel: "Pack-Größe",
-      taxNotice: (freeFrom: string) => `Inkl. MwSt. Kostenloser Versand ab ${freeFrom}.`,
+      taxNotice: (freeFrom: string) =>
+        freeFrom ? `Inkl. MwSt. Kostenloser Versand ab ${freeFrom}.` : "Inkl. MwSt. Versicherter Versand.",
       addToCart: "In den Warenkorb",
       addedToCart: "Im Warenkorb",
       descriptionTitle: "Beschreibung",
@@ -801,3 +840,44 @@ export const UI_COPY = {
     },
   },
 } as const;
+
+export function buildProductFaqItems(
+  locale: Locale,
+  currency: Currency,
+  rule: { readonly flatCents: number; readonly freeFromCents: number }
+): readonly { question: string; answer: string }[] {
+  const flatStr = formatLocalizedPrice(rule.flatCents, locale, currency);
+  const freeStr = formatLocalizedPrice(rule.freeFromCents, locale, currency);
+
+  let shippingAnswer: string;
+  if (locale === "fr") {
+    if (rule.flatCents <= 0) {
+      shippingAnswer =
+        "La livraison suivie est offerte sur toutes les commandes. Dès le paiement Stripe validé, vous recevez votre facture PDF et votre lien de suivi personnel, mis à jour en direct avec le lien transporteur dès l’expédition.";
+    } else if (rule.freeFromCents > 0) {
+      shippingAnswer = `La livraison est à ${flatStr} et offerte dès ${freeStr}. Dès le paiement Stripe validé, vous recevez votre facture PDF et votre lien de suivi personnel, mis à jour en direct avec le lien transporteur dès l’expédition.`;
+    } else {
+      shippingAnswer = `La livraison suivie est au tarif unique de ${flatStr}. Dès le paiement Stripe validé, vous recevez votre facture PDF et votre lien de suivi personnel, mis à jour en direct avec le lien transporteur dès l’expédition.`;
+    }
+  } else if (locale === "de") {
+    if (rule.flatCents <= 0) {
+      shippingAnswer =
+        "Der versicherte Versand ist bei allen Bestellungen kostenlos. Nach der Stripe-Zahlung erhältst du deine PDF-Rechnung sowie deine persönliche Statusseite mit Live-Tracking-Link nach dem Versand.";
+    } else if (rule.freeFromCents > 0) {
+      shippingAnswer = `Der Versand kostet pauschal ${flatStr} und ist ab ${freeStr} kostenlos. Nach der Stripe-Zahlung erhältst du deine PDF-Rechnung sowie deine persönliche Statusseite mit Live-Tracking-Link nach dem Versand.`;
+    } else {
+      shippingAnswer = `Der versicherte Versand kostet pauschal ${flatStr}. Nach der Stripe-Zahlung erhältst du deine PDF-Rechnung sowie deine persönliche Statusseite mit Live-Tracking-Link nach dem Versand.`;
+    }
+  } else if (rule.flatCents <= 0) {
+    shippingAnswer =
+      "Tracked shipping is free on all orders. After checkout via Stripe, you receive a confirmation email with your PDF invoice and a live tracking page that updates with your carrier link once shipped.";
+  } else if (rule.freeFromCents > 0) {
+    shippingAnswer = `Shipping is ${flatStr} flat rate and free from ${freeStr}. After checkout via Stripe, you receive a confirmation email with your PDF invoice and a live tracking page that updates with your carrier link once shipped.`;
+  } else {
+    shippingAnswer = `Tracked shipping is ${flatStr} flat rate. After checkout via Stripe, you receive a confirmation email with your PDF invoice and a live tracking page that updates with your carrier link once shipped.`;
+  }
+
+  return UI_COPY[locale].productFaq.items.map((item, idx) =>
+    idx === 2 ? { ...item, answer: shippingAnswer } : item
+  );
+}

@@ -5,10 +5,10 @@ import { ProductCard } from "@/app/components/shop/product-card";
 import { ProductDetail } from "@/app/components/shop/product-detail";
 import { ProductFaq } from "@/app/components/shop/product-faq";
 import { SiteHeader } from "@/app/components/site-header";
-import { getCatalog, getCatalogProducts } from "@/app/lib/catalog";
+import { getCatalog, getCatalogProducts, getShippingConfig } from "@/app/lib/catalog";
 import { cssSized, getCardVisual, getSceneVisual, visualCredit } from "@/app/lib/fan-art";
-import { getLocale } from "@/app/lib/locale-server";
-import { CATEGORIES_COPY, UI_COPY } from "@/content/i18n";
+import { getCurrency, getLocale } from "@/app/lib/locale-server";
+import { CATEGORIES_COPY, UI_COPY, buildProductFaqItems, parseCurrency } from "@/content/i18n";
 import { getPageCopy } from "@/content/pages";
 import { figureDisplayName, localizeProduct } from "@/content/product-i18n";
 import { getUniverse, getVariantPhoto, type Product } from "@/content/products";
@@ -75,15 +75,19 @@ export default async function ProductPage({
   searchParams,
 }: {
   params: Promise<Params>;
-  searchParams?: Promise<{ pack?: string }>;
+  searchParams?: Promise<{ pack?: string; currency?: string }>;
 }) {
-  const [{ slug }, resolvedSearchParams, locale, catalog] = await Promise.all([
+  const [{ slug }, resolvedSearchParams, locale, catalog, shipping] = await Promise.all([
     params,
     searchParams ?? Promise.resolve(undefined),
     getLocale(),
     getCatalog(),
+    getShippingConfig(),
   ]);
   const initialPack = resolvedSearchParams?.pack;
+  const queryCurrency = resolvedSearchParams?.currency;
+  const cookieCurrency = await getCurrency(locale);
+  const activeCurrency = queryCurrency ? parseCurrency(queryCurrency, locale) : cookieCurrency;
   const product = catalog.products.find((p) => p.slug === slug);
   if (!product) notFound();
   const copy = UI_COPY[locale].product;
@@ -97,13 +101,13 @@ export default async function ProductPage({
   const homeLabel = getPageCopy("/", locale).label;
   const universeLabel = getPageCopy(universe.route, locale).label;
   const jsonLd = serializeJsonLd([
-    buildProductJsonLd({ product: localizedProduct, siteUrl }),
+    buildProductJsonLd({ product: localizedProduct, siteUrl, currency: activeCurrency }),
     buildBreadcrumbJsonLd([
       { name: homeLabel, url: siteUrl },
       { name: universeLabel, url: `${siteUrl}${universe.route}` },
       { name: localizedProduct.name, url: `${siteUrl}/boutique/${localizedProduct.slug}` },
     ]),
-    buildFaqJsonLd(UI_COPY[locale].productFaq.items),
+    buildFaqJsonLd(buildProductFaqItems(locale, activeCurrency, shipping[activeCurrency])),
   ]);
 
   const sceneStyle = {
@@ -124,20 +128,21 @@ export default async function ProductPage({
           categoryLabel={categoryLabel}
           figureName={figureDisplayName(product.figure, locale)}
           initialPack={initialPack}
+          initialCurrency={queryCurrency ? activeCurrency : undefined}
           isPrint={isPrint}
           hasFigure={Boolean(visual.figure)}
           printImage={visual.print?.large}
           sceneStyle={sceneStyle}
           credit={credit}
         />
-        <ProductFaq />
+        <ProductFaq currency={activeCurrency} />
         {related.length > 0 ? (
           <div className="shell">
             <section className="section section--tight" aria-labelledby="related-title">
               <h2 id="related-title">{copy.relatedTitle}</h2>
               <ul className="product-grid">
                 {related.map((item) => (
-                  <li key={item.slug}><ProductCard product={item} visual={getCardVisual(item)} locale={locale} translations={catalog.translations} /></li>
+                  <li key={item.slug}><ProductCard product={item} visual={getCardVisual(item)} locale={locale} currency={activeCurrency} translations={catalog.translations} /></li>
                 ))}
               </ul>
             </section>

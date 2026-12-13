@@ -4,7 +4,7 @@ import { ProductCard } from "@/app/components/shop/product-card";
 import { SiteHeader } from "@/app/components/site-header";
 import { getCatalog } from "@/app/lib/catalog";
 import { getCardVisual } from "@/app/lib/fan-art";
-import { getLocale } from "@/app/lib/locale-server";
+import { getCurrency, getLocale } from "@/app/lib/locale-server";
 import { UI_COPY, UNIVERSES_COPY } from "@/content/i18n";
 import { pageMetadata } from "@/content/pages";
 import { getUniverse, type Product } from "@/content/products";
@@ -17,6 +17,7 @@ const HERO = ["faux-des-ombres", "renarde-celeste", "dame-de-lumiere", "epee-des
 
 export default async function LeagueOfLegendsPage() {
   const [locale, catalog] = await Promise.all([getLocale(), getCatalog()]);
+  const currency = await getCurrency(locale);
   const keycaps = catalog.products.filter((product) => product.universe === "lol");
   const copy = UI_COPY[locale].universePage;
   const uInfo = UNIVERSES_COPY[locale].lol;
@@ -37,6 +38,7 @@ export default async function LeagueOfLegendsPage() {
             { href: "#keycaps", label: copy.lolCtaPrimary, primary: true }
           ]}
           locale={locale}
+          currency={currency}
           translations={catalog.translations}
         />
 
@@ -48,7 +50,7 @@ export default async function LeagueOfLegendsPage() {
           </div>
           <ul className="product-grid">
             {keycaps.map((product) => (
-              <li key={product.slug}><ProductCard product={product} visual={getCardVisual(product)} locale={locale} translations={catalog.translations} /></li>
+              <li key={product.slug}><ProductCard product={product} visual={getCardVisual(product)} locale={locale} currency={currency} translations={catalog.translations} /></li>
             ))}
           </ul>
         </section>

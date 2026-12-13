@@ -2,7 +2,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useCatalog } from "@/app/components/catalog-provider";
-import { useLocale } from "@/app/components/locale-provider";
+import { useCurrency, useLocale } from "@/app/components/locale-provider";
 import { ProductCard, type CardVisual } from "@/app/components/shop/product-card";
 import { CATEGORIES_COPY, UI_COPY } from "@/content/i18n";
 import { CATEGORIES, UNIVERSES, getMinPriceCents, type ProductCategory, type Universe } from "@/content/product-helpers";
@@ -16,6 +16,7 @@ type SortKey = "selection" | "prix-asc" | "prix-desc";
  */
 export function ShopCatalogue({ visuals, query = "" }: { visuals: Readonly<Record<string, CardVisual>>; query?: string }) {
   const locale = useLocale();
+  const currency = useCurrency();
   const { products: catalogProducts, translations } = useCatalog();
   const copy = UI_COPY[locale].shop;
   const catCopy = CATEGORIES_COPY[locale];
@@ -109,7 +110,7 @@ export function ShopCatalogue({ visuals, query = "" }: { visuals: Readonly<Recor
             </h2>
             <ul className="product-grid">
               {items.map((product) => (
-                <li key={product.slug}><ProductCard product={product} visual={visuals[product.slug]} locale={locale} translations={translations} /></li>
+                <li key={product.slug}><ProductCard product={product} visual={visuals[product.slug]} locale={locale} currency={currency} translations={translations} /></li>
               ))}
             </ul>
           </section>

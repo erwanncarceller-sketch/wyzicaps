@@ -4,8 +4,10 @@ import type {
 } from "./product-helpers";
 export {
   CATEGORIES,
+  DEFAULT_SHIPPING_CONFIG,
   SHIPPING,
   UNIVERSES,
+  computeShippingCents,
   formatPrice,
   getLinePriceCents,
   getMinPriceCents,
@@ -23,6 +25,8 @@ export type {
   ProductMedia,
   ProductPhoto,
   ProductVariant,
+  ShippingConfig,
+  ShippingRule,
   Universe,
   UniverseInfo,
 } from "./product-helpers";

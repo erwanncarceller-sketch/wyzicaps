@@ -153,7 +153,7 @@ export default async function PackingSlipPage({
                     <td>{item.name || "Keycap set"}</td>
                     <td>{item.variantLabel || "—"}</td>
                     <td>{qty}</td>
-                    <td>{formatPrice(lineTotal)}</td>
+                    <td>{formatPrice(lineTotal, order.currency)}</td>
                   </tr>
                 );
               })}
@@ -161,9 +161,9 @@ export default async function PackingSlipPage({
           </table>
 
           <div className="packing-slip__totals">
-            <p>Sous-total : <strong>{formatPrice(order.subtotalCents ?? 0)}</strong></p>
-            <p>Livraison : <strong>{order.shippingCents ? formatPrice(order.shippingCents) : "Offerte"}</strong></p>
-            <p className="packing-slip__grand">Total payé : <strong>{formatPrice(order.totalCents ?? 0)}</strong></p>
+            <p>Sous-total : <strong>{formatPrice(order.subtotalCents ?? 0, order.currency)}</strong></p>
+            <p>Livraison : <strong>{order.shippingCents ? formatPrice(order.shippingCents, order.currency) : "Offerte"}</strong></p>
+            <p className="packing-slip__grand">Total payé : <strong>{formatPrice(order.totalCents ?? 0, order.currency)}</strong></p>
           </div>
 
           {order.internalNotes ? (

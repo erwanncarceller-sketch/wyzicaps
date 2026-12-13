@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 import Link from "next/link";
 import { ProductArt } from "@/app/components/shop/product-art";
 import { ProductCardInteractive } from "@/app/components/shop/product-card-interactive";
-import { DEFAULT_LOCALE, type Locale } from "@/content/i18n";
+import { DEFAULT_LOCALE, defaultCurrencyForLocale, type Currency, type Locale } from "@/content/i18n";
 import { categoryShortLabel, getLocalizedCardPrice, localizeBadge, localizeProduct, type ProductTranslationsMap } from "@/content/product-i18n";
 import { getVariantPhoto, type Product } from "@/content/product-helpers";
 
@@ -17,13 +17,16 @@ export function ProductCard({
   product: rawProduct,
   visual = {},
   locale = DEFAULT_LOCALE,
+  currency,
   translations,
 }: {
   product: Product;
   visual?: CardVisual;
   locale?: Locale;
+  currency?: Currency;
   translations?: ProductTranslationsMap;
 }) {
+  const activeCurrency = currency ?? defaultCurrencyForLocale(locale);
   const isPrint = rawProduct.category === "tableaux";
   const style = {
     "--glow": rawProduct.art.colors[2],
@@ -36,7 +39,7 @@ export function ProductCard({
     new Set((rawProduct.variants ?? []).map((variant) => getVariantPhoto(rawProduct, variant)).filter(Boolean)).size > 1;
 
   if (hasMultiVisualVariants) {
-    return <ProductCardInteractive product={rawProduct} visual={visual} style={style} />;
+    return <ProductCardInteractive product={rawProduct} visual={visual} style={style} currency={currency} />;
   }
 
   const product = localizeProduct(rawProduct, locale, translations);
@@ -66,7 +69,7 @@ export function ProductCard({
           <Link className="product-card__link" href={`/boutique/${product.slug}`} prefetch={false}>{product.name}</Link>
         </h3>
         <p className="product-card__tagline">{product.tagline}</p>
-        <p className="product-card__price">{getLocalizedCardPrice(product, locale)}</p>
+        <p className="product-card__price">{getLocalizedCardPrice(product, locale, activeCurrency)}</p>
       </div>
     </article>
   );

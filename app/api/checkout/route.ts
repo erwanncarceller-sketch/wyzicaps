@@ -1,10 +1,10 @@
 import { NextResponse } from "next/server";
 import type Stripe from "stripe";
-import { getCatalog } from "@/app/lib/catalog";
+import { getCatalog, getShippingConfig } from "@/app/lib/catalog";
 import { getStripe } from "@/app/lib/stripe";
-import type { Locale } from "@/content/i18n";
+import { parseCurrency, type Locale } from "@/content/i18n";
 import { localizeProduct } from "@/content/product-i18n";
-import { getLinePriceCents, getVariant, getVariantPhoto, SHIPPING } from "@/content/products";
+import { computeShippingCents, getLinePriceCents, getVariant, getVariantPhoto } from "@/content/products";
 
 type CheckoutItemInput = {
   slug: string;
@@ -47,6 +47,9 @@ export async function POST(request: Request) {
 
   const rawItems = (body as { items?: unknown })?.items;
   const locale = normalizeLocale((body as { locale?: unknown })?.locale);
+  const rawCurrency = (body as { currency?: unknown })?.currency;
+  const currency = parseCurrency(typeof rawCurrency === "string" ? rawCurrency : undefined, locale);
+  const stripeCurrency = currency.toLowerCase();
 
   if (!Array.isArray(rawItems) || rawItems.length < 1 || rawItems.length > 20) {
     return NextResponse.json({ error: "invalid_items" }, { status: 400 });
@@ -71,7 +74,7 @@ export async function POST(request: Request) {
     });
   }
 
-  const { products, translations } = await getCatalog();
+  const [{ products, translations }, shippingConfig] = await Promise.all([getCatalog(), getShippingConfig()]);
   const origin = (process.env.NEXT_PUBLIC_SITE_URL?.trim() || new URL(request.url).origin).replace(/\/+$/, "");
 
   const lineItems: Stripe.Checkout.SessionCreateParams.LineItem[] = [];
@@ -94,7 +97,7 @@ export async function POST(request: Request) {
     lineItems.push({
       quantity: item.qty,
       price_data: {
-        currency: "eur",
+        currency: stripeCurrency,
         unit_amount: unitPriceCents,
         product_data: {
           name: itemName,
@@ -110,7 +113,7 @@ export async function POST(request: Request) {
     });
   }
 
-  const shippingCents = subtotalCents >= SHIPPING.freeFromCents ? 0 : SHIPPING.flatCents;
+  const shippingCents = computeShippingCents(subtotalCents, shippingConfig[currency]);
   const shippingLabel = shippingCents === 0 ? SHIPPING_LABELS[locale].free : SHIPPING_LABELS[locale].standard;
 
   try {
@@ -122,7 +125,7 @@ export async function POST(request: Request) {
         {
           shipping_rate_data: {
             type: "fixed_amount",
-            fixed_amount: { amount: shippingCents, currency: "eur" },
+            fixed_amount: { amount: shippingCents, currency: stripeCurrency },
             display_name: shippingLabel,
           },
         },
@@ -133,6 +136,11 @@ export async function POST(request: Request) {
       billing_address_collection: "auto",
       shipping_address_collection: {
         allowed_countries: [
+          "US",
+          "CA",
+          "GB",
+          "AU",
+          "NZ",
           "FR",
           "DE",
           "BE",
@@ -143,18 +151,17 @@ export async function POST(request: Request) {
           "IT",
           "PT",
           "AT",
-          "GB",
           "IE",
           "PL",
           "SE",
           "DK",
           "FI",
-          "US",
-          "CA",
+          "NO",
         ],
       },
       metadata: {
         locale,
+        currency,
         subtotalCents: String(subtotalCents),
         shippingCents: String(shippingCents),
       },

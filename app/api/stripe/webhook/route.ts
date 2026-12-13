@@ -141,7 +141,7 @@ export async function POST(request: Request) {
       subtotalCents,
       shippingCents,
       totalCents: session.amount_total ?? subtotalCents + shippingCents,
-      currency: session.currency || "eur",
+      currency: session.currency || "usd",
       createdAt: new Date(session.created * 1000).toISOString(),
     };
 

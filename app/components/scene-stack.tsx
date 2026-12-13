@@ -3,7 +3,7 @@ import Link from "next/link";
 import { HeroStage } from "@/app/components/hero-stage";
 import { ProductArt } from "@/app/components/shop/product-art";
 import { cssSized, getSceneVisual } from "@/app/lib/fan-art";
-import { DEFAULT_LOCALE, UI_COPY, formatLocalizedPrice, type Locale } from "@/content/i18n";
+import { DEFAULT_LOCALE, UI_COPY, defaultCurrencyForLocale, formatLocalizedPrice, type Currency, type Locale } from "@/content/i18n";
 import { figureDisplayName, localizeProduct, type ProductTranslationsMap } from "@/content/product-i18n";
 import { type Product, type UniverseInfo } from "@/content/product-helpers";
 
@@ -55,6 +55,7 @@ export function UniverseHero({
   lead,
   actions,
   locale = DEFAULT_LOCALE,
+  currency,
   translations,
   children
 }: {
@@ -65,10 +66,12 @@ export function UniverseHero({
   lead: string;
   actions: readonly Action[];
   locale?: Locale;
+  currency?: Currency;
   translations?: ProductTranslationsMap;
   children?: ReactNode;
 }) {
   const copy = UI_COPY[locale].hero;
+  const activeCurrency = currency ?? defaultCurrencyForLocale(locale);
   return (
     <HeroStage labelledBy="hero-title" universe={universe.id}>
       <SceneStack products={scenes} />
@@ -100,7 +103,7 @@ export function UniverseHero({
                 <span>{copy.inspiredBy(figure)}</span>
                 {localized.name}
               </p>
-              <p className="hero__caption-price">{formatLocalizedPrice(product.priceCents, locale)}</p>
+              <p className="hero__caption-price">{formatLocalizedPrice(product.priceCents, locale, activeCurrency)}</p>
             </div>
           );
         })}

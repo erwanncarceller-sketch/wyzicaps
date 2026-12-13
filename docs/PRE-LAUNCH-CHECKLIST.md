@@ -102,12 +102,13 @@ Uniquement **après** validation des étapes 1 à 4 :
   - Soumettre le plan du site : **`https://wyzicaps.com/sitemap.xml`** (généré dynamiquement depuis Sanity).
   - Les fiches produits intègrent déjà les balises **JSON-LD `Product` / `Offer` / `BreadcrumbList`** + les images **OpenGraph / Twitter** pour l’affichage enrichi Google et le partage social.
 
-### B. Google Merchant Center & Google Shopping (flux XML déjà prêt)
+### B. Google Merchant Center & Google Shopping (flux XML US + Europe)
 - [ ] Créer un compte **Google Merchant Center** associé à `wyzicaps.com`.
-- [ ] Ajouter le flux produit automatique généré depuis Sanity :
-  - Flux principal (EN) : **`https://wyzicaps.com/api/merchant-feed.xml`**
-  - Flux FR (France / Belgique) : **`https://wyzicaps.com/api/merchant-feed.xml?lang=fr`**
-  - Flux DE (Allemagne) : **`https://wyzicaps.com/api/merchant-feed.xml?lang=de`**
+- [ ] Ajouter les flux produits automatiques générés depuis Sanity :
+  - Flux principal **US / International (`$ USD`, pays `US`, `CA`, `GB`, `AU`)** : **`https://wyzicaps.com/api/merchant-feed.xml`**
+  - Flux **FR / Belgique / Suisse (`€ EUR`)** : **`https://wyzicaps.com/api/merchant-feed.xml?lang=fr`**
+  - Flux **DE / Autriche (`€ EUR`)** : **`https://wyzicaps.com/api/merchant-feed.xml?lang=de`**
+- [ ] Régler les frais de port US (`$ USD`) et Europe (`€ EUR`) directement dans **`/studio` → Livraison & Frais de port** (rafraîchi automatiquement sur la boutique et les flux XML).
 - [ ] Remplir la politique de retours / livraison dans Merchant Center (en phase avec vos futures CGV).
 
 ### C. Google Ads (suivi des conversions & RGPD)

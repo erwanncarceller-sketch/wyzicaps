@@ -6,7 +6,7 @@ import { ProductCard } from "@/app/components/shop/product-card";
 import { SiteHeader } from "@/app/components/site-header";
 import { getCatalog } from "@/app/lib/catalog";
 import { getCardVisual } from "@/app/lib/fan-art";
-import { getLocale } from "@/app/lib/locale-server";
+import { getCurrency, getLocale } from "@/app/lib/locale-server";
 import { UI_COPY, UNIVERSES_COPY } from "@/content/i18n";
 import { pageMetadata } from "@/content/pages";
 import { UNIVERSES, type Product, type Universe } from "@/content/products";
@@ -27,6 +27,7 @@ function bySlugs(slugs: readonly string[], products: readonly Product[]): Produc
 
 export default async function HomePage() {
   const [locale, catalog] = await Promise.all([getLocale(), getCatalog()]);
+  const currency = await getCurrency(locale);
   const allProducts = catalog.products;
   const copy = UI_COPY[locale];
   const uCopy = UNIVERSES_COPY[locale];
@@ -82,7 +83,7 @@ export default async function HomePage() {
                 </div>
                 <ul className="product-grid product-grid--pair">
                   {featured.map((product) => (
-                    <li key={product.slug}><ProductCard product={product} visual={getCardVisual(product)} locale={locale} translations={catalog.translations} /></li>
+                    <li key={product.slug}><ProductCard product={product} visual={getCardVisual(product)} locale={locale} currency={currency} translations={catalog.translations} /></li>
                   ))}
                 </ul>
                 <div className="showcase__footer">

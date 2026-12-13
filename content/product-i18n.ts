@@ -1,4 +1,4 @@
-import { CATEGORIES_COPY, DEFAULT_LOCALE, formatLocalizedPrice, type Locale } from "@/content/i18n";
+import { CATEGORIES_COPY, DEFAULT_LOCALE, formatLocalizedPrice, type Currency, type Locale } from "@/content/i18n";
 import type { Product, ProductMedia, ProductVariant } from "@/content/product-helpers";
 import type { ProductCopy } from "@/content/product-translations";
 
@@ -187,10 +187,10 @@ export function localizeProduct(
   };
 }
 
-export function getLocalizedCardPrice(product: Product, locale: Locale = DEFAULT_LOCALE): string {
+export function getLocalizedCardPrice(product: Product, locale: Locale = DEFAULT_LOCALE, currency?: Currency): string {
   const min = product.variants && product.variants.length > 0 ? Math.min(...product.variants.map((v) => v.priceCents)) : product.priceCents;
   const distinctPrices = new Set(product.variants?.map((v) => v.priceCents) ?? [product.priceCents]);
-  const formatted = formatLocalizedPrice(min, locale);
+  const formatted = formatLocalizedPrice(min, locale, currency);
   if (distinctPrices.size <= 1) return formatted;
   if (locale === "fr") return `Dès ${formatted}`;
   if (locale === "de") return `Ab ${formatted}`;

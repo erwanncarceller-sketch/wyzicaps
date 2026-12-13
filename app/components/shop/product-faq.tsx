@@ -1,11 +1,16 @@
 "use client";
 
-import { useLocale } from "@/app/components/locale-provider";
-import { UI_COPY } from "@/content/i18n";
+import { useShipping } from "@/app/components/catalog-provider";
+import { useCurrency, useLocale } from "@/app/components/locale-provider";
+import { UI_COPY, buildProductFaqItems, type Currency } from "@/content/i18n";
 
-export function ProductFaq() {
+export function ProductFaq({ currency: currencyProp }: { currency?: Currency } = {}) {
   const locale = useLocale();
+  const contextCurrency = useCurrency();
+  const activeCurrency = currencyProp ?? contextCurrency;
+  const shippingConfig = useShipping();
   const copy = UI_COPY[locale].productFaq;
+  const items = buildProductFaqItems(locale, activeCurrency, shippingConfig[activeCurrency]);
 
   return (
     <div className="shell">
@@ -13,7 +18,7 @@ export function ProductFaq() {
         <p className="eyebrow">{copy.eyebrow}</p>
         <h2 id="product-faq-title">{copy.title}</h2>
         <div className="faq-list">
-          {copy.items.map((item, idx) => (
+          {items.map((item, idx) => (
             <details key={item.question} className="faq-item" open={idx === 0}>
               <summary className="faq-item__q">{item.question}</summary>
               <p className="faq-item__a">{item.answer}</p>

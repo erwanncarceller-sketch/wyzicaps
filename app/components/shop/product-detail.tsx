@@ -4,14 +4,13 @@ import type { CSSProperties } from "react";
 import { useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { AddToCartButton } from "@/app/components/cart/add-to-cart-button";
-import { useCatalog } from "@/app/components/catalog-provider";
-import { useLocale } from "@/app/components/locale-provider";
+import { useCatalog, useShipping } from "@/app/components/catalog-provider";
+import { useCurrency, useLocale } from "@/app/components/locale-provider";
 import { ProductZoom } from "@/app/components/shop/product-zoom";
-import { CATEGORIES_COPY, UI_COPY, UNIVERSES_COPY, formatLocalizedPrice, type Locale } from "@/content/i18n";
+import { CATEGORIES_COPY, UI_COPY, UNIVERSES_COPY, formatLocalizedPrice, type Currency, type Locale } from "@/content/i18n";
 import { figureDisplayName, localizeBadge, localizeProduct } from "@/content/product-i18n";
 import type { ProductCopy } from "@/content/product-translations";
 import {
-  SHIPPING,
   getVariant,
   getVariantMedia,
   type Product,
@@ -25,6 +24,7 @@ type ProductDetailProps = {
   categoryLabel?: string;
   figureName: string;
   initialPack?: string;
+  initialCurrency?: Currency;
   isPrint: boolean;
   hasFigure: boolean;
   printImage?: string;
@@ -63,11 +63,16 @@ export function ProductDetail({
   isPrint,
   hasFigure,
   initialPack,
+  initialCurrency,
   printImage,
   sceneStyle,
   credit
 }: ProductDetailProps) {
   const locale = useLocale();
+  const contextCurrency = useCurrency();
+  const currency = initialCurrency ?? contextCurrency;
+  const shippingConfig = useShipping();
+  const shippingRule = shippingConfig[currency];
   const { translations: ctxTranslations } = useCatalog();
   const mergedTranslations = productTranslation
     ? { ...ctxTranslations, [rawProduct.slug]: productTranslation }
@@ -125,7 +130,7 @@ export function ProductDetail({
                           onClick={() => setPickedVariantId(variant.id)}
                         >
                           <span className="variant-option__name">{variant.label}</span>
-                          <span className="variant-option__price">{formatLocalizedPrice(variant.priceCents, locale)}</span>
+                          <span className="variant-option__price">{formatLocalizedPrice(variant.priceCents, locale, currency)}</span>
                         </button>
                       );
                     })}
@@ -133,8 +138,15 @@ export function ProductDetail({
                 </div>
               ) : null}
 
-              <p className="product-page__price">{formatLocalizedPrice(activePriceCents, locale)}</p>
-              <p className="product-page__tax">{copy.taxNotice(formatLocalizedPrice(SHIPPING.freeFromCents, locale))}</p>
+              <p className="product-page__price">{formatLocalizedPrice(activePriceCents, locale, currency)}</p>
+              <p className="product-page__tax">
+                {copy.taxNotice(
+                  shippingRule.flatCents > 0 && shippingRule.freeFromCents > 0
+                    ? formatLocalizedPrice(shippingRule.freeFromCents, locale, currency)
+                    : "",
+                  currency
+                )}
+              </p>
               <AddToCartButton slug={product.slug} name={product.name} variantId={activeVariant?.id} variantLabel={activeVariant?.label} />
             </div>
             <div className={isPrint ? "product-page__visual product-page__visual--print" : "product-page__visual"}>

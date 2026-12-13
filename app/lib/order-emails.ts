@@ -81,9 +81,17 @@ function escapeHtml(value: string): string {
     .replace(/'/g, "&#39;");
 }
 
-function formatMoney(cents: number | undefined, locale: Locale): string {
-  const loc = locale === "fr" ? "fr-FR" : locale === "de" ? "de-DE" : "en-IE";
-  return new Intl.NumberFormat(loc, { style: "currency", currency: "EUR" }).format((cents ?? 0) / 100);
+function formatMoney(cents: number | undefined, locale: Locale, currency?: string): string {
+  const curr = currency?.toUpperCase() === "USD" ? "USD" : "EUR";
+  const loc =
+    locale === "fr"
+      ? "fr-FR"
+      : locale === "de"
+        ? "de-DE"
+        : curr === "USD"
+          ? "en-US"
+          : "en-IE";
+  return new Intl.NumberFormat(loc, { style: "currency", currency: curr }).format((cents ?? 0) / 100);
 }
 
 function isSafeWebUrl(value: string | undefined): string | null {
@@ -110,7 +118,11 @@ function renderAddressHtml(address: OrderAddressRecord | undefined, phone: strin
   return lines.join("<br />");
 }
 
-function renderItemsRowsHtml(items: OrderItemRecord[] | undefined, locale: Locale): string {
+function renderItemsRowsHtml(
+  items: OrderItemRecord[] | undefined,
+  locale: Locale,
+  currency?: string
+): string {
   return (items ?? [])
     .map((item) => {
       const qty = item.qty ?? 1;
@@ -120,7 +132,7 @@ function renderItemsRowsHtml(items: OrderItemRecord[] | undefined, locale: Local
       return `<tr>
         <td style="padding:10px 8px;border-bottom:1px solid #1e293b;">${title}${variant}</td>
         <td style="padding:10px 8px;border-bottom:1px solid #1e293b;text-align:center;">×${qty}</td>
-        <td style="padding:10px 8px;border-bottom:1px solid #1e293b;text-align:right;white-space:nowrap;">${escapeHtml(formatMoney(lineTotal, locale))}</td>
+        <td style="padding:10px 8px;border-bottom:1px solid #1e293b;text-align:right;white-space:nowrap;">${escapeHtml(formatMoney(lineTotal, locale, currency))}</td>
       </tr>`;
     })
     .join("");
@@ -257,10 +269,10 @@ export async function sendOrderConfirmationEmails(
       <p style="line-height:1.55;color:#d6deeb;">${escapeHtml(copy.intro(order.customerName || ""))}</p>
       <h2 style="font-size:15px;margin:20px 0 8px;color:#c8aa6e;text-transform:uppercase;letter-spacing:0.06em;">${escapeHtml(copy.items)}</h2>
       <table style="width:100%;border-collapse:collapse;font-size:14px;">
-        ${renderItemsRowsHtml(order.items, locale)}
+        ${renderItemsRowsHtml(order.items, locale, order.currency)}
         <tr>
           <td colspan="2" style="padding:12px 8px;font-weight:700;">${escapeHtml(copy.total)}</td>
-          <td style="padding:12px 8px;font-weight:700;text-align:right;color:#c8aa6e;">${escapeHtml(formatMoney(order.totalCents, locale))}</td>
+          <td style="padding:12px 8px;font-weight:700;text-align:right;color:#c8aa6e;">${escapeHtml(formatMoney(order.totalCents, locale, order.currency))}</td>
         </tr>
       </table>
       ${addrHtml ? `<h2 style="font-size:14px;margin:20px 0 6px;color:#c8aa6e;">${escapeHtml(copy.address)}</h2><p style="margin:0;line-height:1.5;font-size:14px;color:#d6deeb;">${addrHtml}</p>` : ""}
@@ -284,10 +296,10 @@ export async function sendOrderConfirmationEmails(
   if (merchantEmail && merchantEmail !== "replace_me") {
     const addrHtml = renderAddressHtml(order.shippingAddress, order.customerPhone);
     const merchantBody = `
-      <p style="color:#d6deeb;">Nouvelle commande <strong>#${escapeHtml(ref)}</strong> reçue (${escapeHtml(formatMoney(order.totalCents, "fr"))}).</p>
+      <p style="color:#d6deeb;">Nouvelle commande <strong>#${escapeHtml(ref)}</strong> reçue (${escapeHtml(formatMoney(order.totalCents, "fr", order.currency))}).</p>
       <p style="font-size:14px;color:#d6deeb;">Client : <strong>${escapeHtml(order.customerName || "—")}</strong> (${escapeHtml(order.customerEmail || "—")})</p>
       <table style="width:100%;border-collapse:collapse;font-size:14px;margin:14px 0;">
-        ${renderItemsRowsHtml(order.items, "fr")}
+        ${renderItemsRowsHtml(order.items, "fr", order.currency)}
       </table>
       ${addrHtml ? `<p style="font-size:14px;color:#d6deeb;"><strong>Livraison :</strong><br />${addrHtml}</p>` : ""}
       <div style="margin-top:20px;">
@@ -298,7 +310,7 @@ export async function sendOrderConfirmationEmails(
     const alertRes = await resend.emails.send({
       from,
       to: merchantEmail,
-      subject: `[WyZiCaps] Nouvelle commande #${ref} — ${formatMoney(order.totalCents, "fr")}`,
+      subject: `[WyZiCaps] Nouvelle commande #${ref} — ${formatMoney(order.totalCents, "fr", order.currency)}`,
       html: wrapEmailLayout(`Nouvelle commande #${ref}`, merchantBody),
     });
     if (alertRes.error) console.error("[Resend] Merchant alert email error:", alertRes.error);

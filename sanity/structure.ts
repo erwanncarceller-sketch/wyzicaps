@@ -5,6 +5,15 @@ export const structure: StructureResolver = (S) =>
     .title("Catalogue WyZiCaps")
     .items([
       S.listItem()
+        .title("Livraison & Frais de port")
+        .child(
+          S.document()
+            .schemaType("storeSettings")
+            .documentId("storeSettings")
+            .title("Livraison & Frais de port")
+        ),
+      S.divider(),
+      S.listItem()
         .title("À la une (Page d’accueil)")
         .child(
           S.documentList()
