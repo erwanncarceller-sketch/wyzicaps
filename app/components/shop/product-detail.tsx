@@ -24,6 +24,7 @@ type ProductDetailProps = {
   universe: UniverseInfo;
   categoryLabel?: string;
   figureName: string;
+  initialPack?: string;
   isPrint: boolean;
   hasFigure: boolean;
   printImage?: string;
@@ -61,6 +62,7 @@ export function ProductDetail({
   universe,
   isPrint,
   hasFigure,
+  initialPack,
   printImage,
   sceneStyle,
   credit
@@ -78,7 +80,7 @@ export function ProductDetail({
 
   const [pickedVariantId, setPickedVariantId] = useState<string | undefined>(undefined);
   const search = useSyncExternalStore(emptySubscribe, () => window.location.search, () => "");
-  const queryPack = search ? (new URLSearchParams(search).get("pack") ?? undefined) : undefined;
+  const queryPack = search ? (new URLSearchParams(search).get("pack") ?? undefined) : initialPack;
   const validQueryPack = queryPack && product.variants?.some((variant) => variant.id === queryPack) ? queryPack : undefined;
   const variantId = pickedVariantId ?? validQueryPack ?? product.variants?.[0]?.id;
   const activeVariant = getVariant(product, variantId);

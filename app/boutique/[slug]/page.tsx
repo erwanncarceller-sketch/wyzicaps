@@ -70,9 +70,20 @@ function relatedTo(product: Product, products: readonly Product[]): Product[] {
   return [...sameCategory, ...rest].slice(0, 4);
 }
 
-export default async function ProductPage({ params }: { params: Promise<Params> }) {
-  const { slug } = await params;
-  const [locale, catalog] = await Promise.all([getLocale(), getCatalog()]);
+export default async function ProductPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<Params>;
+  searchParams?: Promise<{ pack?: string }>;
+}) {
+  const [{ slug }, resolvedSearchParams, locale, catalog] = await Promise.all([
+    params,
+    searchParams ?? Promise.resolve(undefined),
+    getLocale(),
+    getCatalog(),
+  ]);
+  const initialPack = resolvedSearchParams?.pack;
   const product = catalog.products.find((p) => p.slug === slug);
   if (!product) notFound();
   const copy = UI_COPY[locale].product;
@@ -112,6 +123,7 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
           universe={universe}
           categoryLabel={categoryLabel}
           figureName={figureDisplayName(product.figure, locale)}
+          initialPack={initialPack}
           isPrint={isPrint}
           hasFigure={Boolean(visual.figure)}
           printImage={visual.print?.large}

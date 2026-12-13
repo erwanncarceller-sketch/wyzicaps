@@ -120,7 +120,7 @@ export function buildProductJsonLd({
             priceCurrency: "EUR",
             availability: "https://schema.org/InStock",
             itemCondition: "https://schema.org/NewCondition",
-            url: productUrl,
+            url: `${productUrl}?pack=${encodeURIComponent(v.id)}`,
           })),
         }
       : {
@@ -197,7 +197,13 @@ export function buildMerchantFeedXml({
         .map((u) => `      <g:additional_image_link>${escapeXml(u)}</g:additional_image_link>`)
         .join("\n");
 
-      const title = isMultiVariant ? `${product.name} (${variant.label})` : product.name;
+      const variantUrl = isMultiVariant
+        ? `${productUrl}?pack=${encodeURIComponent(variant.id)}`
+        : productUrl;
+      const baseTitle = isMultiVariant ? `${product.name} (${variant.label})` : product.name;
+      const suffix = locale === "fr" ? "Keycaps PBT Custom" : "Custom PBT Keycaps";
+      const profileTag = product.profile ? ` ${product.profile}` : "";
+      const title = `${baseTitle} — ${suffix}${profileTag}`.slice(0, 150);
       const description = product.description.join(" ") || product.tagline;
       const shippingCents = variant.priceCents >= SHIPPING.freeFromCents ? 0 : SHIPPING.flatCents;
 
@@ -208,12 +214,15 @@ export function buildMerchantFeedXml({
         )
         .join("\n");
 
+      const itemGroupLine = isMultiVariant
+        ? `      <g:item_group_id>${escapeXml(raw.slug)}</g:item_group_id>\n`
+        : "";
+
       itemXmlParts.push(`    <item>
       <g:id>${escapeXml(id)}</g:id>
-      ${isMultiVariant ? `<g:item_group_id>${escapeXml(raw.slug)}</g:item_group_id>` : ""}
-      <g:title>${escapeXml(title)}</g:title>
+${itemGroupLine}      <g:title>${escapeXml(title)}</g:title>
       <g:description>${escapeXml(description)}</g:description>
-      <g:link>${escapeXml(productUrl)}</g:link>
+      <g:link>${escapeXml(variantUrl)}</g:link>
       <g:image_link>${escapeXml(primaryPhoto)}</g:image_link>
 ${additionalImagesXml ? `${additionalImagesXml}\n` : ""}      <g:availability>in_stock</g:availability>
       <g:condition>new</g:condition>
