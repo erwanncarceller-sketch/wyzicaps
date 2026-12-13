@@ -116,61 +116,79 @@ export async function POST(request: Request) {
   const shippingCents = computeShippingCents(subtotalCents, shippingConfig[currency]);
   const shippingLabel = shippingCents === 0 ? SHIPPING_LABELS[locale].free : SHIPPING_LABELS[locale].standard;
 
-  try {
-    const session = await stripe.checkout.sessions.create({
-      mode: "payment",
-      locale,
-      line_items: lineItems,
-      shipping_options: [
-        {
-          shipping_rate_data: {
-            type: "fixed_amount",
-            fixed_amount: { amount: shippingCents, currency: stripeCurrency },
-            display_name: shippingLabel,
-          },
+  const sessionParams: Stripe.Checkout.SessionCreateParams = {
+    mode: "payment",
+    locale,
+    line_items: lineItems,
+    shipping_options: [
+      {
+        shipping_rate_data: {
+          type: "fixed_amount",
+          fixed_amount: { amount: shippingCents, currency: stripeCurrency },
+          display_name: shippingLabel,
         },
+      },
+    ],
+    allow_promotion_codes: true,
+    invoice_creation: { enabled: true },
+    phone_number_collection: { enabled: true },
+    billing_address_collection: "auto",
+    shipping_address_collection: {
+      allowed_countries: [
+        "US",
+        "CA",
+        "GB",
+        "AU",
+        "NZ",
+        "FR",
+        "DE",
+        "BE",
+        "CH",
+        "LU",
+        "NL",
+        "ES",
+        "IT",
+        "PT",
+        "AT",
+        "IE",
+        "PL",
+        "SE",
+        "DK",
+        "FI",
+        "NO",
       ],
-      allow_promotion_codes: true,
-      invoice_creation: { enabled: true },
-      phone_number_collection: { enabled: true },
-      billing_address_collection: "auto",
-      shipping_address_collection: {
-        allowed_countries: [
-          "US",
-          "CA",
-          "GB",
-          "AU",
-          "NZ",
-          "FR",
-          "DE",
-          "BE",
-          "CH",
-          "LU",
-          "NL",
-          "ES",
-          "IT",
-          "PT",
-          "AT",
-          "IE",
-          "PL",
-          "SE",
-          "DK",
-          "FI",
-          "NO",
-        ],
-      },
-      metadata: {
-        locale,
-        currency,
-        subtotalCents: String(subtotalCents),
-        shippingCents: String(shippingCents),
-      },
-      success_url: `${origin}/panier/merci?session_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: `${origin}/panier?canceled=1`,
-    });
+    },
+    metadata: {
+      locale,
+      currency,
+      subtotalCents: String(subtotalCents),
+      shippingCents: String(shippingCents),
+    },
+    success_url: `${origin}/panier/merci?session_id={CHECKOUT_SESSION_ID}`,
+    cancel_url: `${origin}/panier?canceled=1`,
+  };
 
+  try {
+    const session = await stripe.checkout.sessions.create(sessionParams);
     return NextResponse.json({ url: session.url, id: session.id });
   } catch (err) {
+    if (err instanceof Error && /No valid payment method types/i.test(err.message)) {
+      try {
+        // stripe@23 omits payment_method_types from TS types even though the Checkout API accepts it as fallback.
+        const fallbackParams = {
+          ...sessionParams,
+          payment_method_types: ["card"],
+        } as unknown as Stripe.Checkout.SessionCreateParams;
+        const fallbackSession = await stripe.checkout.sessions.create(fallbackParams);
+        return NextResponse.json({ url: fallbackSession.url, id: fallbackSession.id });
+      } catch (fallbackErr) {
+        console.error(
+          "[Stripe] Checkout card fallback error:",
+          fallbackErr instanceof Error ? fallbackErr.message : fallbackErr
+        );
+        return NextResponse.json({ error: "stripe_session_failed" }, { status: 500 });
+      }
+    }
     console.error("[Stripe] Checkout session error:", err instanceof Error ? err.message : err);
     return NextResponse.json({ error: "stripe_session_failed" }, { status: 500 });
   }
