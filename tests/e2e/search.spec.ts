@@ -21,10 +21,9 @@ test.describe("moteur de recherche", () => {
     expect(searchProducts("imperatrice")[0]?.slug).toBe("set-imperatrice");
   });
 
-  test("cherche par personnage, collection, univers et type", () => {
+  test("cherche par personnage, univers et type", () => {
     expect(searchProducts("jinx").map((product) => product.slug).sort()).toEqual(["chaos-neon", "tableau-chaos-zaun"]);
     expect(searchProducts("reyna").map((product) => product.slug)).toEqual(["set-imperatrice"]);
-    expect(searchProducts("ionia").every((product) => product.collection === "ionia")).toBe(true);
     expect(searchProducts("valorant")).toHaveLength(PRODUCTS.filter((product) => product.universe === "valorant").length);
     expect(searchProducts("tableau ahri").map((product) => product.slug)).toEqual(["tableau-renarde-neuf-queues"]);
   });

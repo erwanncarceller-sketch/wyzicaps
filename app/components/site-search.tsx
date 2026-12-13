@@ -2,7 +2,11 @@
 import type { CSSProperties, FormEvent, KeyboardEvent } from "react";
 import { useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { formatPrice, getCollection, getUniverse } from "@/content/products";
+import { useCatalog } from "@/app/components/catalog-provider";
+import { useLocale } from "@/app/components/locale-provider";
+import { CATEGORIES_COPY, UI_COPY } from "@/content/i18n";
+import { getLocalizedCardPrice, localizeProduct } from "@/content/product-i18n";
+import { getUniverse } from "@/content/products";
 import { searchProducts } from "@/content/search";
 
 const MAX_SUGGESTIONS = 6;
@@ -19,6 +23,9 @@ type Option = { id: string; href: string; label: string; meta?: string; price?: 
  */
 export function SiteSearch() {
   const router = useRouter();
+  const locale = useLocale();
+  const { products: catalogProducts, translations } = useCatalog();
+  const copy = UI_COPY[locale].search;
   const inputRef = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
@@ -26,25 +33,28 @@ export function SiteSearch() {
   const [active, setActive] = useState(-1);
 
   const trimmed = query.trim();
-  const results = useMemo(() => searchProducts(query), [query]);
+  const results = useMemo(() => searchProducts(query, catalogProducts, translations), [query, catalogProducts, translations]);
   const options: Option[] = useMemo(() => {
-    const list: Option[] = results.slice(0, MAX_SUGGESTIONS).map((product) => ({
-      id: product.slug,
-      href: `/boutique/${product.slug}`,
-      label: product.name,
-      meta: `${getUniverse(product.universe).name} · ${getCollection(product.collection).name}`,
-      price: formatPrice(product.priceCents),
-      glow: product.art.colors[2]
-    }));
+    const list: Option[] = results.slice(0, MAX_SUGGESTIONS).map((raw) => {
+      const product = localizeProduct(raw, locale, translations);
+      return {
+        id: product.slug,
+        href: `/boutique/${product.slug}`,
+        label: product.name,
+        meta: `${getUniverse(product.universe).name} · ${CATEGORIES_COPY[locale][product.category].shortLabel}`,
+        price: getLocalizedCardPrice(product, locale),
+        glow: product.art.colors[2]
+      };
+    });
     if (results.length > 0) {
       list.push({
         id: "tous",
         href: `/boutique?q=${encodeURIComponent(trimmed)}`,
-        label: results.length > 1 ? `Voir les ${results.length} résultats dans la boutique` : "Voir le résultat dans la boutique"
+        label: copy.allResults(results.length)
       });
     }
     return list;
-  }, [results, trimmed]);
+  }, [copy, locale, results, translations, trimmed]);
 
   const expanded = open && trimmed.length > 0 && options.length > 0;
   const activeId = expanded && active >= 0 ? `${LIST_ID}-${options[active]?.id}` : undefined;
@@ -109,11 +119,11 @@ export function SiteSearch() {
           <circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" strokeWidth="2" />
           <path d="M15.5 15.5 20 20" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
         </svg>
-        <span className="sr-only">Rechercher</span>
+        <span className="sr-only">{copy.toggle}</span>
       </button>
-      <form id={FORM_ID} className="site-search__form" role="search" aria-label="Rechercher un produit" action="/boutique" onSubmit={onSubmit}>
+      <form id={FORM_ID} className="site-search__form" role="search" aria-label={copy.formAria} action="/boutique" onSubmit={onSubmit}>
         <div className="site-search__field">
-          <label htmlFor={INPUT_ID} className="sr-only">Rechercher un produit</label>
+          <label htmlFor={INPUT_ID} className="sr-only">{copy.formAria}</label>
           <svg className="site-search__icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
             <circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" strokeWidth="2" />
             <path d="M15.5 15.5 20 20" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
@@ -126,7 +136,7 @@ export function SiteSearch() {
             role="combobox"
             autoComplete="off"
             spellCheck={false}
-            placeholder="Champion, agent, set…"
+            placeholder={copy.placeholder}
             aria-autocomplete="list"
             aria-expanded={expanded}
             aria-controls={LIST_ID}
@@ -140,7 +150,7 @@ export function SiteSearch() {
             onFocus={() => setOpen(true)}
             onKeyDown={onKeyDown}
           />
-          <ul id={LIST_ID} className="site-search__list" role="listbox" aria-label="Suggestions" hidden={!expanded}>
+          <ul id={LIST_ID} className="site-search__list" role="listbox" aria-label={copy.suggestionsAria} hidden={!expanded}>
             {options.map((option, index) => (
               <li
                 key={option.id}
@@ -160,11 +170,11 @@ export function SiteSearch() {
             ))}
           </ul>
           {open && trimmed.length > 0 && results.length === 0 ? (
-            <p className="site-search__empty">Aucun produit pour « {trimmed} ».</p>
+            <p className="site-search__empty">{copy.empty(trimmed)}</p>
           ) : null}
         </div>
         <p className="sr-only" role="status">
-          {trimmed.length > 0 ? (results.length > 0 ? `${results.length} ${results.length > 1 ? "résultats" : "résultat"}` : "Aucun résultat") : ""}
+          {trimmed.length > 0 ? copy.liveCount(results.length) : ""}
         </p>
       </form>
     </div>

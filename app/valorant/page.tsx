@@ -1,19 +1,27 @@
-import { CollectionGrid } from "@/app/components/collection-grid";
+import type { Metadata } from "next";
 import { UniverseHero } from "@/app/components/scene-stack";
 import { ProductCard } from "@/app/components/shop/product-card";
 import { SiteHeader } from "@/app/components/site-header";
+import { getCatalogByUniverse } from "@/app/lib/catalog";
 import { getCardVisual } from "@/app/lib/fan-art";
+import { getLocale } from "@/app/lib/locale-server";
+import { UI_COPY, UNIVERSES_COPY } from "@/content/i18n";
 import { pageMetadata } from "@/content/pages";
-import { getProduct, getUniverse, productsOf, type Product } from "@/content/products";
+import { getUniverse, type Product } from "@/content/products";
 
-export const metadata = pageMetadata("/valorant");
+export async function generateMetadata(): Promise<Metadata> {
+  return pageMetadata("/valorant", await getLocale());
+}
 
-const HERO = ["set-vent-arriere", "set-imperatrice", "set-jade", "set-paranoia"] as const;
+const HERO = ["set-vent-arriere", "set-imperatrice", "set-nid-de-viper", "set-revanche-ardente"] as const;
 
-export default function ValorantPage() {
+export default async function ValorantPage() {
+  const [locale, keycaps] = await Promise.all([getLocale(), getCatalogByUniverse("valorant")]);
+  const copy = UI_COPY[locale].universePage;
+  const uInfo = UNIVERSES_COPY[locale].valorant;
   const universe = getUniverse("valorant");
-  const keycaps = productsOf("valorant");
-  const scenes = HERO.map((slug) => getProduct(slug)).filter((product): product is Product => Boolean(product));
+  const scenes = HERO.map((slug) => keycaps.find((p) => p.slug === slug)).filter((product): product is Product => Boolean(product));
+
   return (
     <>
       <SiteHeader current="/valorant" />
@@ -21,33 +29,24 @@ export default function ValorantPage() {
         <UniverseHero
           universe={universe}
           scenes={scenes}
-          eyebrow="Univers Valorant"
-          title={universe.tagline}
-          lead="Duellistes, initiateurs, contrôleurs, sentinelles : des keycaps inspirées des agents, pensées pour les parties classées."
+          eyebrow={copy.valoEyebrow}
+          title={uInfo.tagline}
+          lead={copy.valoLead}
           actions={[
-            { href: "#keycaps", label: "Voir les keycaps", primary: true },
-            { href: "#roles", label: "Choisir un rôle" }
+            { href: "#keycaps", label: copy.valoCtaPrimary, primary: true }
           ]}
+          locale={locale}
         />
-
-        <section className="section shell" id="roles" aria-labelledby="roles-title">
-          <div className="section-heading">
-            <p className="eyebrow">Protocole Valorant</p>
-            <h2 id="roles-title">Choisissez votre rôle</h2>
-            <p className="lead">Quatre rôles, quatre façons de jouer. Chaque carte ouvre la création phare de son rôle.</p>
-          </div>
-          <CollectionGrid universe="valorant" />
-        </section>
 
         <section className="section shell" id="keycaps" aria-labelledby="keycaps-title">
           <div className="section-heading">
             <p className="eyebrow">Keycaps</p>
-            <h2 id="keycaps-title">Jeux de touches et touches uniques</h2>
-            <p className="lead">{keycaps.length} créations inspirées des agents, du jeu complet à la touche signature.</p>
+            <h2 id="keycaps-title">{copy.valoSetsHeading}</h2>
+            <p className="lead">{copy.valoSetsLead(keycaps.length)}</p>
           </div>
           <ul className="product-grid">
             {keycaps.map((product) => (
-              <li key={product.slug}><ProductCard product={product} visual={getCardVisual(product)} /></li>
+              <li key={product.slug}><ProductCard product={product} visual={getCardVisual(product)} locale={locale} /></li>
             ))}
           </ul>
         </section>

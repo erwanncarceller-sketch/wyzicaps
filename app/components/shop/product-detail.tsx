@@ -1,0 +1,173 @@
+"use client";
+
+import type { CSSProperties } from "react";
+import { useState, useSyncExternalStore } from "react";
+import Link from "next/link";
+import { AddToCartButton } from "@/app/components/cart/add-to-cart-button";
+import { useCatalog } from "@/app/components/catalog-provider";
+import { useLocale } from "@/app/components/locale-provider";
+import { ProductZoom } from "@/app/components/shop/product-zoom";
+import { CATEGORIES_COPY, UI_COPY, UNIVERSES_COPY, formatLocalizedPrice, type Locale } from "@/content/i18n";
+import { figureDisplayName, localizeBadge, localizeProduct } from "@/content/product-i18n";
+import {
+  SHIPPING,
+  getVariant,
+  getVariantMedia,
+  type Product,
+  type UniverseInfo
+} from "@/content/products";
+
+type ProductDetailProps = {
+  product: Product;
+  universe: UniverseInfo;
+  categoryLabel?: string;
+  figureName: string;
+  isPrint: boolean;
+  hasFigure: boolean;
+  printImage?: string;
+  sceneStyle: CSSProperties;
+  credit?: string;
+};
+
+function specsOf(product: Product, universe: UniverseInfo, figureName: string, locale: Locale, layout?: string): [string, string][] {
+  const labels = UI_COPY[locale].product.specLabels;
+  const figLabel = UNIVERSES_COPY[locale][universe.id].figureLabel;
+  const inspiration: [string, string] = [figLabel, figureName];
+  if (product.category === "tableaux") {
+    return [
+      inspiration,
+      [labels.support, product.material],
+      ...(layout ? ([[labels.format, layout]] as [string, string][]) : []),
+      [labels.hanging, product.compatibility]
+    ];
+  }
+  return [
+    inspiration,
+    ...(product.scene ? ([[labels.map, product.scene]] as [string, string][]) : []),
+    [labels.material, product.material],
+    ...(product.profile ? ([[labels.profile, product.profile]] as [string, string][]) : []),
+    ...(layout ? ([[labels.layout, layout]] as [string, string][]) : []),
+    [labels.compatibility, product.compatibility]
+  ];
+}
+
+const emptySubscribe = () => () => {};
+
+export function ProductDetail({
+  product: rawProduct,
+  universe,
+  isPrint,
+  hasFigure,
+  printImage,
+  sceneStyle,
+  credit
+}: ProductDetailProps) {
+  const locale = useLocale();
+  const { translations } = useCatalog();
+  const copy = UI_COPY[locale].product;
+  const product = localizeProduct(rawProduct, locale, translations);
+  const figureName = figureDisplayName(rawProduct.figure, locale);
+  const categoryLabel = CATEGORIES_COPY[locale][rawProduct.category].label;
+  const badgeText = localizeBadge(rawProduct.badge, locale);
+
+  const [pickedVariantId, setPickedVariantId] = useState<string | undefined>(undefined);
+  const search = useSyncExternalStore(emptySubscribe, () => window.location.search, () => "");
+  const queryPack = search ? (new URLSearchParams(search).get("pack") ?? undefined) : undefined;
+  const validQueryPack = queryPack && product.variants?.some((variant) => variant.id === queryPack) ? queryPack : undefined;
+  const variantId = pickedVariantId ?? validQueryPack ?? product.variants?.[0]?.id;
+  const activeVariant = getVariant(product, variantId);
+  const activePriceCents = activeVariant?.priceCents ?? product.priceCents;
+  const activeIncludes = activeVariant?.includes ?? product.includes;
+  const activeLayout = activeVariant?.layout ?? product.layout;
+  const activeMedia = getVariantMedia(product, activeVariant);
+  const hasVariants = (product.variants?.length ?? 0) > 1;
+
+  return (
+    <>
+      <section className={isPrint ? "scene scene--gallery" : "scene"} style={sceneStyle} aria-labelledby="product-title">
+        <div className="scene__backdrop" aria-hidden="true" />
+        {hasFigure ? <div className="scene__figure" aria-hidden="true" /> : null}
+        <div className="scene__inner shell">
+          <nav className="breadcrumb" aria-label={copy.breadcrumbAria}>
+            <ol>
+              <li><Link href={universe.route}>{universe.name}</Link></li>
+              <li>{categoryLabel}</li>
+              <li aria-current="page">{product.name}</li>
+            </ol>
+          </nav>
+          <div className="product-page">
+            <div className="product-page__info">
+              <p className="eyebrow">{copy.basedOn(universe.name, figureName)}</p>
+              {badgeText ? <span className="badge">{badgeText}</span> : null}
+              <h1 id="product-title">{product.name}</h1>
+              <p className="lead">{product.tagline}</p>
+
+              {hasVariants && product.variants ? (
+                <div className="variant-picker" role="group" aria-label={copy.chooseOptionAria}>
+                  <p className="variant-picker__label">{copy.packFormatLabel}</p>
+                  <div className="variant-picker__list">
+                    {product.variants.map((variant) => {
+                      const pressed = variant.id === activeVariant?.id;
+                      return (
+                        <button
+                          key={variant.id}
+                          type="button"
+                          className="variant-option"
+                          aria-pressed={pressed}
+                          onClick={() => setPickedVariantId(variant.id)}
+                        >
+                          <span className="variant-option__name">{variant.label}</span>
+                          <span className="variant-option__price">{formatLocalizedPrice(variant.priceCents, locale)}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              ) : null}
+
+              <p className="product-page__price">{formatLocalizedPrice(activePriceCents, locale)}</p>
+              <p className="product-page__tax">{copy.taxNotice(formatLocalizedPrice(SHIPPING.freeFromCents, locale))}</p>
+              <AddToCartButton slug={product.slug} name={product.name} variantId={activeVariant?.id} variantLabel={activeVariant?.label} />
+            </div>
+            <div className={isPrint ? "product-page__visual product-page__visual--print" : "product-page__visual"}>
+              <ProductZoom
+                key={activeVariant?.id ?? "default"}
+                product={product}
+                media={activeMedia}
+                image={printImage}
+                universe={product.universe}
+              />
+            </div>
+          </div>
+          {credit ? <p className="scene__credit">{credit}</p> : null}
+        </div>
+      </section>
+
+      <div className="shell">
+        <div className="product-details">
+          <section aria-labelledby="description-title">
+            <h2 id="description-title">{copy.descriptionTitle}</h2>
+            {product.description.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+          </section>
+          <section aria-labelledby="specs-title">
+            <h2 id="specs-title">{copy.specsTitle}</h2>
+            <dl className="specs">
+              {specsOf(product, universe, figureName, locale, activeLayout).map(([term, detail]) => (
+                <div key={term}>
+                  <dt>{term}</dt>
+                  <dd>{detail}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+          <section aria-labelledby="includes-title">
+            <h2 id="includes-title">{copy.inTheBoxTitle}</h2>
+            <ul className="includes">
+              {activeIncludes.map((item) => <li key={item}>{item}</li>)}
+            </ul>
+          </section>
+        </div>
+      </div>
+    </>
+  );
+}

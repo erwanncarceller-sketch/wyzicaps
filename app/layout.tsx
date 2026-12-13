@@ -1,9 +1,15 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import type { ReactNode } from "react";
+import { CatalogProvider } from "@/app/components/catalog-provider";
+import { LocaleProvider } from "@/app/components/locale-provider";
 import { SiteFooter } from "@/app/components/site-footer";
+import { getCatalog } from "@/app/lib/catalog";
+import { getLocale } from "@/app/lib/locale-server";
+import { LOCALE_OPTIONS, UI_COPY } from "@/content/i18n";
 import { SITE } from "@/content/site";
 import "./globals.css";
+
 // Polices des univers, auto-hébergées (SIL Open Font License 1.1, licences dans app/fonts/) : compatibles avec font-src 'self'.
 // Cinzel : League of Legends. Teko : Valorant. Le socle WyziCaps garde les polices système.
 // Fichiers WOFF2 réduits aux caractères latins (français compris) : 40 Ko au total au lieu de 410 Ko en TTF.
@@ -21,40 +27,55 @@ const teko = localFont({
   display: "swap",
   fallback: ["Bahnschrift", "Arial Narrow", "sans-serif"]
 });
+
 const indexable = process.env.NEXT_PUBLIC_SITE_INDEXABLE === "true";
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
-export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
-  title: {
-    default: SITE.name,
-    template: `%s | ${SITE.name}`
-  },
-  description: SITE.description,
-  openGraph: {
-    type: "website",
-    siteName: SITE.name,
-    locale: SITE.locale,
-    title: SITE.name,
-    description: SITE.description
-  },
-  robots: {
-    index: indexable,
-    follow: indexable
-  }
-};
+
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getLocale();
+  const description = locale === "en" ? SITE.description : UI_COPY[locale].siteDescription;
+  const ogLocale = LOCALE_OPTIONS.find((item) => item.id === locale)?.ogLocale ?? SITE.locale;
+  return {
+    metadataBase: new URL(siteUrl),
+    title: {
+      default: SITE.name,
+      template: `%s | ${SITE.name}`
+    },
+    description,
+    openGraph: {
+      type: "website",
+      siteName: SITE.name,
+      locale: ogLocale,
+      title: SITE.name,
+      description
+    },
+    robots: {
+      index: indexable,
+      follow: indexable
+    }
+  };
+}
+
 export const viewport: Viewport = {
   themeColor: "#070B14",
   colorScheme: "dark"
 };
-export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
+
+export default async function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
+  const [locale, catalog] = await Promise.all([getLocale(), getCatalog()]);
+  const copy = UI_COPY[locale];
   return (
     // data-scroll-behavior : depuis Next 16, sans cet attribut, le défilement doux (globals.css) reste actif pendant
     // une navigation ; le retour en haut de la nouvelle page est alors annulé et la page s'ouvre au milieu ou en bas.
-    <html lang="fr" data-scroll-behavior="smooth" className={`${cinzel.variable} ${teko.variable}`}>
+    <html lang={locale} data-scroll-behavior="smooth" className={`${cinzel.variable} ${teko.variable}`}>
       <body>
-        <a className="skip-link" href="#contenu">Aller au contenu principal</a>
-        {children}
-        <SiteFooter />
+        <LocaleProvider initialLocale={locale}>
+          <CatalogProvider products={catalog.products} translations={catalog.translations}>
+            <a className="skip-link" href="#contenu">{copy.skipLink}</a>
+            {children}
+            <SiteFooter />
+          </CatalogProvider>
+        </LocaleProvider>
       </body>
     </html>
   );

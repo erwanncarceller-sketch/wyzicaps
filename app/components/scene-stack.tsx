@@ -3,7 +3,9 @@ import Link from "next/link";
 import { HeroStage } from "@/app/components/hero-stage";
 import { ProductArt } from "@/app/components/shop/product-art";
 import { cssSized, getSceneVisual } from "@/app/lib/fan-art";
-import { formatPrice, type Product, type UniverseInfo } from "@/content/products";
+import { DEFAULT_LOCALE, UI_COPY, formatLocalizedPrice, type Locale } from "@/content/i18n";
+import { figureDisplayName, localizeProduct } from "@/content/product-i18n";
+import { type Product, type UniverseInfo } from "@/content/products";
 
 /**
  * Pile de quatre scènes en fondu (7 s chacune, voir .hero__scene dans globals.css).
@@ -16,7 +18,7 @@ export function SceneStack({ products, offset = 0 }: { products: readonly Produc
       {products.map((product, index) => {
         const visual = getSceneVisual(product);
         return (
-          <div key={product.slug} className="hero__scene" style={{ "--i": index, "--glow": product.art.colors[2] } as CSSProperties}>
+          <div key={`${product.slug}-${index}`} className="hero__scene" style={{ "--i": index, "--glow": product.art.colors[2] } as CSSProperties}>
             <div className="hero__scene-bg" style={cssSized("scene-image", visual.backdrop ?? visual.print) as CSSProperties} />
             {visual.figure ? <div className="hero__figure" style={cssSized("figure-image", visual.figure) as CSSProperties} /> : null}
           </div>
@@ -52,6 +54,7 @@ export function UniverseHero({
   title,
   lead,
   actions,
+  locale = DEFAULT_LOCALE,
   children
 }: {
   universe: UniverseInfo;
@@ -60,8 +63,10 @@ export function UniverseHero({
   title: string;
   lead: string;
   actions: readonly Action[];
+  locale?: Locale;
   children?: ReactNode;
 }) {
+  const copy = UI_COPY[locale].hero;
   return (
     <HeroStage labelledBy="hero-title" universe={universe.id}>
       <SceneStack products={scenes} />
@@ -83,16 +88,20 @@ export function UniverseHero({
         </div>
       </div>
       <div className="hero__captions" aria-hidden="true">
-        {scenes.map((product, index) => (
-          <div key={product.slug} className="hero__caption" style={{ "--i": index, "--glow": product.art.colors[2] } as CSSProperties}>
-            <ProductArt product={product} decorative variant="caption" />
-            <p className="hero__caption-name">
-              <span>D’après {product.figure}</span>
-              {product.name}
-            </p>
-            <p className="hero__caption-price">{formatPrice(product.priceCents)}</p>
-          </div>
-        ))}
+        {scenes.map((product, index) => {
+          const localized = localizeProduct(product, locale);
+          const figure = figureDisplayName(product.figure, locale);
+          return (
+            <div key={`${product.slug}-${index}`} className="hero__caption" style={{ "--i": index, "--glow": product.art.colors[2] } as CSSProperties}>
+              <ProductArt product={localized} decorative variant="caption" locale={locale} />
+              <p className="hero__caption-name">
+                <span>{copy.inspiredBy(figure)}</span>
+                {localized.name}
+              </p>
+              <p className="hero__caption-price">{formatLocalizedPrice(product.priceCents, locale)}</p>
+            </div>
+          );
+        })}
       </div>
     </HeroStage>
   );

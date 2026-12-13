@@ -4,11 +4,11 @@
   "usage": "Démo locale non commerciale uniquement. Images non versionnées (public/fan-art/ est ignoré par git) ; scripts/release-check.mjs bloque la publication tant que enabled vaut true.",
   "lol": {
     "source": "Data Dragon (Riot Games) : illustrations officielles des champions",
-    "champions": ["Ahri", "Jinx", "Yasuo", "Lux", "Thresh", "Ekko", "Braum", "Jayce", "Garen", "Zed", "Kayn", "Veigar"]
+    "champions": ["Kayn", "Veigar", "Ahri", "Jinx", "Zaahen", "MasterYi", "Viego", "Darius", "Akali", "Shaco", "Naafiri", "Graves", "Yunara", "Aurora", "Briar", "Lux", "Thresh", "Yasuo", "Zed", "LeeSin", "Katarina", "Ezreal", "Aatrox", "Akshan", "Alistar", "Ambessa", "Amumu", "Anivia", "Annie", "Aphelios", "Ashe", "AurelionSol"]
   },
   "valorant": {
     "source": "valorant-api.com (API communautaire, non officielle) : portraits des agents et illustrations des cartes",
-    "agents": ["Jett", "Reyna", "Phoenix", "Raze", "Sova", "Omen", "Viper", "Brimstone", "Sage"],
-    "maps": ["Breeze", "Split", "Bind", "Fracture", "Icebox", "Abyss", "Lotus", "Ascent", "Haven"]
+    "agents": ["Jett", "Reyna", "Astra", "Breach", "Brimstone", "Chamber", "Clove", "Cypher", "Deadlock", "Fade", "Gekko", "Harbor", "Iso", "Neon", "KAY/O", "Killjoy", "Omen", "Phoenix", "Raze", "Sage", "Skye", "Sova", "Tejo", "Viper", "Vyse", "Waylay", "Yoru"],
+    "maps": ["Breeze", "Split", "Lotus", "Fracture", "Bind", "Ascent", "Haven", "Icebox", "Abyss", "Sunset", "Pearl"]
   }
 }

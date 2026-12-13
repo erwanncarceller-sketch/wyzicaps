@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
+import { DEFAULT_LOCALE, UI_COPY, type Locale } from "@/content/i18n";
 import type { Product } from "@/content/products";
 
 const ABYSS = "#070B14";
@@ -18,6 +19,7 @@ type ProductArtProps = {
   variant?: ArtVariant;
   /** Illustration imprimée sur un tableau (même origine). Sans elle, le tableau montre un dégradé. */
   image?: string;
+  locale?: Locale;
 };
 
 type Colors = readonly [string, string, string];
@@ -81,22 +83,26 @@ function Key({ x, y, w, h, color, legend, legendColor, size, glow, center = fals
   );
 }
 
-function SetArt({ colors, mods, accent, glowId }: { colors: Colors; mods: string; accent: boolean | "escape"; glowId: string }) {
+function SetArt({ colors, mods, accent, glowId, locale }: { colors: Colors; mods: string; accent: boolean | "escape"; glowId: string; locale: Locale }) {
   const [key, legend, glow] = colors;
   const accentLegend = isLight(glow) ? ABYSS : PARCHMENT;
   const modLegend = isLight(mods) ? (isLight(legend) ? ABYSS : legend) : isLight(legend) ? legend : PARCHMENT;
   const escape = accent ? { color: glow, legendColor: accentLegend, glow: glowId } : { color: mods, legendColor: modLegend };
   const enter = accent === true ? { color: glow, legendColor: accentLegend, glow: glowId } : { color: mods, legendColor: modLegend };
+  const escLegend = locale === "fr" ? "Échap" : "Esc";
+  const shiftLegend = locale === "fr" ? "Maj" : "Shift";
+  const row1 = locale === "fr" ? ["A", "Z", "E", "R", "T", "Y"] : locale === "de" ? ["Q", "W", "E", "R", "T", "Z"] : ["Q", "W", "E", "R", "T", "Y"];
+  const row2 = locale === "fr" ? ["Q", "S", "D", "F", "G"] : ["A", "S", "D", "F", "G"];
   return (
     <g transform="rotate(-7 200 150)">
       <rect x={34} y={66} width={332} height={158} rx={16} fill={mix(NIGHT, glow, 0.14)} stroke={glow} strokeOpacity={0.45} strokeWidth={1.5} />
       <rect x={40} y={72} width={320} height={146} rx={12} fill={shade(mix(NIGHT, glow, 0.1), 0.35)} />
-      <Key x={46} y={78} w={44} h={42} legend="Échap" size={8.5} {...escape} />
-      {["A", "Z", "E", "R", "T", "Y"].map((letter, index) => (
+      <Key x={46} y={78} w={44} h={42} legend={escLegend} size={8.5} {...escape} />
+      {row1.map((letter, index) => (
         <Key key={letter} x={96 + index * 42} y={78} w={38} h={42} color={key} legend={letter} legendColor={legend} />
       ))}
-      <Key x={46} y={124} w={58} h={42} color={mods} legend="Maj" legendColor={modLegend} size={10} />
-      {["Q", "S", "D", "F", "G"].map((letter, index) => (
+      <Key x={46} y={124} w={58} h={42} color={mods} legend={shiftLegend} legendColor={modLegend} size={10} />
+      {row2.map((letter, index) => (
         <Key key={letter} x={110 + index * 42} y={124} w={38} h={42} color={key} legend={letter} legendColor={legend} />
       ))}
       <Key x={320} y={124} w={34} h={88} legend="↵" size={13} {...enter} />
@@ -184,7 +190,7 @@ function ReconArrow({ legend, glow, glowId }: { legend: string; glow: string; gl
   );
 }
 
-function KeycapArt({ colors, motif, glowId }: { colors: Colors; motif?: Motif; glowId: string }) {
+function KeycapArt({ colors, motif, glowId, locale }: { colors: Colors; motif?: Motif; glowId: string; locale: Locale }) {
   const [key, legend, glow] = colors;
   const translucent = motif === "poro" || motif === "spike";
   return (
@@ -211,7 +217,7 @@ function KeycapArt({ colors, motif, glowId }: { colors: Colors; motif?: Motif; g
       ) : null}
       {!motif || motif === "chevron" ? (
         <text x={0} y={-6} textAnchor="middle" fontSize={30} fontWeight={800} fill={legend}>
-          Échap
+          {locale === "fr" ? "Échap" : "Esc"}
         </text>
       ) : null}
       {translucent ? <rect x={-72} y={-74} width={144} height={114} rx={18} fill={glow} opacity={0.14} /> : null}
@@ -294,14 +300,14 @@ function TableauArt({ colors, label, image, uid, glowId, bare }: { colors: Color
   );
 }
 
-function renderArt(product: ProductArtProps["product"], uid: string, image: string | undefined, bare: boolean): ReactNode {
+function renderArt(product: ProductArtProps["product"], uid: string, image: string | undefined, bare: boolean, locale: Locale): ReactNode {
   const { kind, colors, accent = false, motif, label } = product.art;
   const glowId = `${uid}-glow`;
   switch (kind) {
     case "set":
-      return <SetArt colors={colors} mods={product.art.mods ?? mix(colors[0], colors[1], 0.32)} accent={accent} glowId={glowId} />;
+      return <SetArt colors={colors} mods={product.art.mods ?? mix(colors[0], colors[1], 0.32)} accent={accent} glowId={glowId} locale={locale} />;
     case "keycap":
-      return <KeycapArt colors={colors} motif={motif} glowId={glowId} />;
+      return <KeycapArt colors={colors} motif={motif} glowId={glowId} locale={locale} />;
     case "spacebar":
       return <SpacebarArt colors={colors} motif={motif} glowId={glowId} />;
     case "numpad":
@@ -311,13 +317,14 @@ function renderArt(product: ProductArtProps["product"], uid: string, image: stri
   }
 }
 
-export function ProductArt({ product, decorative = false, bare = false, variant = "card", image }: ProductArtProps) {
+export function ProductArt({ product, decorative = false, bare = false, variant = "card", image, locale = DEFAULT_LOCALE }: ProductArtProps) {
+  const copy = UI_COPY[locale].product;
   if (product.photo) {
     return (
       <Image
         className={`product-art product-art--photo product-art--photo-${variant}`}
         src={product.photo}
-        alt={decorative ? "" : `Photo du produit : ${product.name}`}
+        alt={decorative ? "" : copy.photoAlt(product.name)}
         aria-hidden={decorative ? true : undefined}
         width={1024}
         height={768}
@@ -331,7 +338,7 @@ export function ProductArt({ product, decorative = false, bare = false, variant 
   const glow = product.art.colors[2];
   const a11y = decorative
     ? ({ "aria-hidden": true, focusable: "false" } as const)
-    : ({ role: "img", "aria-label": `Illustration : ${product.name}` } as const);
+    : ({ role: "img", "aria-label": copy.illustrationAlt(product.name) } as const);
   return (
     <svg className="product-art" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" {...a11y}>
       <defs>
@@ -369,7 +376,7 @@ export function ProductArt({ product, decorative = false, bare = false, variant 
           <circle cx={200} cy={150} r={126} fill="none" stroke={glow} strokeOpacity={0.22} strokeWidth={1.5} strokeDasharray="2 9" />
         </>
       )}
-      {renderArt(product, uid, image, bare)}
+      {renderArt(product, uid, image, bare, locale)}
     </svg>
   );
 }

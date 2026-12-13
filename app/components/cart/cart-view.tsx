@@ -2,65 +2,165 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { MAX_QTY, removeItem, setQty, useCart } from "@/app/components/cart/cart-store";
+import { MAX_QTY, lineKey, removeItem, setQty, useCart } from "@/app/components/cart/cart-store";
+import { useCatalog } from "@/app/components/catalog-provider";
+import { useLocale } from "@/app/components/locale-provider";
 import { ProductArt } from "@/app/components/shop/product-art";
-import { SHIPPING, formatPrice, getProduct, type Product } from "@/content/products";
+import { UI_COPY, formatLocalizedPrice } from "@/content/i18n";
+import { localizeProduct } from "@/content/product-i18n";
+import {
+  SHIPPING,
+  getLinePriceCents,
+  getVariant,
+  getVariantPhoto,
+  type Product,
+  type ProductVariant
+} from "@/content/products";
+
+type CartRow = {
+  product: Product;
+  variant?: ProductVariant;
+  variantId?: string;
+  unitPriceCents: number;
+  photo?: string;
+  qty: number;
+};
 
 /** visuals : illustrations des tableaux (voir app/lib/fan-art.ts), transmises par la page serveur. */
-export function CartView({ visuals = {} }: { visuals?: Readonly<Record<string, { print?: string }>> }) {
+export function CartView({
+  visuals = {},
+  canceled = false,
+}: {
+  visuals?: Readonly<Record<string, { print?: string }>>;
+  canceled?: boolean;
+}) {
+  const locale = useLocale();
+  const { products: catalogProducts, translations } = useCatalog();
+  const copy = UI_COPY[locale].cart;
   const lines = useCart();
-  const [confirmed, setConfirmed] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [statusMessage, setStatusMessage] = useState(() => (canceled ? copy.checkoutCanceled : ""));
 
-  const rows = lines.flatMap((line) => {
-    const product = getProduct(line.slug);
-    return product ? [{ product, qty: line.qty }] : [];
-  }) as { product: Product; qty: number }[];
+  const rows: CartRow[] = lines.flatMap((line) => {
+    const raw = catalogProducts.find((p) => p.slug === line.slug);
+    if (!raw) return [];
+    const product = localizeProduct(raw, locale, translations);
+    const variant = getVariant(product, line.variantId);
+    const variantId = variant?.id ?? line.variantId;
+    const unitPriceCents = getLinePriceCents(product, variantId);
+    const photo = getVariantPhoto(product, variant);
+    return [{ product, variant, variantId, unitPriceCents, photo, qty: line.qty }];
+  });
 
   if (rows.length === 0) {
     return (
       <div className="empty">
-        <p>Votre panier est vide. Champions et agents vous attendent à l’atelier.</p>
-        <Link className="button" href="/boutique">Voir la boutique</Link>
+        <p>{copy.empty}</p>
+        <Link className="button" href="/boutique">{copy.browseShop}</Link>
       </div>
     );
   }
 
-  const subtotal = rows.reduce((sum, row) => sum + row.product.priceCents * row.qty, 0);
+  const subtotal = rows.reduce((sum, row) => sum + row.unitPriceCents * row.qty, 0);
   const shipping = subtotal >= SHIPPING.freeFromCents ? 0 : SHIPPING.flatCents;
+
+  async function handleCheckout() {
+    if (loading) return;
+    setLoading(true);
+    setStatusMessage("");
+    try {
+      const response = await fetch("/api/checkout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          locale,
+          items: rows.map((row) => ({
+            slug: row.product.slug,
+            variantId: row.variantId,
+            qty: row.qty,
+          })),
+        }),
+      });
+      const payload = (await response.json().catch(() => null)) as { url?: string; error?: string } | null;
+      if (response.status === 503 || payload?.error === "stripe_not_configured") {
+        setStatusMessage(copy.checkoutUnavailable);
+        return;
+      }
+      if (!response.ok || !payload?.url) {
+        setStatusMessage(copy.checkoutError);
+        return;
+      }
+      window.location.assign(payload.url);
+    } catch {
+      setStatusMessage(copy.checkoutError);
+    } finally {
+      setLoading(false);
+    }
+  }
 
   return (
     <div className="cart">
       <ul className="cart__lines">
-        {rows.map(({ product, qty }) => (
-          <li className="cart-line" key={product.slug}>
-            <div className="cart-line__visual"><ProductArt product={product} decorative variant="cart" image={visuals[product.slug]?.print} /></div>
-            <div className="cart-line__info">
-              <h2><Link href={`/boutique/${product.slug}`}>{product.name}</Link></h2>
-              <p className="cart-line__unit">{formatPrice(product.priceCents)} l’unité</p>
-              <button className="link-button" type="button" onClick={() => removeItem(product.slug)}>
-                Retirer<span className="sr-only"> {product.name}</span>
-              </button>
-            </div>
-            <div className="cart-line__qty" role="group" aria-label={`Quantité de ${product.name}`}>
-              <button className="qty-button" type="button" disabled={qty <= 1} onClick={() => setQty(product.slug, qty - 1)} aria-label={`Diminuer la quantité de ${product.name}`}>−</button>
-              <span className="qty-value" aria-live="polite">{qty}</span>
-              <button className="qty-button" type="button" disabled={qty >= MAX_QTY} onClick={() => setQty(product.slug, qty + 1)} aria-label={`Augmenter la quantité de ${product.name}`}>+</button>
-            </div>
-            <p className="cart-line__total">{formatPrice(product.priceCents * qty)}</p>
-          </li>
-        ))}
+        {rows.map(({ product, variant, variantId, unitPriceCents, photo, qty }) => {
+          const itemLabel = variant ? `${product.name} (${variant.label})` : product.name;
+          return (
+            <li className="cart-line" key={lineKey(product.slug, variantId)}>
+              <div className="cart-line__visual">
+                <ProductArt
+                  product={{ ...product, photo: photo ?? product.photo }}
+                  decorative
+                  variant="cart"
+                  image={visuals[product.slug]?.print}
+                  locale={locale}
+                />
+              </div>
+              <div className="cart-line__info">
+                <h2><Link href={`/boutique/${product.slug}`}>{product.name}</Link></h2>
+                {variant ? <p className="cart-line__variant">{variant.label}</p> : null}
+                <p className="cart-line__unit">{copy.unitPrice(formatLocalizedPrice(unitPriceCents, locale))}</p>
+                <button className="link-button" type="button" onClick={() => removeItem(product.slug, variantId)}>
+                  {copy.remove}<span className="sr-only"> {itemLabel}</span>
+                </button>
+              </div>
+              <div className="cart-line__qty" role="group" aria-label={copy.qtyGroupAria(itemLabel)}>
+                <button
+                  className="qty-button"
+                  type="button"
+                  disabled={qty <= 1}
+                  onClick={() => setQty(product.slug, qty - 1, variantId)}
+                  aria-label={copy.qtyDecAria(itemLabel)}
+                >
+                  −
+                </button>
+                <span className="qty-value" aria-live="polite">{qty}</span>
+                <button
+                  className="qty-button"
+                  type="button"
+                  disabled={qty >= MAX_QTY}
+                  onClick={() => setQty(product.slug, qty + 1, variantId)}
+                  aria-label={copy.qtyIncAria(itemLabel)}
+                >
+                  +
+                </button>
+              </div>
+              <p className="cart-line__total">{formatLocalizedPrice(unitPriceCents * qty, locale)}</p>
+            </li>
+          );
+        })}
       </ul>
       <aside className="cart__summary" aria-labelledby="summary-title">
-        <h2 id="summary-title">Récapitulatif</h2>
+        <h2 id="summary-title">{copy.summaryTitle}</h2>
         <dl>
-          <div><dt>Sous-total</dt><dd>{formatPrice(subtotal)}</dd></div>
-          <div><dt>Livraison</dt><dd>{shipping === 0 ? "Offerte" : formatPrice(shipping)}</dd></div>
-          <div className="cart__total"><dt>Total</dt><dd>{formatPrice(subtotal + shipping)}</dd></div>
+          <div><dt>{copy.subtotal}</dt><dd>{formatLocalizedPrice(subtotal, locale)}</dd></div>
+          <div><dt>{copy.shipping}</dt><dd>{shipping === 0 ? copy.freeShipping : formatLocalizedPrice(shipping, locale)}</dd></div>
+          <div className="cart__total"><dt>{copy.total}</dt><dd>{formatLocalizedPrice(subtotal + shipping, locale)}</dd></div>
         </dl>
-        <p className="cart__hint">Livraison offerte dès {formatPrice(SHIPPING.freeFromCents)}.</p>
-        <button className="button button--buy" type="button" onClick={() => setConfirmed(true)}>Valider la commande (démo)</button>
+        <p className="cart__hint">{copy.freeHint(formatLocalizedPrice(SHIPPING.freeFromCents, locale))}</p>
+        <button className="button button--buy" type="button" disabled={loading} onClick={handleCheckout}>
+          {loading ? copy.checkoutLoading : copy.checkout}
+        </button>
         <p className="cart__status" role="status">
-          {confirmed ? "Boutique de démonstration : aucun paiement n’est pris et aucune commande n’est enregistrée." : ""}
+          {statusMessage}
         </p>
       </aside>
     </div>

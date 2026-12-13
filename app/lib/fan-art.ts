@@ -1,5 +1,6 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
+import { DEFAULT_LOCALE, type Locale } from "@/content/i18n";
 import config from "@/content/fan-art.json";
 import type { Product } from "@/content/products";
 
@@ -90,12 +91,16 @@ export function cardVisualsBySlug(products: readonly Product[]): Record<string, 
 }
 
 /** Mention de crédit affichée sous une scène qui utilise un visuel Riot Games. */
-export function visualCredit(product: Product, visual: SceneVisual): string | undefined {
+export function visualCredit(product: Product, visual: SceneVisual, locale: Locale = DEFAULT_LOCALE): string | undefined {
   if (product.universe === "valorant") {
     if (!visual.figure && !visual.backdrop) return undefined;
+    if (locale === "en") return `Agent ${product.figure}${product.scene ? `, ${product.scene} map` : ""} © Riot Games`;
+    if (locale === "de") return `Agent ${product.figure}${product.scene ? `, Karte ${product.scene}` : ""} © Riot Games`;
     return `Agent ${product.figure}${product.scene ? `, carte ${product.scene}` : ""} © Riot Games`;
   }
   if (!visual.backdrop && !visual.print) return undefined;
+  if (locale === "en") return `Artwork: ${product.figure} © Riot Games`;
+  if (locale === "de") return `Illustration: ${product.figure} © Riot Games`;
   return `Illustration : ${product.figure} © Riot Games`;
 }
 

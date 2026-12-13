@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
-import { CATEGORIES, COLLECTIONS, PRODUCTS, SHIPPING, UNIVERSES, formatPrice, getProduct, productsOf } from "../../content/products";
+import { CATEGORIES, PRODUCTS, SHIPPING, UNIVERSES, formatPrice, getProduct, productsOf } from "../../content/products";
 
 const tags = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 const CART_KEY = "wyzicaps:panier:v1";
@@ -44,19 +44,14 @@ test.describe("cohérence des données", () => {
     }
   });
 
-  test("univers, collections et personnages cohérents", () => {
+  test("univers et personnages cohérents", () => {
     for (const product of PRODUCTS) {
-      const collection = COLLECTIONS.find((item) => item.id === product.collection);
-      expect(collection?.universe).toBe(product.universe);
       expect(product.description.join(" ")).toContain(product.figure);
       if (product.universe === "valorant") {
         expect(product.category).not.toBe("tableaux");
         expect(product.scene).toBeTruthy();
       }
       if (product.category === "tableaux") expect(product.art.kind).toBe("tableau");
-    }
-    for (const collection of COLLECTIONS) {
-      expect(getProduct(collection.flagship)?.collection).toBe(collection.id);
     }
     for (const universe of UNIVERSES) {
       expect(productsOf(universe.id).length).toBeGreaterThan(0);
@@ -97,14 +92,11 @@ test.describe("catalogue", () => {
     });
   }
 
-  test("filtre par univers puis par collection", async ({ page }) => {
+  test("filtre par univers", async ({ page }) => {
     await page.goto("/boutique");
     await page.locator(".catalogue").getByLabel("Univers").selectOption("valorant");
     await expect(page.locator(".product-grid .product-card")).toHaveCount(productsOf("valorant").length);
     await expect(page.locator('.catalogue__universe[data-universe="lol"]')).toHaveCount(0);
-    await page.locator(".catalogue").getByLabel("Collection").selectOption("duellistes");
-    const expected = PRODUCTS.filter((product) => product.collection === "duellistes");
-    await expect(page.locator(".product-grid .product-card")).toHaveCount(expected.length);
   });
 
   test("filtre par profil et état vide", async ({ page }) => {

@@ -22,6 +22,7 @@ Construire un site clair, rapide, accessible et maintenable. `PROJECT.md`, `bran
 - Le pied de page, les mentions légales et la politique de confidentialité sont obligatoires ; compléter `content/legal.ts` avant publication.
 - Deux univers (League of Legends, Valorant) sur un socle neutre : chaque zone porte un seul univers via `data-universe`, jamais de mélange dans une même grille (voir `docs/BRAND.md`).
 - Visuels Riot Games : les illustrations des champions et des agents (© Riot Games) restent hors de git (`public/fan-art/`, téléchargées par `pnpm fan-art:fetch`) et la publication reste bloquée par `scripts/release-check.mjs` tant que `content/fan-art.json` les active ou que des produits citent un champion. Voir `docs/BRAND.md`.
+- Ajout de champions League of Legends à partir d’une planche de keycaps : suivre `docs/ADD-CHAMPION.md` (références officielles Data Dragon obligatoires pour la fidélité du personnage, détourage alpha propre vérifié sur `#070B14`, et ordre des médias obligatoire à l’ouverture de la fiche produit : **clavier généré en 1ʳᵉ photo**, **planche des touches en 2ᵉ photo** sur `photos` et sur la variante par défaut).
 - Ne pas ajouter de bannière cookies par défaut : auditer les traceurs réels et recueillir le consentement uniquement lorsque la réglementation l’exige.
 
 ## Vérification

@@ -1,13 +1,16 @@
 "use client";
 
 import Image from "next/image";
-import type { CSSProperties, KeyboardEvent, MouseEvent } from "react";
+import type { CSSProperties, KeyboardEvent, MouseEvent, TouchEvent } from "react";
 import { useEffect, useRef, useState } from "react";
+import { useLocale } from "@/app/components/locale-provider";
 import { ProductArt } from "@/app/components/shop/product-art";
-import type { Product, Universe } from "@/content/products";
+import { UI_COPY } from "@/content/i18n";
+import type { Product, ProductMedia, Universe } from "@/content/products";
 
 type ProductZoomProps = {
   product: Pick<Product, "slug" | "name" | "art" | "photo" | "photos">;
+  media?: readonly ProductMedia[];
   image?: string;
   universe: Universe;
 };
@@ -16,8 +19,15 @@ function clampPercent(value: number): number {
   return Math.max(0, Math.min(100, value));
 }
 
-export function ProductZoom({ product, image, universe }: ProductZoomProps) {
-  const gallery = product.photos && product.photos.length > 0 ? product.photos : null;
+export function ProductZoom({ product, media, image, universe }: ProductZoomProps) {
+  const locale = useLocale();
+  const copy = UI_COPY[locale].product;
+  const gallery =
+    media && media.length > 0
+      ? media
+      : product.photos && product.photos.length > 0
+        ? product.photos
+        : null;
   const hasMultiple = (gallery?.length ?? 0) > 1;
 
   const [open, setOpen] = useState(false);
@@ -26,6 +36,7 @@ export function ProductZoom({ product, image, universe }: ProductZoomProps) {
   const [origin, setOrigin] = useState({ x: 50, y: 50 });
   const dialogRef = useRef<HTMLDialogElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
+  const touchStartRef = useRef<{ x: number; y: number } | null>(null);
 
   const activePhoto = gallery ? gallery[activeIndex] ?? gallery[0] : null;
   const isVideo = activePhoto?.kind === "video";
@@ -69,12 +80,43 @@ export function ProductZoom({ product, image, universe }: ProductZoomProps) {
     }
   }
 
-  function handleMouseMove(event: MouseEvent<HTMLButtonElement>) {
-    const rect = event.currentTarget.getBoundingClientRect();
+  function updateOriginFromClient(element: HTMLButtonElement, clientX: number, clientY: number) {
+    const rect = element.getBoundingClientRect();
     if (rect.width === 0 || rect.height === 0) return;
-    const x = clampPercent(((event.clientX - rect.left) / rect.width) * 100);
-    const y = clampPercent(((event.clientY - rect.top) / rect.height) * 100);
+    const x = clampPercent(((clientX - rect.left) / rect.width) * 100);
+    const y = clampPercent(((clientY - rect.top) / rect.height) * 100);
     setOrigin({ x, y });
+  }
+
+  function handleMouseMove(event: MouseEvent<HTMLButtonElement>) {
+    updateOriginFromClient(event.currentTarget, event.clientX, event.clientY);
+  }
+
+  function handleTouchMove(event: TouchEvent<HTMLButtonElement>) {
+    if (!deepZoom || event.touches.length !== 1) return;
+    const touch = event.touches[0];
+    updateOriginFromClient(event.currentTarget, touch.clientX, touch.clientY);
+  }
+
+  function handleStageTouchStart(event: TouchEvent<HTMLDivElement>) {
+    if (deepZoom || !hasMultiple || event.touches.length !== 1) {
+      touchStartRef.current = null;
+      return;
+    }
+    const touch = event.touches[0];
+    touchStartRef.current = { x: touch.clientX, y: touch.clientY };
+  }
+
+  function handleStageTouchEnd(event: TouchEvent<HTMLDivElement>) {
+    const start = touchStartRef.current;
+    touchStartRef.current = null;
+    if (!start || deepZoom || !hasMultiple || event.changedTouches.length !== 1) return;
+    const touch = event.changedTouches[0];
+    const dx = touch.clientX - start.x;
+    const dy = touch.clientY - start.y;
+    if (Math.abs(dx) >= 45 && Math.abs(dx) > Math.abs(dy)) {
+      selectIndex(dx < 0 ? activeIndex + 1 : activeIndex - 1);
+    }
   }
 
   return (
@@ -98,7 +140,7 @@ export function ProductZoom({ product, image, universe }: ProductZoomProps) {
             type="button"
             className="product-zoom__video-expand"
             onClick={() => setOpen(true)}
-            aria-label={`Afficher la vidéo de ${product.name} en grand`}
+            aria-label={copy.expandVideoAria(product.name)}
             aria-haspopup="dialog"
           >
             <svg
@@ -118,7 +160,7 @@ export function ProductZoom({ product, image, universe }: ProductZoomProps) {
               <line x1="21" y1="3" x2="14" y2="10" />
               <line x1="3" y1="21" x2="10" y2="14" />
             </svg>
-            <span>Agrandir</span>
+            <span>{copy.expandLabel}</span>
           </button>
         </div>
       ) : (
@@ -127,14 +169,14 @@ export function ProductZoom({ product, image, universe }: ProductZoomProps) {
           type="button"
           className="product-zoom__trigger"
           onClick={() => setOpen(true)}
-          aria-label={`Zoomer sur ${product.name}`}
+          aria-label={copy.zoomAria(product.name)}
           aria-haspopup="dialog"
         >
           {activePhoto ? (
             <Image
               className="product-art product-art--photo product-art--gallery"
               src={activePhoto.src}
-              alt={`Photo du produit : ${product.name} — ${activePhoto.label}`}
+              alt={copy.photoAlt(product.name, activePhoto.label)}
               width={activePhoto.width}
               height={activePhoto.height}
               unoptimized
@@ -142,7 +184,7 @@ export function ProductZoom({ product, image, universe }: ProductZoomProps) {
               priority={activeIndex === 0}
             />
           ) : (
-            <ProductArt product={product} bare variant="page" image={image} />
+            <ProductArt product={product} bare variant="page" image={image} locale={locale} />
           )}
           <span className="product-zoom__loupe" aria-hidden="true">
             <svg
@@ -162,13 +204,13 @@ export function ProductZoom({ product, image, universe }: ProductZoomProps) {
               <line x1="11" y1="8" x2="11" y2="14" />
               <line x1="8" y1="11" x2="14" y2="11" />
             </svg>
-            <span>Zoomer</span>
+            <span>{copy.zoomLabel}</span>
           </span>
         </button>
       )}
 
       {hasMultiple && gallery ? (
-        <div className="product-zoom__thumbs" role="group" aria-label={`Médias de ${product.name}`}>
+        <div className="product-zoom__thumbs" role="group" aria-label={copy.thumbsAria(product.name)}>
           {gallery.map((item, index) => {
             const thumbSrc = item.kind === "video" ? (item.poster ?? product.photo ?? item.src) : item.src;
             return (
@@ -177,7 +219,7 @@ export function ProductZoom({ product, image, universe }: ProductZoomProps) {
                 type="button"
                 className={index === activeIndex ? "product-zoom__thumb is-active" : "product-zoom__thumb"}
                 aria-pressed={index === activeIndex}
-                aria-label={`${item.label} (${index + 1} sur ${gallery.length})`}
+                aria-label={copy.thumbOf(item.label, index + 1, gallery.length)}
                 onClick={() => selectIndex(index)}
               >
                 <Image
@@ -203,7 +245,7 @@ export function ProductZoom({ product, image, universe }: ProductZoomProps) {
         className="product-zoom__dialog"
         data-universe={universe}
         style={{ "--glow": product.art.colors[2] } as CSSProperties}
-        aria-label={`Aperçu agrandi : ${product.name}`}
+        aria-label={copy.dialogAria(product.name)}
         onClick={handleBackdropClick}
         onKeyDown={handleDialogKeyDown}
         onClose={() => {
@@ -231,25 +273,29 @@ export function ProductZoom({ product, image, universe }: ProductZoomProps) {
                     aria-pressed={deepZoom}
                     onClick={() => setDeepZoom((value) => !value)}
                   >
-                    {deepZoom ? "Zoom ×1" : "Zoom ×2"}
+                    {copy.zoomToggle(deepZoom)}
                   </button>
                 ) : null}
                 <button
                   type="button"
                   className="product-zoom__close"
-                  aria-label="Fermer l’aperçu agrandi"
+                  aria-label={copy.closeAria}
                   onClick={closeDialog}
                 >
-                  Fermer ✕
+                  {copy.close} ✕
                 </button>
               </div>
             </div>
-            <div className="product-zoom__stage">
+            <div
+              className="product-zoom__stage"
+              onTouchStart={handleStageTouchStart}
+              onTouchEnd={handleStageTouchEnd}
+            >
               {hasMultiple ? (
                 <button
                   type="button"
                   className="product-zoom__nav"
-                  aria-label="Média précédent"
+                  aria-label={copy.prevMedia}
                   onClick={() => selectIndex(activeIndex - 1)}
                 >
                   ‹
@@ -276,7 +322,8 @@ export function ProductZoom({ product, image, universe }: ProductZoomProps) {
                   className={deepZoom ? "product-zoom__canvas is-zoomed" : "product-zoom__canvas"}
                   onClick={() => setDeepZoom((value) => !value)}
                   onMouseMove={handleMouseMove}
-                  aria-label={deepZoom ? "Réduire le zoom" : "Zoomer ×2 sur l’image"}
+                  onTouchMove={handleTouchMove}
+                  aria-label={copy.zoomToggleAria(deepZoom)}
                 >
                   <span
                     className="product-zoom__media"
@@ -293,7 +340,7 @@ export function ProductZoom({ product, image, universe }: ProductZoomProps) {
                         unoptimized
                       />
                     ) : (
-                      <ProductArt product={product} bare decorative variant="zoom" image={image} />
+                      <ProductArt product={product} bare decorative variant="zoom" image={image} locale={locale} />
                     )}
                   </span>
                 </button>
@@ -302,7 +349,7 @@ export function ProductZoom({ product, image, universe }: ProductZoomProps) {
                 <button
                   type="button"
                   className="product-zoom__nav"
-                  aria-label="Média suivant"
+                  aria-label={copy.nextMedia}
                   onClick={() => selectIndex(activeIndex + 1)}
                 >
                   ›
@@ -313,7 +360,7 @@ export function ProductZoom({ product, image, universe }: ProductZoomProps) {
               <div
                 className="product-zoom__thumbs product-zoom__thumbs--dialog"
                 role="group"
-                aria-label={`Choisir un média de ${product.name}`}
+                aria-label={copy.chooseMediaAria(product.name)}
               >
                 {gallery.map((item, index) => {
                   const thumbSrc = item.kind === "video" ? (item.poster ?? product.photo ?? item.src) : item.src;
@@ -323,7 +370,7 @@ export function ProductZoom({ product, image, universe }: ProductZoomProps) {
                       type="button"
                       className={index === activeIndex ? "product-zoom__thumb is-active" : "product-zoom__thumb"}
                       aria-pressed={index === activeIndex}
-                      aria-label={`${item.label} (${index + 1} sur ${gallery.length})`}
+                      aria-label={copy.thumbOf(item.label, index + 1, gallery.length)}
                       onClick={() => selectIndex(index)}
                     >
                       <Image
@@ -344,9 +391,7 @@ export function ProductZoom({ product, image, universe }: ProductZoomProps) {
               </div>
             ) : null}
             <p className="product-zoom__hint">
-              {isVideo
-                ? "Utilisez les flèches ← / → pour changer de média · Échap pour fermer"
-                : "Cliquez sur l’image pour zoomer ×2 · Échap pour fermer"}
+              {isVideo ? copy.hintVideo : copy.hintImage}
             </p>
           </>
         ) : null}

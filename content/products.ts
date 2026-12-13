@@ -2,19 +2,8 @@ export type Universe = "lol" | "valorant";
 export type ProductCategory = "sets" | "touches-uniques" | "tableaux";
 export type ArtKind = "set" | "keycap" | "spacebar" | "numpad" | "tableau";
 export type ArtMotif = "poro" | "hex" | "blade" | "spike" | "arrow" | "chevron";
-export type CollectionId =
-  | "ionia"
-  | "zaun"
-  | "demacia"
-  | "piltover"
-  | "freljord"
-  | "iles-obscures"
-  | "duellistes"
-  | "initiateurs"
-  | "controleurs"
-  | "sentinelles";
 
-export type ProductPhoto = {
+export type ProductMedia = {
   readonly kind?: "image" | "video";
   readonly src: string;
   readonly label: string;
@@ -24,13 +13,25 @@ export type ProductPhoto = {
   readonly poster?: string;
 };
 
+export type ProductPhoto = ProductMedia;
+
+export type ProductVariant = {
+  /** Identifiant stable de l'option (ex. "12-touches", "14-touches", "30-touches"). */
+  readonly id: string;
+  readonly label: string;
+  readonly keyCount?: number;
+  readonly priceCents: number;
+  readonly layout?: string;
+  readonly includes: readonly string[];
+  /** Médias propres à cette option (affichés en premier quand l'option est choisie). */
+  readonly media?: readonly ProductMedia[];
+};
+
 export type Product = {
   readonly slug: string;
   readonly name: string;
   readonly universe: Universe;
   readonly category: ProductCategory;
-  /** Région de Runeterra (League of Legends) ou rôle d'agent (Valorant). */
-  readonly collection: CollectionId;
   /** Champion (identifiant Data Dragon) ou agent Valorant qui inspire le produit, déclaré dans content/fan-art.json. */
   readonly figure: string;
   /** Carte Valorant servant de décor à la fiche. */
@@ -50,6 +51,10 @@ export type Product = {
   readonly photo?: string;
   /** Galerie complète du produit sur la fiche (vue principale + photos de détail). */
   readonly photos?: readonly ProductPhoto[];
+  /** Options disponibles (ex. Pack 12 touches, 14 touches, 30 touches) calquées sur Sanity. */
+  readonly variants?: readonly ProductVariant[];
+  /** Médias communs à toutes les options (ex. vidéo de présentation). */
+  readonly sharedMedia?: readonly ProductMedia[];
   /**
    * colors : [touches ou cadre, légendes, lueur du personnage].
    * mods : couleur des modificateurs d'un jeu. accent : Échap et Entrée prennent la lueur ("escape" : Échap seule).
@@ -72,18 +77,7 @@ export type UniverseInfo = {
   readonly route: string;
   readonly tagline: string;
   readonly blurb: string;
-  /** Nom d'une collection dans cet univers : région ou rôle. */
-  readonly collectionLabel: string;
   readonly figureLabel: string;
-};
-
-export type Collection = {
-  readonly id: CollectionId;
-  readonly universe: Universe;
-  readonly name: string;
-  readonly blurb: string;
-  /** Produit phare, ouvert depuis la carte de la collection. */
-  readonly flagship: string;
 };
 
 export const UNIVERSES: readonly UniverseInfo[] = [
@@ -92,8 +86,7 @@ export const UNIVERSES: readonly UniverseInfo[] = [
     name: "League of Legends",
     route: "/league-of-legends",
     tagline: "Des touches dignes de la Faille.",
-    blurb: "Six régions de Runeterra : jeux de touches, touches artisanales et tableaux inspirés des champions.",
-    collectionLabel: "Région",
+    blurb: "Jeux de touches inspirés des champions de League of Legends.",
     figureLabel: "Champion"
   },
   {
@@ -101,45 +94,30 @@ export const UNIVERSES: readonly UniverseInfo[] = [
     name: "Valorant",
     route: "/valorant",
     tagline: "Des touches taillées pour le clutch.",
-    blurb: "Duellistes, initiateurs, contrôleurs et sentinelles : des keycaps inspirées des agents.",
-    collectionLabel: "Rôle",
+    blurb: "Des keycaps inspirées des agents de Valorant.",
     figureLabel: "Agent"
   }
 ];
 
 export const CATEGORIES: readonly { id: ProductCategory; label: string; blurb: string }[] = [
-  { id: "sets", label: "Jeux de touches", blurb: "Un clavier complet habillé aux couleurs d’un personnage, en 129 touches ISO-FR." },
+  { id: "sets", label: "Jeux de touches", blurb: "Des packs de 12, 14 ou 30 touches illustrées aux couleurs d’un personnage, compatibles ISO-FR et ANSI." },
   { id: "touches-uniques", label: "Touches uniques", blurb: "Une seule touche pour une seule signature : Échap, Entrée ou barre d’espace." },
-  { id: "tableaux", label: "Tableaux", blurb: "Les champions de League of Legends au mur : toiles tendues et plaques métal." }
-];
-
-export const COLLECTIONS: readonly Collection[] = [
-  { id: "ionia", universe: "lol", name: "Ionia", blurb: "Magie, équilibre et lames d’acier.", flagship: "renarde-celeste" },
-  { id: "zaun", universe: "lol", name: "Zaun", blurb: "Chimie, néons et chaos organisé.", flagship: "chaos-neon" },
-  { id: "demacia", universe: "lol", name: "Demacia", blurb: "Lumière, honneur et bleu royal.", flagship: "lumiere-prismatique" },
-  { id: "piltover", universe: "lol", name: "Piltover", blurb: "Progrès, laiton et cristaux hextech.", flagship: "entree-hextech" },
-  { id: "freljord", universe: "lol", name: "Freljord", blurb: "Glace éternelle, légendes et poros.", flagship: "echap-poro" },
-  { id: "iles-obscures", universe: "lol", name: "Îles obscures", blurb: "Brume spectrale et âmes perdues.", flagship: "lanterne-spectrale" },
-  { id: "duellistes", universe: "valorant", name: "Duellistes", blurb: "Ouvrir le site et prendre les duels.", flagship: "set-vent-arriere" },
-  { id: "initiateurs", universe: "valorant", name: "Initiateurs", blurb: "Préparer le terrain, révéler l’adversaire.", flagship: "entree-recon" },
-  { id: "controleurs", universe: "valorant", name: "Contrôleurs", blurb: "Couper les lignes de vue, dicter le tempo.", flagship: "set-paranoia" },
-  { id: "sentinelles", universe: "valorant", name: "Sentinelles", blurb: "Tenir la position, protéger l’équipe.", flagship: "set-jade" }
 ];
 
 const MX = "Switches à tige MX (Cherry MX, Gateron, Kailh). Non compatible Topre / Alps.";
-const SET_INCLUDES = [
-  "129 touches ISO-FR (AZERTY)",
-  "Échap, 12 touches de fonction et rangée de chiffres",
-  "Entrée ISO, Maj, Ctrl, Alt, Alt Gr et barre d’espace",
-  "Flèches et pavé numérique",
-  "Sachet de rangement en tissu"
-];
-const CANVAS = "Toile coton 380 g/m² sur châssis en pin, 2 cm";
-const METAL = "Plaque d’aluminium 1 mm, impression haute définition";
-const CANVAS_HANGING = "Prêt à accrocher : crochets et chevilles fournis.";
-const METAL_HANGING = "Fixation magnétique adhésive, sans perçage.";
-const CANVAS_INCLUDES = ["1 toile tendue sur châssis", "2 crochets et chevilles", "1 certificat d’édition"];
-const METAL_INCLUDES = ["1 plaque métal", "1 support magnétique adhésif", "1 certificat d’édition"];
+
+function packIncludes(count: number, universe: Universe): readonly string[] {
+  return [
+    universe === "lol"
+      ? `${count} touches illustrées (sorts, invocateur, barre d’espace et touches signatures)`
+      : `${count} touches illustrées (capacités, armes, chibi et barre d’espace)`,
+    "Compatible claviers mécaniques ISO-FR (AZERTY) et ANSI (QWERTY)",
+    "1 extracteur de touches (keycap puller)",
+    "Sachet de protection en tissu",
+    "Clavier mécanique non inclus (keycaps seules)"
+  ];
+}
+
 
 export const PRODUCTS: readonly Product[] = [
   // League of Legends : jeux de touches
@@ -148,24 +126,71 @@ export const PRODUCTS: readonly Product[] = [
     name: "Set Kayn · Faucheur de l’ombre",
     universe: "lol",
     category: "sets",
-    collection: "ionia",
     figure: "Kayn",
-    tagline: "Blanc glacier, bleu nuit et touches illustrées aux couleurs de Kayn et Rhaast.",
+    tagline: "Blanc glacier, bleu nuit et touches illustrées aux couleurs de Kayn et Rhaast (packs 12, 14 ou 30 touches).",
     description: [
       "Le Set Kayn · Faucheur de l’ombre habille tout le clavier autour du disciple de l’Ordre de l’Ombre. Alphas blanc cassé, accents bleu ardoise marqués « KAYN » et « League of Legends », et touches illustrées pour ses sorts, ses sorts d’invocateur et la barre d’espace.",
       "Les légendes et visuels sont sublimés en PBT épais : les couleurs rouge darkin et bleu d’ombre restent nettes, même après des centaines de parties en jungle."
     ],
-    priceCents: 7900,
+    priceCents: 2900,
     badge: "Nouveau",
     material: "PBT sublimation (dye-sub), 1,5 mm",
     profile: "OEM",
-    layout: "ISO-FR / ANSI, 129 touches",
+    layout: "12 touches · ISO-FR / ANSI",
     compatibility: MX,
-    includes: SET_INCLUDES,
-    photo: "/products/faux-des-ombres.webp",
+    includes: packIncludes(12, "lol"),
+    photo: "/products/faux-des-ombres-12.webp",
     photos: [
-      { src: "/products/faux-des-ombres.webp", label: "Clavier complet", width: 1024, height: 768 },
-      { src: "/products/faux-des-ombres-details.webp", label: "Détail des 14 touches", width: 794, height: 794 },
+      { src: "/products/faux-des-ombres-12.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/faux-des-ombres-12-details.webp", label: "Détail des 12 touches", width: 794, height: 794 },
+      {
+        kind: "video",
+        src: "/products/faux-des-ombres.mp4",
+        poster: "/products/faux-des-ombres.webp",
+        label: "Vidéo du clavier (10 s)",
+        width: 1280,
+        height: 720
+      }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/faux-des-ombres-12.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/faux-des-ombres-12-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      },
+      {
+        id: "14-touches",
+        label: "Pack 14 touches",
+        keyCount: 14,
+        priceCents: 2900,
+        layout: "14 touches · ISO-FR / ANSI",
+        includes: packIncludes(14, "lol"),
+        media: [
+          { src: "/products/faux-des-ombres.webp", label: "Clavier complet (14 touches)", width: 1024, height: 768 },
+          { src: "/products/faux-des-ombres-details.webp", label: "Détail des 14 touches", width: 794, height: 794 }
+        ]
+      },
+      {
+        id: "30-touches",
+        label: "Pack 30 touches",
+        keyCount: 30,
+        priceCents: 4900,
+        layout: "30 touches · ISO-FR / ANSI",
+        includes: packIncludes(30, "lol"),
+        media: [
+          { src: "/products/faux-des-ombres-30.webp", label: "Clavier complet (30 touches)", width: 1024, height: 768 },
+          { src: "/products/faux-des-ombres-30-details.webp", label: "Détail des 30 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    sharedMedia: [
       {
         kind: "video",
         src: "/products/faux-des-ombres.mp4",
@@ -183,23 +208,22 @@ export const PRODUCTS: readonly Product[] = [
     name: "Set Veigar · Seigneur du mal",
     universe: "lol",
     category: "sets",
-    collection: "iles-obscures",
     figure: "Veigar",
     tagline: "Indigo profond, violet arcane et touches illustrées aux couleurs de Veigar.",
     description: [
       "Le Set Veigar · Seigneur du mal plonge le clavier dans la magie noire du plus redoutable des Yordles. Touches indigo et violet profond, modificateurs anthracite, Retour arrière doré « League of Legends » et touches illustrées pour ses sorts, ses sorts d’invocateur et la barre d’espace.",
       "Les légendes et visuels sont sublimés en PBT épais : les éclats violets et bleus arcanes restent nets, partie après partie, jusqu’au millième effet cumulé."
     ],
-    priceCents: 7900,
+    priceCents: 2900,
     badge: "Nouveau",
     material: "PBT sublimation (dye-sub), 1,5 mm",
     profile: "OEM",
-    layout: "ISO-FR / ANSI, 129 touches",
+    layout: "12 touches · ISO-FR / ANSI",
     compatibility: MX,
-    includes: SET_INCLUDES,
+    includes: packIncludes(12, "lol"),
     photo: "/products/seigneur-du-mal.webp",
     photos: [
-      { src: "/products/seigneur-du-mal.webp", label: "Clavier complet", width: 1024, height: 768 },
+      { src: "/products/seigneur-du-mal.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
       { src: "/products/seigneur-du-mal-details.webp", label: "Détail des 12 touches", width: 794, height: 794 },
       {
         kind: "video",
@@ -210,32 +234,92 @@ export const PRODUCTS: readonly Product[] = [
         height: 720
       }
     ],
-    art: { kind: "set", colors: ["#2B2A4A", "#9AC8FF", "#9B5CF6"], mods: "#6B3FA0", accent: true },
-    featured: true
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/seigneur-du-mal.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/seigneur-du-mal-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    sharedMedia: [
+      {
+        kind: "video",
+        src: "/products/seigneur-du-mal.mp4",
+        poster: "/products/seigneur-du-mal.webp",
+        label: "Vidéo du clavier (10 s)",
+        width: 1280,
+        height: 720
+      }
+    ],
+    art: { kind: "set", colors: ["#2B2A4A", "#9AC8FF", "#9B5CF6"], mods: "#6B3FA0", accent: true }
   },
   {
     slug: "renarde-celeste",
     name: "Set Ahri · Renarde céleste",
     universe: "lol",
     category: "sets",
-    collection: "ionia",
     figure: "Ahri",
-    tagline: "Ivoire crème, accents dorés et 14 touches illustrées aux couleurs d’Ahri.",
+    tagline: "Ivoire crème, accents dorés et packs 12, 14 ou 30 touches illustrées aux couleurs d’Ahri.",
     description: [
       "Le Set Ahri · Renarde céleste habille tout le clavier autour de la renarde à neuf queues d’Ionia. Châssis et alphas ivoire crème, touches « AHRI » et « League of Legends » en rouge corail, et 14 touches illustrées pour ses sorts, ses sorts d’invocateur et la barre d’espace.",
       "Les légendes et visuels sont sublimés en PBT épais : les éclats bleus de ses orbes et le rose de son charme restent nets partie après partie."
     ],
-    priceCents: 9900,
+    priceCents: 2900,
     badge: "Nouveau",
     material: "PBT double-shot, 1,5 mm",
     profile: "Cherry",
-    layout: "ISO-FR (AZERTY), 129 touches",
+    layout: "12 touches · ISO-FR / ANSI",
     compatibility: MX,
-    includes: SET_INCLUDES,
-    photo: "/products/renarde-celeste.webp",
+    includes: packIncludes(12, "lol"),
+    photo: "/products/renarde-celeste-12.webp",
     photos: [
-      { src: "/products/renarde-celeste.webp", label: "Clavier complet", width: 1024, height: 768 },
-      { src: "/products/renarde-celeste-details.webp", label: "Détail des 14 touches", width: 794, height: 782 }
+      { src: "/products/renarde-celeste-12.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/renarde-celeste-12-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/renarde-celeste-12.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/renarde-celeste-12-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      },
+      {
+        id: "14-touches",
+        label: "Pack 14 touches",
+        keyCount: 14,
+        priceCents: 2900,
+        layout: "14 touches · ISO-FR / ANSI",
+        includes: packIncludes(14, "lol"),
+        media: [
+          { src: "/products/renarde-celeste.webp", label: "Clavier complet (14 touches)", width: 1024, height: 768 },
+          { src: "/products/renarde-celeste-details.webp", label: "Détail des 14 touches", width: 794, height: 782 }
+        ]
+      },
+      {
+        id: "30-touches",
+        label: "Pack 30 touches",
+        keyCount: 30,
+        priceCents: 4900,
+        layout: "30 touches · ISO-FR / ANSI",
+        includes: packIncludes(30, "lol"),
+        media: [
+          { src: "/products/renarde-celeste-30.webp", label: "Clavier complet (30 touches)", width: 1024, height: 768 },
+          { src: "/products/renarde-celeste-30-details.webp", label: "Détail des 30 touches", width: 794, height: 794 }
+        ]
+      }
     ],
     art: { kind: "set", colors: ["#F4ECE6", "#6B3FA0", "#B565F0"], mods: "#E9BACB", accent: true },
     featured: true
@@ -245,289 +329,1474 @@ export const PRODUCTS: readonly Product[] = [
     name: "Set Jinx · Chaos néon",
     universe: "lol",
     category: "sets",
-    collection: "zaun",
     figure: "Jinx",
-    tagline: "Bleu nuit, rose néon et 12 touches illustrées aux couleurs de Jinx.",
+    tagline: "Bleu nuit, rose néon et packs 12, 14 ou 30 touches illustrées aux couleurs de Jinx.",
     description: [
       "Le Set Jinx · Chaos néon rend hommage à la gâchette folle de Zaun. Alphas bleu nuit, flèches et accents rose néon, Retour arrière bleu « League of Legends » et 12 touches illustrées pour ses sorts, ses portraits et sa barre d’espace dédiée.",
       "Les légendes et visuels sont sublimés en PBT épais : les contrastes bleu électrique et rose néon restent éclatants, même après des centaines de parties."
     ],
-    priceCents: 11900,
+    priceCents: 2900,
     badge: "Édition limitée",
     material: "ABS double-shot, 1,5 mm",
     profile: "SA",
-    layout: "ISO-FR (AZERTY), 129 touches",
+    layout: "12 touches · ISO-FR / ANSI",
     compatibility: MX,
-    includes: SET_INCLUDES,
+    includes: packIncludes(12, "lol"),
     photo: "/products/chaos-neon.webp",
     photos: [
-      { src: "/products/chaos-neon.webp", label: "Clavier complet", width: 1024, height: 768 },
+      { src: "/products/chaos-neon.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
       { src: "/products/chaos-neon-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/chaos-neon.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/chaos-neon-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      },
+      {
+        id: "14-touches",
+        label: "Pack 14 touches",
+        keyCount: 14,
+        priceCents: 2900,
+        layout: "14 touches · ISO-FR / ANSI",
+        includes: packIncludes(14, "lol"),
+        media: [
+          { src: "/products/chaos-neon-14.webp", label: "Clavier complet (14 touches)", width: 1024, height: 768 },
+          { src: "/products/chaos-neon-14-details.webp", label: "Détail des 14 touches", width: 794, height: 794 }
+        ]
+      },
+      {
+        id: "30-touches",
+        label: "Pack 30 touches",
+        keyCount: 30,
+        priceCents: 4900,
+        layout: "30 touches · ISO-FR / ANSI",
+        includes: packIncludes(30, "lol"),
+        media: [
+          { src: "/products/chaos-neon-30.webp", label: "Clavier complet (30 touches)", width: 1024, height: 768 },
+          { src: "/products/chaos-neon-30-details.webp", label: "Détail des 30 touches", width: 794, height: 794 }
+        ]
+      }
     ],
     art: { kind: "set", colors: ["#1D2B6E", "#F4F1FA", "#FF4FB4"], mods: "#2F86F0", accent: true },
     featured: true
   },
   {
-    slug: "vent-acier",
-    name: "Set Vent d’acier",
+    slug: "l-incorruptible",
+    name: "Set Zaahen · L’Incorruptible",
     universe: "lol",
     category: "sets",
-    collection: "ionia",
-    figure: "Yasuo",
-    tagline: "Bleu acier et blanc lame, avec un seul trait rouge.",
+    figure: "Zaahen",
+    tagline: "Rouge bordeaux, châssis anthracite, plaque dorée « ZAAHEN » et touches illustrées.",
     description: [
-      "Le Set Vent d’acier s’inspire de Yasuo, l’épéiste errant d’Ionia. Bleu acier pour les modificateurs, blanc cassé pour les alphas : un jeu sobre et tranchant.",
-      "Une seule touche rouge sombre, l’Échap, rappelle le ruban de son fourreau. Le profil OEM convient à la plupart des claviers du commerce."
-    ],
-    priceCents: 7900,
-    material: "PBT sublimation (dye-sub), 1,4 mm",
-    profile: "OEM",
-    layout: "ISO-FR (AZERTY), 129 touches",
-    compatibility: MX,
-    includes: SET_INCLUDES,
-    art: { kind: "set", colors: ["#DCE3EA", "#24364F", "#C23B47"], mods: "#4E6A8C", accent: "escape" }
-  },
-  {
-    slug: "lumiere-prismatique",
-    name: "Set Lumière prismatique",
-    universe: "lol",
-    category: "sets",
-    collection: "demacia",
-    figure: "Lux",
-    tagline: "Blanc, or et bleu ciel : la lumière de Demacia au bout des doigts.",
-    description: [
-      "Le Set Lumière prismatique s’inspire de Lux, la dame de lumière de Demacia. Les alphas blancs portent des légendes or, les modificateurs sont bleu ciel.",
-      "Le profil XDA est plat et uniforme : toutes les rangées ont la même hauteur, idéal pour réorganiser son clavier à volonté."
-    ],
-    priceCents: 8900,
-    material: "PBT sublimation (dye-sub), 1,4 mm",
-    profile: "XDA",
-    layout: "ISO-FR (AZERTY), 129 touches",
-    compatibility: MX,
-    includes: SET_INCLUDES,
-    art: { kind: "set", colors: ["#F6F4EE", "#9A7A2E", "#5FB8F2"], mods: "#A3D5F7" }
-  },
-  {
-    slug: "lanterne-spectrale",
-    name: "Set Lanterne spectrale",
-    universe: "lol",
-    category: "sets",
-    collection: "iles-obscures",
-    figure: "Thresh",
-    tagline: "Noir d’encre et vert spectral, pour jouer après minuit.",
-    description: [
-      "Le Set Lanterne spectrale s’inspire de Thresh, le geôlier des Îles obscures. Touches noires, légendes vert spectral, Échap et Entrée couleur de lanterne : dans une pièce sombre, le clavier semble éclairé de l’intérieur.",
-      "Le profil MT3, très creusé, donne un toucher marqué : les doigts retrouvent leur place sans regarder."
-    ],
-    priceCents: 10900,
-    material: "ABS double-shot, 1,5 mm",
-    profile: "MT3",
-    layout: "ISO-FR (AZERTY), 129 touches",
-    compatibility: MX,
-    includes: SET_INCLUDES,
-    art: { kind: "set", colors: ["#171D21", "#5CF2B4", "#2EE6A6"], mods: "#273138", accent: true }
-  },
-  {
-    slug: "pave-faille-temporelle",
-    name: "Pavé numérique Faille temporelle",
-    universe: "lol",
-    category: "sets",
-    collection: "zaun",
-    figure: "Ekko",
-    tagline: "Dix-sept touches turquoise pour remonter le temps… ou juste vos calculs.",
-    description: [
-      "Le pavé Faille temporelle s’inspire d’Ekko, le garçon qui brisa le temps. Turquoise et bleu nuit, il complète un clavier compact ou un pavé séparé.",
-      "Il comprend les chiffres, les opérateurs, une Entrée double hauteur et un zéro double largeur. Même matière et même profil que nos jeux Cherry."
-    ],
-    priceCents: 3400,
-    material: "PBT double-shot, 1,5 mm",
-    profile: "Cherry",
-    layout: "Pavé numérique, 17 touches",
-    compatibility: MX,
-    includes: ["17 touches de pavé numérique", "Entrée double hauteur et zéro double largeur"],
-    art: { kind: "numpad", colors: ["#173246", "#E8F6F3", "#2FE0C8"], accent: true }
-  },
-  // League of Legends : touches uniques
-  {
-    slug: "echap-poro",
-    name: "Échap « Poro »",
-    universe: "lol",
-    category: "touches-uniques",
-    collection: "freljord",
-    figure: "Braum",
-    tagline: "Un petit poro niché dans la résine, coulé à la main.",
-    description: [
-      "Chaque Échap « Poro » est coulée à la main : un petit poro blanc pris dans une résine bleu glacier. Les légères variations de teinte et les rares bulles sont normales, aucune touche n’est identique.",
-      "Un clin d’œil à Braum et aux poros du Freljord. Tirage limité, numéroté sous la touche."
-    ],
-    priceCents: 3900,
-    badge: "Édition limitée",
-    material: "Résine coulée à la main",
-    profile: "Cherry",
-    layout: "Touche 1U (Échap)",
-    compatibility: MX,
-    includes: ["1 touche Échap 1U", "Pochette de protection"],
-    art: { kind: "keycap", colors: ["#A8D8EE", "#F7FBFF", "#7FD3F7"], motif: "poro" },
-    featured: true
-  },
-  {
-    slug: "entree-hextech",
-    name: "Entrée ISO « Hextech »",
-    universe: "lol",
-    category: "touches-uniques",
-    collection: "piltover",
-    figure: "Jayce",
-    tagline: "Une Entrée en L à cœur de cristal bleu, cerclée de laiton.",
-    description: [
-      "L’Entrée ISO « Hextech » reprend la forme en L des claviers français. Un cristal bleu, moulé dans la résine, est entouré d’un cadre couleur laiton : un hommage au marteau de Jayce et aux ateliers de Piltover.",
-      "Elle se pose à la place de l’Entrée d’origine, sans modification du clavier."
-    ],
-    priceCents: 3600,
-    badge: "Nouveau",
-    material: "Résine coulée, insert couleur laiton",
-    profile: "OEM",
-    layout: "Entrée ISO-FR (AZERTY)",
-    compatibility: MX,
-    includes: ["1 touche Entrée ISO", "Pochette de protection"],
-    art: { kind: "keycap", colors: ["#26384F", "#C8AA6E", "#4FC3F7"], motif: "hex" }
-  },
-  {
-    slug: "espace-demacia",
-    name: "Barre d’espace « Demacia »",
-    universe: "lol",
-    category: "touches-uniques",
-    collection: "demacia",
-    figure: "Garen",
-    tagline: "Bleu royal et liseré or, large comme un bouclier.",
-    description: [
-      "La barre d’espace « Demacia » mesure 6,25U, le format le plus courant. Bleu royal, ornée d’un liseré or : une touche qui se tient droite, comme Garen.",
-      "Elle est en PBT double-shot : pas de brillance qui s’installe avec le temps."
+      "Le Set Zaahen · L’Incorruptible habille le clavier aux couleurs du guerrier darkin d’Ionia. Touches rouge bordeaux profond, modificateurs anthracite, badge doré « ZAAHEN », touche Entrée dorée « League of Legends » et sorts illustrés jusqu’à la barre d’espace.",
+      "Les légendes et visuels sont sublimés en PBT épais de 1,5 mm pour garder tout leur contraste partie après partie."
     ],
     priceCents: 2900,
-    material: "PBT double-shot, 1,5 mm",
-    profile: "Cherry",
-    layout: "Barre d’espace 6,25U",
-    compatibility: MX,
-    includes: ["1 barre d’espace 6,25U"],
-    art: { kind: "spacebar", colors: ["#23408E", "#E6C66E", "#E6C66E"] }
-  },
-  {
-    slug: "echap-ombre",
-    name: "Échap aluminium « Ombre »",
-    universe: "lol",
-    category: "touches-uniques",
-    collection: "ionia",
-    figure: "Zed",
-    tagline: "Usinée dans la masse, anodisée noir, un shuriken rouge en son centre.",
-    description: [
-      "L’Échap « Ombre » est usinée dans un bloc d’aluminium, puis anodisée noir mat. Un shuriken gravé et rempli de rouge rappelle Zed, le maître des ombres.",
-      "Nettement plus lourde qu’une touche en plastique, elle change aussi le son de la frappe. Le dessous reste brut, la tranche est chanfreinée."
-    ],
-    priceCents: 4500,
-    material: "Aluminium usiné, anodisé noir",
-    profile: "Cherry",
-    layout: "Touche 1U (Échap)",
-    compatibility: MX,
-    includes: ["1 touche Échap 1U en aluminium", "Pochette de protection"],
-    art: { kind: "keycap", colors: ["#1C1E25", "#E0303A", "#E0303A"], motif: "blade" }
-  },
-  // League of Legends : tableaux
-  {
-    slug: "tableau-renarde-neuf-queues",
-    name: "Tableau « La renarde à neuf queues »",
-    universe: "lol",
-    category: "tableaux",
-    collection: "ionia",
-    figure: "Ahri",
-    tagline: "Ahri et ses orbes bleus, sur une toile tendue de 90 × 53 cm.",
-    description: [
-      "Le tableau « La renarde à neuf queues » reproduit l’illustration d’Ahri, la renarde d’Ionia, sur une toile de coton tendue sur châssis. Les bleus de ses orbes et le rouge de sa tenue gardent toute leur profondeur.",
-      "Il arrive prêt à accrocher, avec ses crochets et ses chevilles."
-    ],
-    priceCents: 8900,
     badge: "Nouveau",
-    material: CANVAS,
-    layout: "90 × 53 cm, paysage",
-    compatibility: CANVAS_HANGING,
-    includes: CANVAS_INCLUDES,
-    art: { kind: "tableau", colors: ["#1B1E24", "#C8AA6E", "#B565F0"], label: "Toile 90 × 53 cm" },
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/l-incorruptible.webp",
+    photos: [
+      { src: "/products/l-incorruptible.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/l-incorruptible-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/l-incorruptible.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/l-incorruptible-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#2B2E36", "#E5C67E", "#D93644"], mods: "#9C7B3E", accent: true }
+  },
+  {
+    slug: "lame-wuju",
+    name: "Set Maître Yi · Lame Wuju",
+    universe: "lol",
+    category: "sets",
+    figure: "MasterYi",
+    tagline: "Blanc glacier, châssis noir mat et touches émeraude du style Wuju (packs 12, 14 ou 30 touches).",
+    description: [
+      "Le Set Maître Yi · Lame Wuju associe des alphas blanc pur à un châssis noir mat, avec Retour arrière « League of Legends », logo LoL et touches illustrées pour ses compétences, Châtiment, Saut éclair, Rappel et la barre d’espace.",
+      "Le profil OEM en PBT sublimé offre une frappe rapide et nette, taillée pour la jungle."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/lame-wuju-12.webp",
+    photos: [
+      { src: "/products/lame-wuju-12.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/lame-wuju-12-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/lame-wuju-12.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/lame-wuju-12-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      },
+      {
+        id: "14-touches",
+        label: "Pack 14 touches",
+        keyCount: 14,
+        priceCents: 2900,
+        layout: "14 touches · ISO-FR / ANSI",
+        includes: packIncludes(14, "lol"),
+        media: [
+          { src: "/products/lame-wuju.webp", label: "Clavier complet (14 touches)", width: 1024, height: 768 },
+          { src: "/products/lame-wuju-details.webp", label: "Détail des 14 touches", width: 794, height: 794 }
+        ]
+      },
+      {
+        id: "30-touches",
+        label: "Pack 30 touches",
+        keyCount: 30,
+        priceCents: 4900,
+        layout: "30 touches · ISO-FR / ANSI",
+        includes: packIncludes(30, "lol"),
+        media: [
+          { src: "/products/lame-wuju-30.webp", label: "Clavier complet (30 touches)", width: 1024, height: 768 },
+          { src: "/products/lame-wuju-30-details.webp", label: "Détail des 30 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#1D2A22", "#E6D28C", "#3FE68B"], mods: "#5A522B", accent: true }
+  },
+  {
+    slug: "roi-dechu",
+    name: "Set Viego · Roi déchu",
+    universe: "lol",
+    category: "sets",
+    figure: "Viego",
+    tagline: "Blanc pur, châssis noir mat, touche « VIEGO » et sorts de la Ruine (packs 12, 14 ou 30 touches).",
+    description: [
+      "Le Set Viego · Roi déchu associe des alphas blanc pur à un châssis noir mat, avec touche Entrée « VIEGO » vert spectral, Retour arrière « League of Legends », logo LoL et touches illustrées pour ses sorts de la Ruine, Châtiment, Saut éclair, Rappel et sa barre d’espace dédiée.",
+      "Sublimé en PBT de 1,5 mm sur profil OEM, il garde ses contrastes turquoise nets partie après partie."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/roi-dechu-12.webp",
+    photos: [
+      { src: "/products/roi-dechu-12.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/roi-dechu-12-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/roi-dechu-12.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/roi-dechu-12-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      },
+      {
+        id: "14-touches",
+        label: "Pack 14 touches",
+        keyCount: 14,
+        priceCents: 2900,
+        layout: "14 touches · ISO-FR / ANSI",
+        includes: packIncludes(14, "lol"),
+        media: [
+          { src: "/products/roi-dechu.webp", label: "Clavier complet (14 touches)", width: 1024, height: 768 },
+          { src: "/products/roi-dechu-details.webp", label: "Détail des 14 touches", width: 794, height: 794 }
+        ]
+      },
+      {
+        id: "30-touches",
+        label: "Pack 30 touches",
+        keyCount: 30,
+        priceCents: 4900,
+        layout: "30 touches · ISO-FR / ANSI",
+        includes: packIncludes(30, "lol"),
+        media: [
+          { src: "/products/roi-dechu-30.webp", label: "Clavier complet (30 touches)", width: 1024, height: 768 },
+          { src: "/products/roi-dechu-30-details.webp", label: "Détail des 30 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#141B1E", "#7CF5DC", "#2FE6C4"], mods: "#24353A", accent: true }
+  },
+  {
+    slug: "main-de-noxus",
+    name: "Set Darius · Main de Noxus",
+    universe: "lol",
+    category: "sets",
+    figure: "Darius",
+    tagline: "Blanc glacier, châssis noir mat, touche « DARIUS » et hache noxienne (packs 12 ou 14 touches).",
+    description: [
+      "Le Set Darius · Main de Noxus associe des alphas blanc pur à un châssis noir mat, avec touche Entrée « DARIUS », Retour arrière « League of Legends », logo LoL et touches illustrées pour ses sorts, Fantôme, Saut éclair, Rappel et sa barre d’espace dédiée.",
+      "Sublimé en PBT de 1,5 mm sur profil OEM, il offre une frappe sèche et solide partie après partie."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/main-de-noxus-12.webp",
+    photos: [
+      { src: "/products/main-de-noxus-12.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/main-de-noxus-12-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/main-de-noxus-12.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/main-de-noxus-12-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      },
+      {
+        id: "14-touches",
+        label: "Pack 14 touches",
+        keyCount: 14,
+        priceCents: 2900,
+        layout: "14 touches · ISO-FR / ANSI",
+        includes: packIncludes(14, "lol"),
+        media: [
+          { src: "/products/main-de-noxus.webp", label: "Clavier complet (14 touches)", width: 1024, height: 768 },
+          { src: "/products/main-de-noxus-details.webp", label: "Détail des 14 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#23252A", "#E3C794", "#C92A35"], mods: "#3A282B", accent: true }
+  },
+  {
+    slug: "ombre-rebelle",
+    name: "Set Akali · Assassin rebelle",
+    universe: "lol",
+    category: "sets",
+    figure: "Akali",
+    tagline: "Lavande pastel, blanc pur, touche « AKALI » et sorts vert émeraude (packs 12, 14 ou 30 touches).",
+    description: [
+      "Le Set Akali · Assassin rebelle marie un châssis lavande pastel et des alphas blancs aux touches illustrées de l’assassin d’Ionia : ses sorts vert émeraude, Embrasement, Saut éclair, Rappel, « AKALI », « League of Legends » et sa barre d’espace.",
+      "Sublimé en PBT de 1,5 mm sur profil OEM, il garde une excellente tenue sous les doigts."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/ombre-rebelle-12.webp",
+    photos: [
+      { src: "/products/ombre-rebelle-12.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/ombre-rebelle-12-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/ombre-rebelle-12.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/ombre-rebelle-12-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      },
+      {
+        id: "14-touches",
+        label: "Pack 14 touches",
+        keyCount: 14,
+        priceCents: 2900,
+        layout: "14 touches · ISO-FR / ANSI",
+        includes: packIncludes(14, "lol"),
+        media: [
+          { src: "/products/ombre-rebelle.webp", label: "Clavier complet (14 touches)", width: 1024, height: 768 },
+          { src: "/products/ombre-rebelle-details.webp", label: "Détail des 14 touches", width: 794, height: 794 }
+        ]
+      },
+      {
+        id: "30-touches",
+        label: "Pack 30 touches",
+        keyCount: 30,
+        priceCents: 4900,
+        layout: "30 touches · ISO-FR / ANSI",
+        includes: packIncludes(30, "lol"),
+        media: [
+          { src: "/products/ombre-rebelle-30.webp", label: "Clavier complet (30 touches)", width: 1024, height: 768 },
+          { src: "/products/ombre-rebelle-30-details.webp", label: "Détail des 30 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#182422", "#D8EDE4", "#2EC99E"], mods: "#263B36", accent: true }
+  },
+  {
+    slug: "bouffon-demoniaque",
+    name: "Set Shaco · Bouffon démoniaque",
+    universe: "lol",
+    category: "sets",
+    figure: "Shaco",
+    tagline: "Blanc pur, châssis obsidienne et packs 12 ou 14 touches illustrées aux couleurs de Shaco.",
+    description: [
+      "Le Set Shaco · Bouffon démoniaque habille tout le clavier autour du démon farceur. Alphas blanc pur, châssis noir obsidienne, touche Retour arrière « League of Legends », logo LoL et 14 touches illustrées pour ses sorts, Embrasement, Châtiment, Rappel et sa barre d’espace dédiée.",
+      "Sublimé en PBT épais de 1,5 mm sur profil OEM, il garde ses contrastes cramoisis et violets nets, partie après partie."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/bouffon-demoniaque-12.webp",
+    photos: [
+      { src: "/products/bouffon-demoniaque-12.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/bouffon-demoniaque-12-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/bouffon-demoniaque-12.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/bouffon-demoniaque-12-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      },
+      {
+        id: "14-touches",
+        label: "Pack 14 touches",
+        keyCount: 14,
+        priceCents: 2900,
+        layout: "14 touches · ISO-FR / ANSI",
+        includes: packIncludes(14, "lol"),
+        media: [
+          { src: "/products/bouffon-demoniaque.webp", label: "Clavier complet (14 touches)", width: 1024, height: 768 },
+          { src: "/products/bouffon-demoniaque-details.webp", label: "Détail des 14 touches", width: 794, height: 786 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#1B1721", "#F0E6EA", "#C92A48"], mods: "#342038", accent: true }
+  },
+  {
+    slug: "meute-aux-cent-crocs",
+    name: "Set Naafiri · Meute aux cent crocs",
+    universe: "lol",
+    category: "sets",
+    figure: "Naafiri",
+    tagline: "Blanc cassé, châssis sombre et 12 touches illustrées aux couleurs de Naafiri.",
+    description: [
+      "Le Set Naafiri · Meute aux cent crocs habille le clavier autour de la darkin de Shurima. Alphas blanc cassé, châssis brun-noir profond, touche Retour arrière dorée « League of Legends » et 12 touches illustrées pour ses sorts darkin cramoisis, Châtiment, Saut éclair, ses touches de meute et sa barre d’espace.",
+      "Sublimé en PBT épais de 1,5 mm sur profil OEM, il conserve des couleurs vives et nettes sous les doigts, partie après partie."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/meute-aux-cent-crocs.webp",
+    photos: [
+      { src: "/products/meute-aux-cent-crocs.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/meute-aux-cent-crocs-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/meute-aux-cent-crocs.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/meute-aux-cent-crocs-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#1C1417", "#F2E9E4", "#D92B3E"], mods: "#3A1C22", accent: true }
+  },
+  {
+    slug: "hors-la-loi",
+    name: "Set Graves · Hors-la-loi",
+    universe: "lol",
+    category: "sets",
+    figure: "Graves",
+    tagline: "Ivoire, châssis bronze anthracite, touche « GRAVES » et packs 12 ou 14 touches illustrées.",
+    description: [
+      "Le Set Graves · Hors-la-loi associe des alphas ivoire à un châssis bronze anthracite autour du mercenaire de Bilgewater. Touche Entrée « GRAVES », Retour arrière « League of Legends », logo LoL et 14 touches illustrées pour ses sorts, Châtiment, Saut éclair, Rappel et sa barre d’espace dédiée.",
+      "Sublimé en PBT épais de 1,5 mm sur profil OEM, il résiste aux longues sessions et garde des légendes nettes."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/hors-la-loi-12.webp",
+    photos: [
+      { src: "/products/hors-la-loi-12.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/hors-la-loi-12-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/hors-la-loi-12.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/hors-la-loi-12-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      },
+      {
+        id: "14-touches",
+        label: "Pack 14 touches",
+        keyCount: 14,
+        priceCents: 2900,
+        layout: "14 touches · ISO-FR / ANSI",
+        includes: packIncludes(14, "lol"),
+        media: [
+          { src: "/products/hors-la-loi.webp", label: "Clavier complet (14 touches)", width: 1024, height: 768 },
+          { src: "/products/hors-la-loi-details.webp", label: "Détail des 14 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#282422", "#EFE6D8", "#D97A2B"], mods: "#4A3628", accent: true }
+  },
+  {
+    slug: "foi-inebranlable",
+    name: "Set Yunara · Foi inébranlable",
+    universe: "lol",
+    category: "sets",
+    figure: "Yunara",
+    tagline: "Bleu nuit, blanc nacré et touches inspirées des orbes Aion Er’na de Yunara.",
+    description: [
+      "Le Set Yunara · Foi inébranlable met à l’honneur la gardienne du Kinkou avec son illustration dédiée. Des alphas blanc nacré sur une base bleu nuit et or bronze.",
+      "Pack de 12 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/foi-inebranlable.webp",
+    photos: [
+      { src: "/products/foi-inebranlable.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/foi-inebranlable-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/foi-inebranlable.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/foi-inebranlable-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#1D234A", "#F2F0FB", "#4EC9FF"], mods: "#6E52C4", accent: true }
+  },
+  {
+    slug: "sorciere-des-mondes",
+    name: "Set Aurora · Sorcière des mondes",
+    universe: "lol",
+    category: "sets",
+    figure: "Aurora",
+    tagline: "Bleu polaire, lilas spirituel et 12 touches dédiées à Aurora.",
+    description: [
+      "Le Set Aurora · Sorcière des mondes associe le bleu nuit de Freljord aux reflets cyan et lavande de l’entre-mondes autour d’Aurora.",
+      "Pack de 12 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/sorciere-des-mondes.webp",
+    photos: [
+      { src: "/products/sorciere-des-mondes.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/sorciere-des-mondes-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/sorciere-des-mondes.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/sorciere-des-mondes-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#1C2538", "#F2ECE6", "#5EE2FF"], mods: "#D46B38", accent: true }
+  },
+  {
+    slug: "faim-insatiable",
+    name: "Set Briar · Faim insatiable",
+    universe: "lol",
+    category: "sets",
+    figure: "Briar",
+    tagline: "Obsidienne, rose argenté et cramoisi sanglant aux couleurs de Briar (packs 12, 14 ou 30 touches).",
+    description: [
+      "Le Set Briar · Faim insatiable décline les teintes noxiennes charbon et rouge sang de Briar sur un jeu contrasté.",
+      "Disponible en packs 12, 14 ou 30 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/faim-insatiable.webp",
+    photos: [
+      { src: "/products/faim-insatiable.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/faim-insatiable-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/faim-insatiable.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/faim-insatiable-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      },
+      {
+        id: "14-touches",
+        label: "Pack 14 touches",
+        keyCount: 14,
+        priceCents: 2900,
+        layout: "14 touches · ISO-FR / ANSI",
+        includes: packIncludes(14, "lol"),
+        media: [
+          { src: "/products/faim-insatiable-14.webp", label: "Clavier complet (14 touches)", width: 1024, height: 768 },
+          { src: "/products/faim-insatiable-14-details.webp", label: "Détail des 14 touches", width: 794, height: 794 }
+        ]
+      },
+      {
+        id: "30-touches",
+        label: "Pack 30 touches",
+        keyCount: 30,
+        priceCents: 4900,
+        layout: "30 touches · ISO-FR / ANSI",
+        includes: packIncludes(30, "lol"),
+        media: [
+          { src: "/products/faim-insatiable-30.webp", label: "Clavier complet (30 touches)", width: 1024, height: 768 },
+          { src: "/products/faim-insatiable-30-details.webp", label: "Détail des 30 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#241820", "#F4EAEF", "#E62E5C"], mods: "#4A222E", accent: true }
+  },
+  {
+    slug: "dame-de-lumiere",
+    name: "Set Lux · Dame de lumière",
+    universe: "lol",
+    category: "sets",
+    figure: "Lux",
+    tagline: "Blanc prismatique, or demacien et bleu céleste aux couleurs de Lux (packs 12, 14 ou 30 touches).",
+    description: [
+      "Le Set Lux · Dame de lumière habille le clavier dans l’acier argenté, le bleu royal et l’or solaire de Demacia autour de Lux.",
+      "Disponible en packs 12, 14 ou 30 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/dame-de-lumiere.webp",
+    photos: [
+      { src: "/products/dame-de-lumiere.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/dame-de-lumiere-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/dame-de-lumiere.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/dame-de-lumiere-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      },
+      {
+        id: "14-touches",
+        label: "Pack 14 touches",
+        keyCount: 14,
+        priceCents: 2900,
+        layout: "14 touches · ISO-FR / ANSI",
+        includes: packIncludes(14, "lol"),
+        media: [
+          { src: "/products/dame-de-lumiere-14.webp", label: "Clavier complet (14 touches)", width: 1024, height: 768 },
+          { src: "/products/dame-de-lumiere-14-details.webp", label: "Détail des 14 touches", width: 794, height: 794 }
+        ]
+      },
+      {
+        id: "30-touches",
+        label: "Pack 30 touches",
+        keyCount: 30,
+        priceCents: 4900,
+        layout: "30 touches · ISO-FR / ANSI",
+        includes: packIncludes(30, "lol"),
+        media: [
+          { src: "/products/dame-de-lumiere-30.webp", label: "Clavier complet (30 touches)", width: 1024, height: 768 },
+          { src: "/products/dame-de-lumiere-30-details.webp", label: "Détail des 30 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#F4F2EC", "#1F3B6D", "#F2C85B"], mods: "#3C62A6", accent: true },
     featured: true
   },
   {
-    slug: "tableau-chaos-zaun",
-    name: "Tableau « Chaos à Zaun »",
+    slug: "garde-aux-chaines",
+    name: "Set Thresh · Garde aux chaînes",
     universe: "lol",
-    category: "tableaux",
-    collection: "zaun",
-    figure: "Jinx",
-    tagline: "Jinx sur plaque métal 60 × 35 cm : couleurs éclatantes, aucun clou nécessaire.",
-    description: [
-      "Le tableau « Chaos à Zaun » imprime l’illustration de Jinx sur une plaque d’aluminium. Le métal fait ressortir le bleu de ses tresses et le rose de ses explosions.",
-      "La fixation magnétique se colle au mur sans perçage, et la plaque se change en un geste."
-    ],
-    priceCents: 6900,
-    material: METAL,
-    layout: "60 × 35 cm, paysage",
-    compatibility: METAL_HANGING,
-    includes: METAL_INCLUDES,
-    art: { kind: "tableau", colors: ["#A9B0B8", "#C8AA6E", "#FF4FB4"], label: "Plaque métal 60 × 35 cm" }
-  },
-  {
-    slug: "tableau-geolier",
-    name: "Tableau « Le geôlier »",
-    universe: "lol",
-    category: "tableaux",
-    collection: "iles-obscures",
+    category: "sets",
     figure: "Thresh",
-    tagline: "Thresh et sa lanterne, sur une grande toile de 90 × 53 cm.",
+    tagline: "Noir d’abîme et vert spectral des Îles obscures autour de Thresh (packs 12, 14 ou 30 touches).",
     description: [
-      "Le tableau « Le geôlier » reproduit l’illustration de Thresh, le gardien des Îles obscures, sur une toile de coton tendue sur châssis. Les verts spectraux restent lumineux, même dans une pièce sombre.",
-      "Il arrive prêt à accrocher, avec ses crochets et ses chevilles."
+      "Le Set Thresh · Garde aux chaînes reprend la lueur émeraude de sa lanterne et le fer sombre de ses chaînes autour de Thresh.",
+      "Disponible en packs 12, 14 ou 30 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
     ],
-    priceCents: 8900,
-    material: CANVAS,
-    layout: "90 × 53 cm, paysage",
-    compatibility: CANVAS_HANGING,
-    includes: CANVAS_INCLUDES,
-    art: { kind: "tableau", colors: ["#1B1E24", "#C8AA6E", "#2EE6A6"], label: "Toile 90 × 53 cm" }
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/garde-aux-chaines.webp",
+    photos: [
+      { src: "/products/garde-aux-chaines.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/garde-aux-chaines-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/garde-aux-chaines.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/garde-aux-chaines-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      },
+      {
+        id: "14-touches",
+        label: "Pack 14 touches",
+        keyCount: 14,
+        priceCents: 2900,
+        layout: "14 touches · ISO-FR / ANSI",
+        includes: packIncludes(14, "lol"),
+        media: [
+          { src: "/products/garde-aux-chaines-14.webp", label: "Clavier complet (14 touches)", width: 1024, height: 768 },
+          { src: "/products/garde-aux-chaines-14-details.webp", label: "Détail des 14 touches", width: 794, height: 794 }
+        ]
+      },
+      {
+        id: "30-touches",
+        label: "Pack 30 touches",
+        keyCount: 30,
+        priceCents: 4900,
+        layout: "30 touches · ISO-FR / ANSI",
+        includes: packIncludes(30, "lol"),
+        media: [
+          { src: "/products/garde-aux-chaines-30.webp", label: "Clavier complet (30 touches)", width: 1024, height: 768 },
+          { src: "/products/garde-aux-chaines-30-details.webp", label: "Détail des 30 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#141D20", "#DDF7EE", "#28E6A5"], mods: "#23353A", accent: true },
+    featured: true
   },
   {
-    slug: "tableau-dame-lumiere",
-    name: "Tableau « La dame de lumière »",
+    slug: "disgracie",
+    name: "Set Yasuo · Disgracié",
     universe: "lol",
-    category: "tableaux",
-    collection: "demacia",
-    figure: "Lux",
-    tagline: "Lux sur une toile de 60 × 35 cm, pour un coin bureau lumineux.",
-    description: [
-      "Le tableau « La dame de lumière » reproduit l’illustration de Lux, la mage de Demacia, sur une toile de coton tendue sur châssis.",
-      "Son format de 60 × 35 cm trouve sa place au-dessus d’un bureau, juste derrière l’écran."
-    ],
-    priceCents: 5900,
-    material: CANVAS,
-    layout: "60 × 35 cm, paysage",
-    compatibility: CANVAS_HANGING,
-    includes: CANVAS_INCLUDES,
-    art: { kind: "tableau", colors: ["#1B1E24", "#C8AA6E", "#5FB8F2"], label: "Toile 60 × 35 cm" }
-  },
-  {
-    slug: "tableau-epeiste-errant",
-    name: "Tableau « L’épéiste errant »",
-    universe: "lol",
-    category: "tableaux",
-    collection: "ionia",
+    category: "sets",
     figure: "Yasuo",
-    tagline: "Yasuo sur plaque métal 60 × 35 cm, le vent en plus.",
+    tagline: "Indigo ionien, acier brossé et vent pâle aux couleurs de Yasuo (packs 12 ou 14 touches).",
     description: [
-      "Le tableau « L’épéiste errant » imprime l’illustration de Yasuo sur une plaque d’aluminium. Le métal donne de l’éclat à l’acier de sa lame.",
-      "La fixation magnétique se colle au mur sans perçage."
+      "Le Set Yasuo · Disgracié associe l’indigo profond, l’acier de son spalière et un accent rouge ruban autour du sabreur errant Yasuo.",
+      "Disponible en packs 12 ou 14 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
     ],
-    priceCents: 6900,
-    material: METAL,
-    layout: "60 × 35 cm, paysage",
-    compatibility: METAL_HANGING,
-    includes: METAL_INCLUDES,
-    art: { kind: "tableau", colors: ["#A9B0B8", "#C8AA6E", "#C23B47"], label: "Plaque métal 60 × 35 cm" }
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/disgracie.webp",
+    photos: [
+      { src: "/products/disgracie.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/disgracie-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/disgracie.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/disgracie-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      },
+      {
+        id: "14-touches",
+        label: "Pack 14 touches",
+        keyCount: 14,
+        priceCents: 2900,
+        layout: "14 touches · ISO-FR / ANSI",
+        includes: packIncludes(14, "lol"),
+        media: [
+          { src: "/products/disgracie-14.webp", label: "Clavier complet (14 touches)", width: 1024, height: 768 },
+          { src: "/products/disgracie-14-details.webp", label: "Détail des 14 touches", width: 794, height: 786 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#1D2B42", "#ECEFF4", "#70C5FF"], mods: "#4B698C", accent: true }
+  },
+  {
+    slug: "maitre-des-ombres",
+    name: "Set Zed · Maître des ombres",
+    universe: "lol",
+    category: "sets",
+    figure: "Zed",
+    tagline: "Acier sombre, rouge shinobi et ombre d’encre aux couleurs de Zed (packs 12, 14 ou 30 touches).",
+    description: [
+      "Le Set Zed · Maître des ombres mêle gris métal et écarlate sombre à l’image de l’Ordre de l’Ombre autour de Zed.",
+      "Disponible en packs 12, 14 ou 30 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/maitre-des-ombres.webp",
+    photos: [
+      { src: "/products/maitre-des-ombres.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/maitre-des-ombres-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/maitre-des-ombres.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/maitre-des-ombres-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      },
+      {
+        id: "14-touches",
+        label: "Pack 14 touches",
+        keyCount: 14,
+        priceCents: 2900,
+        layout: "14 touches · ISO-FR / ANSI",
+        includes: packIncludes(14, "lol"),
+        media: [
+          { src: "/products/maitre-des-ombres-14.webp", label: "Clavier complet (14 touches)", width: 1024, height: 768 },
+          { src: "/products/maitre-des-ombres-14-details.webp", label: "Détail des 14 touches", width: 794, height: 783 }
+        ]
+      },
+      {
+        id: "30-touches",
+        label: "Pack 30 touches",
+        keyCount: 30,
+        priceCents: 4900,
+        layout: "30 touches · ISO-FR / ANSI",
+        includes: packIncludes(30, "lol"),
+        media: [
+          { src: "/products/maitre-des-ombres-30.webp", label: "Clavier complet (30 touches)", width: 1024, height: 768 },
+          { src: "/products/maitre-des-ombres-30-details.webp", label: "Détail des 30 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#1A1D24", "#E6E8EE", "#E63946"], mods: "#3A2229", accent: true }
+  },
+  {
+    slug: "moine-aveugle",
+    name: "Set Lee Sin · Moine aveugle",
+    universe: "lol",
+    category: "sets",
+    figure: "LeeSin",
+    tagline: "Charbon martial, bandeau rouge et souffle doré du dragon autour de Lee Sin (packs 12 ou 14 touches).",
+    description: [
+      "Le Set Lee Sin · Moine aveugle associe un châssis sombre, les bandages cramoisis et l’aura dorée de Lee Sin.",
+      "Disponible en packs 12 ou 14 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/moine-aveugle.webp",
+    photos: [
+      { src: "/products/moine-aveugle.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/moine-aveugle-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/moine-aveugle.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/moine-aveugle-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      },
+      {
+        id: "14-touches",
+        label: "Pack 14 touches",
+        keyCount: 14,
+        priceCents: 2900,
+        layout: "14 touches · ISO-FR / ANSI",
+        includes: packIncludes(14, "lol"),
+        media: [
+          { src: "/products/moine-aveugle-14.webp", label: "Clavier complet (14 touches)", width: 1024, height: 768 },
+          { src: "/products/moine-aveugle-14-details.webp", label: "Détail des 14 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#1C2026", "#F5EDE0", "#F2A93B"], mods: "#8C222D", accent: true }
+  },
+  {
+    slug: "lame-sinistre",
+    name: "Set Katarina · Lame sinistre",
+    universe: "lol",
+    category: "sets",
+    figure: "Katarina",
+    tagline: "Cuir noir, acier tranchant et cramoisi noxien aux couleurs de Katarina (packs 12, 14 ou 30 touches).",
+    description: [
+      "Le Set Katarina · Lame sinistre oppose un noir cuir profond au rouge cramoisi des dagues de Katarina.",
+      "Disponible en packs 12, 14 ou 30 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/lame-sinistre.webp",
+    photos: [
+      { src: "/products/lame-sinistre.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/lame-sinistre-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/lame-sinistre.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/lame-sinistre-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      },
+      {
+        id: "14-touches",
+        label: "Pack 14 touches",
+        keyCount: 14,
+        priceCents: 2900,
+        layout: "14 touches · ISO-FR / ANSI",
+        includes: packIncludes(14, "lol"),
+        media: [
+          { src: "/products/lame-sinistre-14.webp", label: "Clavier complet (14 touches)", width: 1024, height: 768 },
+          { src: "/products/lame-sinistre-14-details.webp", label: "Détail des 14 touches", width: 794, height: 794 }
+        ]
+      },
+      {
+        id: "30-touches",
+        label: "Pack 30 touches",
+        keyCount: 30,
+        priceCents: 4900,
+        layout: "30 touches · ISO-FR / ANSI",
+        includes: packIncludes(30, "lol"),
+        media: [
+          { src: "/products/lame-sinistre-30.webp", label: "Clavier complet (30 touches)", width: 1024, height: 768 },
+          { src: "/products/lame-sinistre-30-details.webp", label: "Détail des 30 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#1B191E", "#F4ECEE", "#D92638"], mods: "#402026", accent: true }
+  },
+  {
+    slug: "explorateur-prodige",
+    name: "Set Ezreal · Explorateur prodige",
+    universe: "lol",
+    category: "sets",
+    figure: "Ezreal",
+    tagline: "Bleu arcanique, cuir pilote et gantelet doré autour d’Ezreal.",
+    description: [
+      "Le Set Ezreal · Explorateur prodige associe le bleu nuit piltoverien aux éclairs cyan et or shurimien d’Ezreal.",
+      "Pack de 12 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/explorateur-prodige.webp",
+    photos: [
+      { src: "/products/explorateur-prodige.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/explorateur-prodige-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/explorateur-prodige.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/explorateur-prodige-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#1B263B", "#F2ECE0", "#45C4FF"], mods: "#9C7B38", accent: true }
+  },
+  {
+    slug: "epee-des-darkin",
+    name: "Set Aatrox · Épée des Darkin",
+    universe: "lol",
+    category: "sets",
+    figure: "Aatrox",
+    tagline: "Acier obsidienne, cramoisi Darkin et accents ardents autour d’Aatrox (packs 12, 14 ou 30 touches).",
+    description: [
+      "Le Set Aatrox · Épée des Darkin habille le clavier dans les teintes charbon et rouge sang de l’ancien Transfiguré Aatrox.",
+      "Disponible en packs 12, 14 ou 30 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/epee-des-darkin.webp",
+    photos: [
+      { src: "/products/epee-des-darkin.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/epee-des-darkin-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/epee-des-darkin.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/epee-des-darkin-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      },
+      {
+        id: "14-touches",
+        label: "Pack 14 touches",
+        keyCount: 14,
+        priceCents: 2900,
+        layout: "14 touches · ISO-FR / ANSI",
+        includes: packIncludes(14, "lol"),
+        media: [
+          { src: "/products/epee-des-darkin-14.webp", label: "Clavier complet (14 touches)", width: 1024, height: 768 },
+          { src: "/products/epee-des-darkin-14-details.webp", label: "Détail des 14 touches", width: 794, height: 794 }
+        ]
+      },
+      {
+        id: "30-touches",
+        label: "Pack 30 touches",
+        keyCount: 30,
+        priceCents: 4900,
+        layout: "30 touches · ISO-FR / ANSI",
+        includes: packIncludes(30, "lol"),
+        media: [
+          { src: "/products/epee-des-darkin-30.webp", label: "Clavier complet (30 touches)", width: 1024, height: 768 },
+          { src: "/products/epee-des-darkin-30-details.webp", label: "Détail des 30 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#1A171C", "#F2E9E9", "#D92638"], mods: "#4A1C24", accent: true },
+    featured: true
+  },
+  {
+    slug: "sentinelle-rebelle",
+    name: "Set Akshan · Sentinelle rebelle",
+    universe: "lol",
+    category: "sets",
+    figure: "Akshan",
+    tagline: "Blanc de Shurima, or relique et turquoise de l’Absolveur d’Akshan.",
+    description: [
+      "Le Set Akshan · Sentinelle rebelle marie blanc ivoire, dorure shurimienne et turquoise autour de la sentinelle rebelle Akshan.",
+      "Pack de 14 touches compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "14 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(14, "lol"),
+    variants: [
+      {
+        id: "14-touches",
+        label: "Pack 14 touches",
+        keyCount: 14,
+        priceCents: 2900,
+        layout: "14 touches · ISO-FR / ANSI",
+        includes: packIncludes(14, "lol")
+      }
+    ],
+    art: { kind: "set", colors: ["#F4EFE6", "#1E2E3B", "#2EE0D6"], mods: "#C89B3C", accent: true }
+  },
+  {
+    slug: "minotaure",
+    name: "Set Alistar · Minotaure",
+    universe: "lol",
+    category: "sets",
+    figure: "Alistar",
+    tagline: "Prune royale, fer forgé et anneau d’or aux couleurs d’Alistar.",
+    description: [
+      "Le Set Alistar · Minotaure reprend le violet profond, le fer des chaînes brisées et la dorure d’Alistar.",
+      "Pack de 12 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/minotaure.webp",
+    photos: [
+      { src: "/products/minotaure.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/minotaure-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/minotaure.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/minotaure-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#2B223D", "#F2ECE6", "#D9A441"], mods: "#4C376E", accent: true }
+  },
+  {
+    slug: "matriarche-de-guerre",
+    name: "Set Ambessa · Matriarche de guerre",
+    universe: "lol",
+    category: "sets",
+    figure: "Ambessa",
+    tagline: "Acier sombre, fourrure émeraude et cramoisi noxien d’Ambessa.",
+    description: [
+      "Le Set Ambessa · Matriarche de guerre associe l’acier noxien, le vert forêt et le rouge de guerre autour d’Ambessa.",
+      "Pack de 12 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/matriarche-de-guerre.webp",
+    photos: [
+      { src: "/products/matriarche-de-guerre.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/matriarche-de-guerre-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/matriarche-de-guerre.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/matriarche-de-guerre-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#212428", "#F0F2F5", "#C92A38"], mods: "#1D4A42", accent: true }
+  },
+  {
+    slug: "momie-melancolique",
+    name: "Set Amumu · Momie mélancolique",
+    universe: "lol",
+    category: "sets",
+    figure: "Amumu",
+    tagline: "Bandages sauge, sable de Shurima et larmes cyan autour d’Amumu.",
+    description: [
+      "Le Set Amumu · Momie mélancolique associe vert sauge, toile patinée et lueur maudite turquoise autour d’Amumu.",
+      "Pack de 12 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/momie-melancolique.webp",
+    photos: [
+      { src: "/products/momie-melancolique.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/momie-melancolique-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/momie-melancolique.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/momie-melancolique-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#283D37", "#EDF5EF", "#4CE3FF"], mods: "#4C6E63", accent: true }
+  },
+  {
+    slug: "cryophenix",
+    name: "Set Anivia · Cryophénix",
+    universe: "lol",
+    category: "sets",
+    figure: "Anivia",
+    tagline: "Glace cristalline de Freljord, blanc givre et bleu azur d’Anivia.",
+    description: [
+      "Le Set Anivia · Cryophénix habille le clavier dans le cristal pur et les reflets glacés des ailes d’Anivia.",
+      "Pack de 12 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/cryophenix.webp",
+    photos: [
+      { src: "/products/cryophenix.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/cryophenix-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/cryophenix.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/cryophenix-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#E6F4FC", "#1B3B5A", "#5CE1FF"], mods: "#5DA9E9", accent: true }
+  },
+  {
+    slug: "enfant-des-tenebres",
+    name: "Set Annie · Enfant des ténèbres",
+    universe: "lol",
+    category: "sets",
+    figure: "Annie",
+    tagline: "Rose magenta, bordeaux sombre et flammes de Tibbers autour d’Annie.",
+    description: [
+      "Le Set Annie · Enfant des ténèbres mêle marine sombre, bordeaux et braises dorées autour d’Annie et de Tibbers.",
+      "Pack de 12 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/enfant-des-tenebres.webp",
+    photos: [
+      { src: "/products/enfant-des-tenebres.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/enfant-des-tenebres-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/enfant-des-tenebres.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/enfant-des-tenebres-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#2B1B2E", "#F7EAEF", "#FF8C24"], mods: "#9C2D56", accent: true }
+  },
+  {
+    slug: "arme-des-lunaris",
+    name: "Set Aphelios · Arme des Lunaris",
+    universe: "lol",
+    category: "sets",
+    figure: "Aphelios",
+    tagline: "Indigo nocturne, turquoise lunaire et éclat céleste d’Aphelios (packs 12, 14 ou 30 touches).",
+    description: [
+      "Le Set Aphelios · Arme des Lunaris reprend la palette nocturne indigo, violette et lune nacrée d’Aphelios.",
+      "Disponible en packs 12, 14 ou 30 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/arme-des-lunaris.webp",
+    photos: [
+      { src: "/products/arme-des-lunaris.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/arme-des-lunaris-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/arme-des-lunaris.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/arme-des-lunaris-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      },
+      {
+        id: "14-touches",
+        label: "Pack 14 touches",
+        keyCount: 14,
+        priceCents: 2900,
+        layout: "14 touches · ISO-FR / ANSI",
+        includes: packIncludes(14, "lol"),
+        media: [
+          { src: "/products/arme-des-lunaris-14.webp", label: "Clavier complet (14 touches)", width: 1024, height: 768 },
+          { src: "/products/arme-des-lunaris-14-details.webp", label: "Détail des 14 touches", width: 794, height: 794 }
+        ]
+      },
+      {
+        id: "30-touches",
+        label: "Pack 30 touches",
+        keyCount: 30,
+        priceCents: 4900,
+        layout: "30 touches · ISO-FR / ANSI",
+        includes: packIncludes(30, "lol"),
+        media: [
+          { src: "/products/arme-des-lunaris-30.webp", label: "Clavier complet (30 touches)", width: 1024, height: 768 },
+          { src: "/products/arme-des-lunaris-30-details.webp", label: "Détail des 30 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#1B1F36", "#EDEAF8", "#74EBD5"], mods: "#4E387E", accent: true }
+  },
+  {
+    slug: "archere-de-givre",
+    name: "Set Ashe · Archère de givre",
+    universe: "lol",
+    category: "sets",
+    figure: "Ashe",
+    tagline: "Bleu royal avarosien, or glacé et Arc de glace pure autour d’Ashe (packs 12, 14 ou 30 touches).",
+    description: [
+      "Le Set Ashe · Archère de givre associe un bleu nuit royal, l’or de Freljord et l’éclat glacé de l’arc d’Ashe.",
+      "Disponible en packs 12, 14 ou 30 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/archere-de-givre.webp",
+    photos: [
+      { src: "/products/archere-de-givre.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/archere-de-givre-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/archere-de-givre.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/archere-de-givre-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      },
+      {
+        id: "14-touches",
+        label: "Pack 14 touches",
+        keyCount: 14,
+        priceCents: 2900,
+        layout: "14 touches · ISO-FR / ANSI",
+        includes: packIncludes(14, "lol"),
+        media: [
+          { src: "/products/archere-de-givre-14.webp", label: "Clavier complet (14 touches)", width: 1024, height: 768 },
+          { src: "/products/archere-de-givre-14-details.webp", label: "Détail des 14 touches", width: 794, height: 794 }
+        ]
+      },
+      {
+        id: "30-touches",
+        label: "Pack 30 touches",
+        keyCount: 30,
+        priceCents: 4900,
+        layout: "30 touches · ISO-FR / ANSI",
+        includes: packIncludes(30, "lol"),
+        media: [
+          { src: "/products/archere-de-givre-30.webp", label: "Clavier complet (30 touches)", width: 1024, height: 768 },
+          { src: "/products/archere-de-givre-30-details.webp", label: "Détail des 30 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#1A2742", "#F2F6FA", "#6CE5FF"], mods: "#35538C", accent: true }
+  },
+  {
+    slug: "forgeur-d-etoiles",
+    name: "Set Aurelion Sol · Forgeur d’étoiles",
+    universe: "lol",
+    category: "sets",
+    figure: "AurelionSol",
+    tagline: "Nuit stellaire, or céleste et cœur d’étoile naissante d’Aurelion Sol.",
+    description: [
+      "Le Set Aurelion Sol · Forgeur d’étoiles plonge le clavier dans les nébuleuses bleu nuit, l’or de la couronne et les étoiles d’Aurelion Sol.",
+      "Pack de 12 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/forgeur-d-etoiles.webp",
+    photos: [
+      { src: "/products/forgeur-d-etoiles.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/forgeur-d-etoiles-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/forgeur-d-etoiles.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/forgeur-d-etoiles-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#101836", "#F4EEFA", "#FFB74D"], mods: "#2A4694", accent: true }
   },
   // Valorant : jeux de touches
   {
@@ -535,25 +1804,60 @@ export const PRODUCTS: readonly Product[] = [
     name: "Set Jett · Vent arrière",
     universe: "valorant",
     category: "sets",
-    collection: "duellistes",
     figure: "Jett",
     scene: "Breeze",
-    tagline: "Blanc nuage, turquoise éclatant et 14 touches illustrées aux couleurs de Jett.",
+    tagline: "Blanc nuage, turquoise éclatant et packs 14 ou 30 touches illustrées aux couleurs de Jett.",
     description: [
-      "Le Set Jett · Vent arrière habille le clavier autour de la duelliste la plus rapide de Valorant. Alphas blanc nuage, accents turquoise marqués « VALORANT » et « WATCH THIS », et 14 touches illustrées avec ses capacités, ses armes, son chibi et sa barre d’espace dédiée.",
+      "Le Set Jett · Vent arrière habille le clavier autour de la duelliste la plus rapide de Valorant. Alphas blanc nuage, accents turquoise marqués « VALORANT » et « WATCH THIS », et déclinaisons 14 ou 30 touches illustrées avec ses capacités, ses armes, son chibi, la fresque colonne gauche et sa barre d’espace dédiée.",
       "Les légendes et visuels sont sublimés en PBT épais : le blanc et le cyan glacier restent nets, manche après manche, jusqu’au clutch."
     ],
-    priceCents: 9900,
+    priceCents: 2900,
     badge: "Nouveau",
     material: "PBT double-shot, 1,5 mm",
     profile: "Cherry",
-    layout: "ISO-FR (AZERTY), 129 touches",
+    layout: "14 touches · ISO-FR / ANSI",
     compatibility: MX,
-    includes: SET_INCLUDES,
+    includes: packIncludes(14, "valorant"),
     photo: "/products/set-vent-arriere.webp",
     photos: [
       { src: "/products/set-vent-arriere.webp", label: "Clavier complet", width: 1024, height: 768 },
       { src: "/products/set-vent-arriere-details.webp", label: "Détail des 14 touches", width: 794, height: 792 },
+      {
+        kind: "video",
+        src: "/products/set-vent-arriere.mp4",
+        poster: "/products/set-vent-arriere.webp",
+        label: "Vidéo du clavier (10 s)",
+        width: 1280,
+        height: 720
+      }
+    ],
+    variants: [
+      {
+        id: "14-touches",
+        label: "Pack 14 touches",
+        keyCount: 14,
+        priceCents: 2900,
+        layout: "14 touches · ISO-FR / ANSI",
+        includes: packIncludes(14, "valorant"),
+        media: [
+          { src: "/products/set-vent-arriere.webp", label: "Clavier complet", width: 1024, height: 768 },
+          { src: "/products/set-vent-arriere-details.webp", label: "Détail des 14 touches", width: 794, height: 792 }
+        ]
+      },
+      {
+        id: "30-touches",
+        label: "Pack 30 touches",
+        keyCount: 30,
+        priceCents: 4900,
+        layout: "30 touches · ISO-FR / ANSI",
+        includes: packIncludes(30, "valorant"),
+        media: [
+          { src: "/products/set-vent-arriere-30.webp", label: "Clavier complet (30 touches)", width: 1024, height: 768 },
+          { src: "/products/set-vent-arriere-30-details.webp", label: "Détail des 30 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    sharedMedia: [
       {
         kind: "video",
         src: "/products/set-vent-arriere.mp4",
@@ -571,180 +1875,1297 @@ export const PRODUCTS: readonly Product[] = [
     name: "Set Reyna · Impératrice",
     universe: "valorant",
     category: "sets",
-    collection: "duellistes",
     figure: "Reyna",
     scene: "Split",
-    tagline: "Blanc pur, magenta profond et 14 touches illustrées aux couleurs de Reyna.",
+    tagline: "Blanc pur, magenta profond et packs 14 ou 30 touches illustrées aux couleurs de Reyna.",
     description: [
       "Le Set Reyna · Impératrice habille le clavier autour de la duelliste mexicaine de Valorant. Alphas blanc pur, accents magenta marqués « VALORANT », « REYNA » et « THE HUNT BEGINS », et 14 touches illustrées avec ses capacités, ses armes, son chibi et sa barre d’espace dédiée.",
       "Les légendes et visuels sont sublimés en PBT épais : les teintes prune et rose orchidée restent nettes, duel après duel."
     ],
-    priceCents: 11900,
+    priceCents: 2900,
     badge: "Édition limitée",
     material: "ABS double-shot, 1,5 mm",
     profile: "SA",
-    layout: "ISO-FR (AZERTY), 129 touches",
+    layout: "14 touches · ISO-FR / ANSI",
     compatibility: MX,
-    includes: SET_INCLUDES,
+    includes: packIncludes(14, "valorant"),
     photo: "/products/set-imperatrice.webp",
     photos: [
       { src: "/products/set-imperatrice.webp", label: "Clavier complet", width: 1024, height: 768 },
       { src: "/products/set-imperatrice-details.webp", label: "Détail des 14 touches", width: 794, height: 445 }
     ],
+    variants: [
+      {
+        id: "14-touches",
+        label: "Pack 14 touches",
+        keyCount: 14,
+        priceCents: 2900,
+        layout: "14 touches · ISO-FR / ANSI",
+        includes: packIncludes(14, "valorant"),
+        media: [
+          { src: "/products/set-imperatrice.webp", label: "Clavier complet", width: 1024, height: 768 },
+          { src: "/products/set-imperatrice-details.webp", label: "Détail des 14 touches", width: 794, height: 445 }
+        ]
+      },
+      {
+        id: "30-touches",
+        label: "Pack 30 touches",
+        keyCount: 30,
+        priceCents: 4900,
+        layout: "30 touches · ISO-FR / ANSI",
+        includes: packIncludes(30, "valorant"),
+        media: [
+          { src: "/products/set-imperatrice-30.webp", label: "Clavier complet (30 touches)", width: 1024, height: 768 },
+          { src: "/products/set-imperatrice-30-details.webp", label: "Détail des 30 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
     art: { kind: "set", colors: ["#2A1638", "#F3B8F0", "#E04FD6"], mods: "#4A2160", accent: true },
     featured: true
   },
   {
-    slug: "set-mains-brulantes",
-    name: "Set Mains brûlantes",
+    slug: "set-division-cosmique",
+    name: "Set Astra · Division cosmique",
     universe: "valorant",
     category: "sets",
-    collection: "duellistes",
-    figure: "Phoenix",
-    scene: "Bind",
-    tagline: "Orange braise et noir de suie : de quoi faire chauffer le clavier.",
-    description: [
-      "Le Set Mains brûlantes s’inspire de Phoenix, le duelliste londonien qui manie le feu. Alphas noir de suie, modificateurs anthracite, légendes orange braise.",
-      "Échap et Entrée flamboient en orange. Le profil OEM convient à la plupart des claviers du commerce."
-    ],
-    priceCents: 8900,
-    material: "PBT double-shot, 1,5 mm",
-    profile: "OEM",
-    layout: "ISO-FR (AZERTY), 129 touches",
-    compatibility: MX,
-    includes: SET_INCLUDES,
-    art: { kind: "set", colors: ["#1E1C1B", "#FF8A3D", "#FF7A2F"], mods: "#3A3532", accent: true }
-  },
-  {
-    slug: "set-jade",
-    name: "Set Jade",
-    universe: "valorant",
-    category: "sets",
-    collection: "sentinelles",
-    figure: "Sage",
-    scene: "Haven",
-    tagline: "Jade et blanc porcelaine, pour une frappe apaisée.",
-    description: [
-      "Le Set Jade s’inspire de Sage, la sentinelle chinoise qui soigne et protège. Alphas blanc porcelaine, modificateurs jade, légendes vert profond.",
-      "Échap et Entrée brillent d’un jade lumineux. Le profil XDA, plat et uniforme, permet de réorganiser son clavier sans perdre ses repères."
-    ],
-    priceCents: 9500,
-    material: "PBT sublimation (dye-sub), 1,4 mm",
-    profile: "XDA",
-    layout: "ISO-FR (AZERTY), 129 touches",
-    compatibility: MX,
-    includes: SET_INCLUDES,
-    art: { kind: "set", colors: ["#F1F4EF", "#1F5148", "#3FD9B0"], mods: "#A7D8C6", accent: true }
-  },
-  {
-    slug: "set-paranoia",
-    name: "Set Paranoïa",
-    universe: "valorant",
-    category: "sets",
-    collection: "controleurs",
-    figure: "Omen",
-    scene: "Abyss",
-    tagline: "Indigo et violet d’ombre : le clavier qui sème le doute.",
-    description: [
-      "Le Set Paranoïa s’inspire d’Omen, le contrôleur qui se déplace dans l’ombre. Alphas indigo, modificateurs noir bleuté, légendes lavande.",
-      "Le profil MT3, très creusé, donne un toucher marqué pour jouer à l’aveugle."
-    ],
-    priceCents: 10900,
-    material: "ABS double-shot, 1,5 mm",
-    profile: "MT3",
-    layout: "ISO-FR (AZERTY), 129 touches",
-    compatibility: MX,
-    includes: SET_INCLUDES,
-    art: { kind: "set", colors: ["#1B1838", "#B9A8FF", "#7B5CFF"], mods: "#111024", accent: true },
-    featured: true
-  },
-  {
-    slug: "set-venin",
-    name: "Set Venin",
-    universe: "valorant",
-    category: "sets",
-    collection: "controleurs",
-    figure: "Viper",
+    figure: "Astra",
     scene: "Lotus",
-    tagline: "Noir mat et vert toxique, à manier avec précaution.",
+    tagline: "Violet cosmique, alphas blanc pur et packs 14 ou 30 touches illustrées aux couleurs d’Astra.",
     description: [
-      "Le Set Venin s’inspire de Viper, la chimiste américaine qui empoisonne le terrain. Alphas noir mat, modificateurs vert sombre, légendes vert toxique.",
-      "Échap et Entrée virent au vert acide. Le profil Cherry, bas et régulier, reste discret au quotidien."
-    ],
-    priceCents: 8900,
-    material: "PBT double-shot, 1,5 mm",
-    profile: "Cherry",
-    layout: "ISO-FR (AZERTY), 129 touches",
-    compatibility: MX,
-    includes: SET_INCLUDES,
-    art: { kind: "set", colors: ["#151A16", "#6BFF8E", "#3EE86F"], mods: "#1F3A2A", accent: true }
-  },
-  // Valorant : touches uniques
-  {
-    slug: "echap-spike",
-    name: "Échap « Spike »",
-    universe: "valorant",
-    category: "touches-uniques",
-    collection: "duellistes",
-    figure: "Raze",
-    scene: "Fracture",
-    tagline: "Le Spike en résine, cœur rouge allumé, coulé à la main.",
-    description: [
-      "L’Échap « Spike » reproduit la bombe de Valorant dans une résine coulée à la main, avec un cœur rouge qui semble prêt à exploser. Un clin d’œil à Raze, la duelliste brésilienne qui adore les explosions.",
-      "Chaque pièce est unique : les petites variations de teinte sont normales. Tirage limité, numéroté sous la touche."
-    ],
-    priceCents: 3900,
-    badge: "Édition limitée",
-    material: "Résine coulée à la main",
-    profile: "Cherry",
-    layout: "Touche 1U (Échap)",
-    compatibility: MX,
-    includes: ["1 touche Échap 1U", "Pochette de protection"],
-    art: { kind: "keycap", colors: ["#2A2F36", "#ECE8E1", "#FF4655"], motif: "spike" },
-    featured: true
-  },
-  {
-    slug: "entree-recon",
-    name: "Entrée ISO « Recon »",
-    universe: "valorant",
-    category: "touches-uniques",
-    collection: "initiateurs",
-    figure: "Sova",
-    scene: "Icebox",
-    tagline: "Une flèche de reconnaissance gravée dans une Entrée bleu arctique.",
-    description: [
-      "L’Entrée ISO « Recon » reprend la forme en L des claviers français. Une flèche de reconnaissance et son onde sonar, inspirées de Sova, l’initiateur russe, sont gravées puis remplies de bleu.",
-      "Elle se pose à la place de l’Entrée d’origine, sans modification du clavier."
-    ],
-    priceCents: 3600,
-    badge: "Nouveau",
-    material: "Résine coulée, gravure remplie à la main",
-    profile: "OEM",
-    layout: "Entrée ISO-FR (AZERTY)",
-    compatibility: MX,
-    includes: ["1 touche Entrée ISO", "Pochette de protection"],
-    art: { kind: "keycap", colors: ["#22344F", "#ECE8E1", "#5CC8FF"], motif: "arrow" }
-  },
-  {
-    slug: "espace-protocole",
-    name: "Barre d’espace « Protocole »",
-    universe: "valorant",
-    category: "touches-uniques",
-    collection: "controleurs",
-    figure: "Brimstone",
-    scene: "Ascent",
-    tagline: "Rouge protocole et chevrons blancs, pour mener l’équipe.",
-    description: [
-      "La barre d’espace « Protocole » mesure 6,25U. Rouge vif, marquée de chevrons blancs, elle rappelle les insignes de Brimstone, le chef du protocole Valorant.",
-      "Elle est en PBT double-shot : pas de brillance qui s’installe avec le temps."
+      "Le Set Astra · Division cosmique habille le clavier autour de la contrôleuse ghanéenne de Valorant. Alphas blanc pur, châssis et accents violet cosmique marqués « VALORANT », « KILL AM! » et « ASTRA », et déclinaisons 14 ou 30 touches illustrées avec ses capacités astrales, son bloc ZQSD lavande, la fresque colonne gauche et sa barre d’espace dédiée.",
+      "Sublimé en PBT épais de 1,5 mm sur profil OEM, il garde ses contrastes violets et dorés nets, manche après manche."
     ],
     priceCents: 2900,
-    material: "PBT double-shot, 1,5 mm",
-    profile: "Cherry",
-    layout: "Barre d’espace 6,25U",
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "14 touches · ISO-FR / ANSI",
     compatibility: MX,
-    includes: ["1 barre d’espace 6,25U"],
-    art: { kind: "spacebar", colors: ["#D83A48", "#ECE8E1", "#FF4655"], motif: "chevron" }
+    includes: packIncludes(14, "valorant"),
+    photo: "/products/set-division-cosmique.webp",
+    photos: [
+      { src: "/products/set-division-cosmique.webp", label: "Clavier complet", width: 1024, height: 768 },
+      { src: "/products/set-division-cosmique-details.webp", label: "Détail des 14 touches", width: 794, height: 792 }
+    ],
+    variants: [
+      {
+        id: "14-touches",
+        label: "Pack 14 touches",
+        keyCount: 14,
+        priceCents: 2900,
+        layout: "14 touches · ISO-FR / ANSI",
+        includes: packIncludes(14, "valorant"),
+        media: [
+          { src: "/products/set-division-cosmique.webp", label: "Clavier complet", width: 1024, height: 768 },
+          { src: "/products/set-division-cosmique-details.webp", label: "Détail des 14 touches", width: 794, height: 792 }
+        ]
+      },
+      {
+        id: "30-touches",
+        label: "Pack 30 touches",
+        keyCount: 30,
+        priceCents: 4900,
+        layout: "30 touches · ISO-FR / ANSI",
+        includes: packIncludes(30, "valorant"),
+        media: [
+          { src: "/products/set-division-cosmique-30.webp", label: "Clavier complet (30 touches)", width: 1024, height: 768 },
+          { src: "/products/set-division-cosmique-30-details.webp", label: "Détail des 30 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#694DB8", "#F4F0FA", "#F2A93B"], mods: "#4C358E", accent: true }
+  },
+  {
+    slug: "set-ligne-de-faille",
+    name: "Set Breach · Ligne de faille",
+    universe: "valorant",
+    category: "sets",
+    figure: "Breach",
+    scene: "Fracture",
+    tagline: "Anthracite expresso, orange sismique et 14 touches illustrées aux couleurs de Breach.",
+    description: [
+      "Le Set Breach · Ligne de faille habille le clavier autour de l’initiateur bionique suédois de Valorant. Alphas blanc pur, châssis et accents brun anthracite marqués « VALORANT », « POPPED! » et « BREACH », et 14 touches illustrées avec ses capacités sismiques, ses armes, son portrait et sa barre d’espace.",
+      "Sublimé en PBT épais de 1,5 mm sur profil OEM, il garde ses marquages orange brûlé bien lisibles même sous les flashes."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "14 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(14, "valorant"),
+    photo: "/products/set-ligne-de-faille.webp",
+    photos: [
+      { src: "/products/set-ligne-de-faille.webp", label: "Clavier complet", width: 1024, height: 768 },
+      { src: "/products/set-ligne-de-faille-details.webp", label: "Détail des 14 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "14-touches",
+        label: "Pack 14 touches",
+        keyCount: 14,
+        priceCents: 2900,
+        layout: "14 touches · ISO-FR / ANSI",
+        includes: packIncludes(14, "valorant"),
+        media: [
+          { src: "/products/set-ligne-de-faille.webp", label: "Clavier complet", width: 1024, height: 768 },
+          { src: "/products/set-ligne-de-faille-details.webp", label: "Détail des 14 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#3A322E", "#F5ECE4", "#E87A24"], mods: "#26201D", accent: true }
+  },
+  {
+    slug: "set-frappe-orbitale",
+    name: "Set Brimstone · Frappe orbitale",
+    universe: "valorant",
+    category: "sets",
+    figure: "Brimstone",
+    scene: "Bind",
+    tagline: "Noir tactique, ambre orbital et packs 14 ou 30 touches illustrées aux couleurs de Brimstone.",
+    description: [
+      "Le Set Brimstone · Frappe orbitale met le commandant de Valorant aux commandes du clavier. Alphas blanc pur, châssis et accents noir mat marqués « VALORANT », « DEEP FRIED! » et « BS1 », et 14 touches illustrées avec ses fumigènes, ses armes, son portrait et sa barre d’espace.",
+      "Sublimé en PBT épais de 1,5 mm sur profil OEM, il résiste à toutes les exécutions de site."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "14 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(14, "valorant"),
+    photo: "/products/set-frappe-orbitale.webp",
+    photos: [
+      { src: "/products/set-frappe-orbitale.webp", label: "Clavier complet", width: 1024, height: 768 },
+      { src: "/products/set-frappe-orbitale-details.webp", label: "Détail des 14 touches", width: 794, height: 791 }
+    ],
+    variants: [
+      {
+        id: "14-touches",
+        label: "Pack 14 touches",
+        keyCount: 14,
+        priceCents: 2900,
+        layout: "14 touches · ISO-FR / ANSI",
+        includes: packIncludes(14, "valorant"),
+        media: [
+          { src: "/products/set-frappe-orbitale.webp", label: "Clavier complet", width: 1024, height: 768 },
+          { src: "/products/set-frappe-orbitale-details.webp", label: "Détail des 14 touches", width: 794, height: 791 }
+        ]
+      },
+      {
+        id: "30-touches",
+        label: "Pack 30 touches",
+        keyCount: 30,
+        priceCents: 4900,
+        layout: "30 touches · ISO-FR / ANSI",
+        includes: packIncludes(30, "valorant"),
+        media: [
+          { src: "/products/set-frappe-orbitale-30.webp", label: "Clavier complet (30 touches)", width: 1024, height: 768 },
+          { src: "/products/set-frappe-orbitale-30-details.webp", label: "Détail des 30 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#161515", "#F3EDE6", "#F08C2E"], mods: "#242220", accent: true }
+  },
+  {
+    slug: "set-tour-de-force",
+    name: "Set Chamber · Tour de force",
+    universe: "valorant",
+    category: "sets",
+    figure: "Chamber",
+    scene: "Ascent",
+    tagline: "Bronze taupe, or champagne et packs 14 ou 30 touches illustrées aux couleurs de Chamber.",
+    description: [
+      "Le Set Chamber · Tour de force habille le clavier à l’image de la sentinelle française de Valorant. Alphas blanc pur, châssis et accents bronze taupe marqués « VALORANT », « I LOVE THIS GUN » et « CHAMBER », et 14 touches illustrées avec ses armes dorées, son chibi et sa barre d’espace.",
+      "Sublimé en PBT épais de 1,5 mm sur profil OEM, il associe précision d’orfèvre et contraste doré durable."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "14 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(14, "valorant"),
+    photo: "/products/set-tour-de-force.webp",
+    photos: [
+      { src: "/products/set-tour-de-force.webp", label: "Clavier complet", width: 1024, height: 768 },
+      { src: "/products/set-tour-de-force-details.webp", label: "Détail des 14 touches", width: 791, height: 794 }
+    ],
+    variants: [
+      {
+        id: "14-touches",
+        label: "Pack 14 touches",
+        keyCount: 14,
+        priceCents: 2900,
+        layout: "14 touches · ISO-FR / ANSI",
+        includes: packIncludes(14, "valorant"),
+        media: [
+          { src: "/products/set-tour-de-force.webp", label: "Clavier complet", width: 1024, height: 768 },
+          { src: "/products/set-tour-de-force-details.webp", label: "Détail des 14 touches", width: 791, height: 794 }
+        ]
+      },
+      {
+        id: "30-touches",
+        label: "Pack 30 touches",
+        keyCount: 30,
+        priceCents: 4900,
+        layout: "30 touches · ISO-FR / ANSI",
+        includes: packIncludes(30, "valorant"),
+        media: [
+          { src: "/products/set-tour-de-force-30.webp", label: "Clavier complet (30 touches)", width: 1024, height: 768 },
+          { src: "/products/set-tour-de-force-30-details.webp", label: "Détail des 30 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#4D4232", "#F4EFE6", "#D9B468"], mods: "#362E22", accent: true }
+  },
+  {
+    slug: "set-papillon-immortel",
+    name: "Set Clove · Papillon immortel",
+    universe: "valorant",
+    category: "sets",
+    figure: "Clove",
+    scene: "Haven",
+    tagline: "Prune royal, lilas et packs 14 ou 30 touches illustrées aux couleurs de Clove.",
+    description: [
+      "Le Set Clove · Papillon immortel habille le clavier autour de l’immortelle écossaise de Valorant. Alphas blanc pur, châssis prune royal, touches violet orchidée marquées « VALORANT », « CLOVE » et « LIKE I NEVER LEFT », et 14 touches illustrées avec ses capacités papillon et son portrait.",
+      "Sublimé en PBT épais de 1,5 mm sur profil OEM, il conserve ses reflets lavande et magenta partie après partie."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "14 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(14, "valorant"),
+    photo: "/products/set-papillon-immortel.webp",
+    photos: [
+      { src: "/products/set-papillon-immortel.webp", label: "Clavier complet", width: 1024, height: 768 },
+      { src: "/products/set-papillon-immortel-details.webp", label: "Détail des 14 touches", width: 791, height: 794 }
+    ],
+    variants: [
+      {
+        id: "14-touches",
+        label: "Pack 14 touches",
+        keyCount: 14,
+        priceCents: 2900,
+        layout: "14 touches · ISO-FR / ANSI",
+        includes: packIncludes(14, "valorant"),
+        media: [
+          { src: "/products/set-papillon-immortel.webp", label: "Clavier complet", width: 1024, height: 768 },
+          { src: "/products/set-papillon-immortel-details.webp", label: "Détail des 14 touches", width: 791, height: 794 }
+        ]
+      },
+      {
+        id: "30-touches",
+        label: "Pack 30 touches",
+        keyCount: 30,
+        priceCents: 4900,
+        layout: "30 touches · ISO-FR / ANSI",
+        includes: packIncludes(30, "valorant"),
+        media: [
+          { src: "/products/set-papillon-immortel-30.webp", label: "Clavier complet (30 touches)", width: 1024, height: 768 },
+          { src: "/products/set-papillon-immortel-30-details.webp", label: "Détail des 30 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#3B256B", "#F4EFFB", "#E066C8"], mods: "#734BBF", accent: true },
+    featured: true
+  },
+  {
+    slug: "set-fil-de-detente",
+    name: "Set Cypher · Fil de détente",
+    universe: "valorant",
+    category: "sets",
+    figure: "Cypher",
+    scene: "Bind",
+    tagline: "Gris clair, touches noir mat et packs 14 ou 30 touches illustrées aux couleurs de Cypher.",
+    description: [
+      "Le Set Cypher · Fil de détente habille le clavier autour du maître-espion marocain de Valorant. Alphas blanc pur, châssis gris clair et accents noir mat marqués « VALORANT », « HEAD SHOT » et « CYPHER », avec 14 touches illustrées pour ses gadgets, ses armes, son chibi et sa barre d’espace.",
+      "Sublimé en PBT épais de 1,5 mm sur profil OEM, il garde ses contrastes noir et blanc nets, manche après manche."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "14 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(14, "valorant"),
+    photo: "/products/set-fil-de-detente.webp",
+    photos: [
+      { src: "/products/set-fil-de-detente.webp", label: "Clavier complet", width: 1024, height: 768 },
+      { src: "/products/set-fil-de-detente-details.webp", label: "Détail des 14 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "14-touches",
+        label: "Pack 14 touches",
+        keyCount: 14,
+        priceCents: 2900,
+        layout: "14 touches · ISO-FR / ANSI",
+        includes: packIncludes(14, "valorant"),
+        media: [
+          { src: "/products/set-fil-de-detente.webp", label: "Clavier complet", width: 1024, height: 768 },
+          { src: "/products/set-fil-de-detente-details.webp", label: "Détail des 14 touches", width: 794, height: 794 }
+        ]
+      },
+      {
+        id: "30-touches",
+        label: "Pack 30 touches",
+        keyCount: 30,
+        priceCents: 4900,
+        layout: "30 touches · ISO-FR / ANSI",
+        includes: packIncludes(30, "valorant"),
+        media: [
+          { src: "/products/set-fil-de-detente-30.webp", label: "Clavier complet (30 touches)", width: 1024, height: 768 },
+          { src: "/products/set-fil-de-detente-30-details.webp", label: "Détail des 30 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#E2E4E8", "#181A1F", "#4BB4E6"], mods: "#1E2026", accent: true }
+  },
+  {
+    slug: "set-anneau-de-stase",
+    name: "Set Deadlock · Anneau de stase",
+    universe: "valorant",
+    category: "sets",
+    figure: "Deadlock",
+    scene: "Icebox",
+    tagline: "Gris glacier, bleu acier et packs 14 ou 30 touches illustrées aux couleurs de Deadlock.",
+    description: [
+      "Le Set Deadlock · Anneau de stase habille le clavier autour de la sentinelle norvégienne de Valorant. Alphas blanc pur, châssis gris glacier et accents blanc givré marqués « VALORANT », « GOTCHU! » et « DEADLOCK » en bleu acier, avec 14 touches illustrées et sa barre d’espace dédiée.",
+      "Sublimé en PBT épais de 1,5 mm sur profil OEM, il résiste aux parties les plus intenses sur Icebox."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "14 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(14, "valorant"),
+    photo: "/products/set-anneau-de-stase.webp",
+    photos: [
+      { src: "/products/set-anneau-de-stase.webp", label: "Clavier complet", width: 1024, height: 768 },
+      { src: "/products/set-anneau-de-stase-details.webp", label: "Détail des 14 touches", width: 793, height: 794 }
+    ],
+    variants: [
+      {
+        id: "14-touches",
+        label: "Pack 14 touches",
+        keyCount: 14,
+        priceCents: 2900,
+        layout: "14 touches · ISO-FR / ANSI",
+        includes: packIncludes(14, "valorant"),
+        media: [
+          { src: "/products/set-anneau-de-stase.webp", label: "Clavier complet", width: 1024, height: 768 },
+          { src: "/products/set-anneau-de-stase-details.webp", label: "Détail des 14 touches", width: 793, height: 794 }
+        ]
+      },
+      {
+        id: "30-touches",
+        label: "Pack 30 touches",
+        keyCount: 30,
+        priceCents: 4900,
+        layout: "30 touches · ISO-FR / ANSI",
+        includes: packIncludes(30, "valorant"),
+        media: [
+          { src: "/products/set-anneau-de-stase-30.webp", label: "Clavier complet (30 touches)", width: 1024, height: 768 },
+          { src: "/products/set-anneau-de-stase-30-details.webp", label: "Détail des 30 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#DDE2E8", "#2B405E", "#6CA4E8"], mods: "#C8D2DE", accent: true }
+  },
+  {
+    slug: "set-tombee-de-la-nuit",
+    name: "Set Fade · Tombée de la nuit",
+    universe: "valorant",
+    category: "sets",
+    figure: "Fade",
+    scene: "Abyss",
+    tagline: "Noir obsidienne, rouge corail et packs 14 ou 30 touches illustrées aux couleurs de Fade.",
+    description: [
+      "Le Set Fade · Tombée de la nuit plonge le clavier dans les cauchemars de l’initiatrice turque de Valorant. Alphas blanc pur, châssis et accents noir obsidienne marqués « VALORANT », « FACE YOUR FEAR! » et « FADE », avec 14 touches illustrées rouge corail et sa barre d’espace.",
+      "Sublimé en PBT épais de 1,5 mm sur profil OEM, il garde ses marquages cramoisis nets partie après partie."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "14 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(14, "valorant"),
+    photo: "/products/set-tombee-de-la-nuit.webp",
+    photos: [
+      { src: "/products/set-tombee-de-la-nuit.webp", label: "Clavier complet", width: 1024, height: 768 },
+      { src: "/products/set-tombee-de-la-nuit-details.webp", label: "Détail des 14 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "14-touches",
+        label: "Pack 14 touches",
+        keyCount: 14,
+        priceCents: 2900,
+        layout: "14 touches · ISO-FR / ANSI",
+        includes: packIncludes(14, "valorant"),
+        media: [
+          { src: "/products/set-tombee-de-la-nuit.webp", label: "Clavier complet", width: 1024, height: 768 },
+          { src: "/products/set-tombee-de-la-nuit-details.webp", label: "Détail des 14 touches", width: 794, height: 794 }
+        ]
+      },
+      {
+        id: "30-touches",
+        label: "Pack 30 touches",
+        keyCount: 30,
+        priceCents: 4900,
+        layout: "30 touches · ISO-FR / ANSI",
+        includes: packIncludes(30, "valorant"),
+        media: [
+          { src: "/products/set-tombee-de-la-nuit-30.webp", label: "Clavier complet (30 touches)", width: 1024, height: 768 },
+          { src: "/products/set-tombee-de-la-nuit-30-details.webp", label: "Détail des 30 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#141317", "#F4ECEE", "#E84A5F"], mods: "#241820", accent: true }
+  },
+  {
+    slug: "set-bande-a-gekko",
+    name: "Set Gekko · Bande à Gekko",
+    universe: "valorant",
+    category: "sets",
+    figure: "Gekko",
+    scene: "Sunset",
+    tagline: "Vert citron électrique, violet et packs 14 ou 30 touches illustrées aux couleurs de Gekko.",
+    description: [
+      "Le Set Gekko · Bande à Gekko habille le clavier aux couleurs de l’initiateur de Los Angeles dans Valorant. Alphas blanc pur, châssis et accents vert citron marqués « VALORANT », « GOTCHA » et « GEKKO » en violet, avec 14 touches illustrées de ses créatures et sa barre d’espace.",
+      "Sublimé en PBT épais de 1,5 mm sur profil OEM, il conserve ses couleurs fluo et violettes éclatantes, manche après manche."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "14 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(14, "valorant"),
+    photo: "/products/set-bande-a-gekko.webp",
+    photos: [
+      { src: "/products/set-bande-a-gekko.webp", label: "Clavier complet", width: 1024, height: 768 },
+      { src: "/products/set-bande-a-gekko-details.webp", label: "Détail des 14 touches", width: 794, height: 792 }
+    ],
+    variants: [
+      {
+        id: "14-touches",
+        label: "Pack 14 touches",
+        keyCount: 14,
+        priceCents: 2900,
+        layout: "14 touches · ISO-FR / ANSI",
+        includes: packIncludes(14, "valorant"),
+        media: [
+          { src: "/products/set-bande-a-gekko.webp", label: "Clavier complet", width: 1024, height: 768 },
+          { src: "/products/set-bande-a-gekko-details.webp", label: "Détail des 14 touches", width: 794, height: 792 }
+        ]
+      },
+      {
+        id: "30-touches",
+        label: "Pack 30 touches",
+        keyCount: 30,
+        priceCents: 4900,
+        layout: "30 touches · ISO-FR / ANSI",
+        includes: packIncludes(30, "valorant"),
+        media: [
+          { src: "/products/set-bande-a-gekko-30.webp", label: "Clavier complet (30 touches)", width: 1024, height: 768 },
+          { src: "/products/set-bande-a-gekko-30-details.webp", label: "Détail des 30 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#B7D658", "#2B1E4A", "#9E6BFF"], mods: "#98B83E", accent: true }
+  },
+  {
+    slug: "set-maree-haute",
+    name: "Set Harbor · Marée haute",
+    universe: "valorant",
+    category: "sets",
+    figure: "Harbor",
+    scene: "Pearl",
+    tagline: "Gris brume, ardoise océan et 14 touches illustrées aux couleurs de Harbor.",
+    description: [
+      "Le Set Harbor · Marée haute habille le clavier autour du contrôleur indien de Valorant. Alphas blanc pur, châssis et accents gris brume marqués « VALORANT », « चल हट » et « Harbor », avec 14 touches illustrées de ses vagues, ses armes, son portrait et sa barre d’espace.",
+      "Sublimé en PBT épais de 1,5 mm sur profil OEM, il offre une finition mate douce et durable sous les doigts."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "14 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(14, "valorant"),
+    photo: "/products/set-maree-haute.webp",
+    photos: [
+      { src: "/products/set-maree-haute.webp", label: "Clavier complet", width: 1024, height: 768 },
+      { src: "/products/set-maree-haute-details.webp", label: "Détail des 14 touches", width: 794, height: 793 }
+    ],
+    variants: [
+      {
+        id: "14-touches",
+        label: "Pack 14 touches",
+        keyCount: 14,
+        priceCents: 2900,
+        layout: "14 touches · ISO-FR / ANSI",
+        includes: packIncludes(14, "valorant"),
+        media: [
+          { src: "/products/set-maree-haute.webp", label: "Clavier complet", width: 1024, height: 768 },
+          { src: "/products/set-maree-haute-details.webp", label: "Détail des 14 touches", width: 794, height: 793 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#D2D7D0", "#22343D", "#38C2A8"], mods: "#BCC4BC", accent: true }
+  },
+  {
+    slug: "set-contrat-mortel",
+    name: "Set Iso · Contrat mortel",
+    universe: "valorant",
+    category: "sets",
+    figure: "Iso",
+    scene: "Split",
+    tagline: "Indigo royal, blanc pur et packs 14 ou 30 touches illustrées aux couleurs d’Iso.",
+    description: [
+      "Le Set Iso · Contrat mortel habille le clavier autour du duelliste chinois de Valorant. Alphas blanc pur, châssis et accents indigo royal marqués « VALORANT », « 壹決 » et « ISO », avec 14 touches illustrées pour ses boucliers, ses armes, son portrait et sa barre d’espace dédiée.",
+      "Sublimé en PBT épais de 1,5 mm sur profil OEM, il garde ses contrastes violets et blancs nets, duel après duel."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "14 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(14, "valorant"),
+    photo: "/products/set-contrat-mortel.webp",
+    photos: [
+      { src: "/products/set-contrat-mortel.webp", label: "Clavier complet", width: 1024, height: 768 },
+      { src: "/products/set-contrat-mortel-details.webp", label: "Détail des 14 touches", width: 792, height: 794 }
+    ],
+    variants: [
+      {
+        id: "14-touches",
+        label: "Pack 14 touches",
+        keyCount: 14,
+        priceCents: 2900,
+        layout: "14 touches · ISO-FR / ANSI",
+        includes: packIncludes(14, "valorant"),
+        media: [
+          { src: "/products/set-contrat-mortel.webp", label: "Clavier complet", width: 1024, height: 768 },
+          { src: "/products/set-contrat-mortel-details.webp", label: "Détail des 14 touches", width: 792, height: 794 }
+        ]
+      },
+      {
+        id: "30-touches",
+        label: "Pack 30 touches",
+        keyCount: 30,
+        priceCents: 4900,
+        layout: "30 touches · ISO-FR / ANSI",
+        includes: packIncludes(30, "valorant"),
+        media: [
+          { src: "/products/set-contrat-mortel-30.webp", label: "Clavier complet (30 touches)", width: 1024, height: 768 },
+          { src: "/products/set-contrat-mortel-30-details.webp", label: "Détail des 30 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#624CB8", "#F4F1FA", "#9D7BFF"], mods: "#4A3796", accent: true }
+  },
+  {
+    slug: "set-haute-tension",
+    name: "Set Neon · Haute tension",
+    universe: "valorant",
+    category: "sets",
+    figure: "Neon",
+    scene: "Fracture",
+    tagline: "Bleu cobalt électrique, blanc pur et packs 14 ou 30 touches illustrées aux couleurs de Neon.",
+    description: [
+      "Le Set Neon · Haute tension électrise le clavier autour de la duelliste philippine de Valorant. Alphas blanc pur, châssis et accents bleu cobalt marqués « VALORANT », « ZAPPED » et « NEON », avec 14 touches illustrées d’éclairs, son chibi et sa barre d’espace dédiée.",
+      "Sublimé en PBT épais de 1,5 mm sur profil OEM, il résiste aux sprints et aux glissades partie après partie."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "14 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(14, "valorant"),
+    photo: "/products/set-haute-tension.webp",
+    photos: [
+      { src: "/products/set-haute-tension.webp", label: "Clavier complet", width: 1024, height: 768 },
+      { src: "/products/set-haute-tension-details.webp", label: "Détail des 14 touches", width: 794, height: 792 }
+    ],
+    variants: [
+      {
+        id: "14-touches",
+        label: "Pack 14 touches",
+        keyCount: 14,
+        priceCents: 2900,
+        layout: "14 touches · ISO-FR / ANSI",
+        includes: packIncludes(14, "valorant"),
+        media: [
+          { src: "/products/set-haute-tension.webp", label: "Clavier complet", width: 1024, height: 768 },
+          { src: "/products/set-haute-tension-details.webp", label: "Détail des 14 touches", width: 794, height: 792 }
+        ]
+      },
+      {
+        id: "30-touches",
+        label: "Pack 30 touches",
+        keyCount: 30,
+        priceCents: 4900,
+        layout: "30 touches · ISO-FR / ANSI",
+        includes: packIncludes(30, "valorant"),
+        media: [
+          { src: "/products/set-haute-tension-30.webp", label: "Clavier complet (30 touches)", width: 1024, height: 768 },
+          { src: "/products/set-haute-tension-30-details.webp", label: "Détail des 30 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#5667E6", "#F2F6FC", "#5CE1FF"], mods: "#3A48B8", accent: true }
+  },
+  {
+    slug: "set-commandement-null",
+    name: "Set KAY/O · Commandement NULL",
+    universe: "valorant",
+    category: "sets",
+    figure: "KAY/O",
+    scene: "Ascent",
+    tagline: "Blanc pur contrasté, châssis noir obsidienne, cyan électrique et packs 14 ou 30 touches KAY/O.",
+    description: [
+      "Le Set KAY/O · Commandement NULL équipe le clavier autour de l’initiateur cybernétique de Valorant. Alphas blanc pur haute lisibilité, châssis et accents noir obsidienne marqués « VALORANT », « KILL! » et « KAY/O » en cyan électrique, en packs 14 ou 30 touches avec bloc ZQSD cyan glacé, fresque colonne gauche et barre d’espace « NO ONE WALKS AWAY ».",
+      "Sublimé en PBT épais de 1,5 mm sur profil OEM, il offre un contraste net noir et blanc conçu pour neutraliser l’équipe adverse."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "14 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(14, "valorant"),
+    photo: "/products/set-commandement-null.webp",
+    photos: [
+      { src: "/products/set-commandement-null.webp", label: "Clavier complet", width: 1024, height: 768 },
+      { src: "/products/set-commandement-null-details.webp", label: "Détail des 14 touches", width: 791, height: 794 }
+    ],
+    variants: [
+      {
+        id: "14-touches",
+        label: "Pack 14 touches",
+        keyCount: 14,
+        priceCents: 2900,
+        layout: "14 touches · ISO-FR / ANSI",
+        includes: packIncludes(14, "valorant"),
+        media: [
+          { src: "/products/set-commandement-null.webp", label: "Clavier complet", width: 1024, height: 768 },
+          { src: "/products/set-commandement-null-details.webp", label: "Détail des 14 touches", width: 791, height: 794 }
+        ]
+      },
+      {
+        id: "30-touches",
+        label: "Pack 30 touches",
+        keyCount: 30,
+        priceCents: 4900,
+        layout: "30 touches · ISO-FR / ANSI",
+        includes: packIncludes(30, "valorant"),
+        media: [
+          { src: "/products/set-commandement-null-30.webp", label: "Clavier complet (30 touches)", width: 1024, height: 768 },
+          { src: "/products/set-commandement-null-30-details.webp", label: "Détail des 30 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#14161A", "#F8F9FA", "#32D4FF"], mods: "#1F232B", accent: true }
+  },
+  {
+    slug: "set-confinement",
+    name: "Set Killjoy · Confinement",
+    universe: "valorant",
+    category: "sets",
+    figure: "Killjoy",
+    scene: "Icebox",
+    tagline: "Vert émeraude, jaune vif, blanc pur et 14 touches illustrées aux couleurs de Killjoy.",
+    description: [
+      "Le Set Killjoy · Confinement habille le clavier autour de l’ingénieure allemande de Valorant. Alphas blanc pur, châssis et accents vert émeraude marqués « VALORANT », « INITIATED! » et « KILLJOY », avec 14 touches illustrées de ses tourelles, son portrait et sa barre d’espace holographique.",
+      "Sublimé en PBT épais de 1,5 mm sur profil OEM, il garde ses contrastes émeraude et jaune lumineux, manche après manche."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "14 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(14, "valorant"),
+    photo: "/products/set-confinement.webp",
+    photos: [
+      { src: "/products/set-confinement.webp", label: "Clavier complet", width: 1024, height: 768 },
+      { src: "/products/set-confinement-details.webp", label: "Détail des 14 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "14-touches",
+        label: "Pack 14 touches",
+        keyCount: 14,
+        priceCents: 2900,
+        layout: "14 touches · ISO-FR / ANSI",
+        includes: packIncludes(14, "valorant"),
+        media: [
+          { src: "/products/set-confinement.webp", label: "Clavier complet", width: 1024, height: 768 },
+          { src: "/products/set-confinement-details.webp", label: "Détail des 14 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#1C8C75", "#F8F9FA", "#FFD23F"], mods: "#156957", accent: true }
+  },
+  {
+    slug: "set-depuis-les-ombres",
+    name: "Set Omen · Depuis les ombres",
+    universe: "valorant",
+    category: "sets",
+    figure: "Omen",
+    scene: "Haven",
+    tagline: "Violet spectral, blanc pur et packs 14 ou 30 touches illustrées aux couleurs d’Omen.",
+    description: [
+      "Le Set Omen · Depuis les ombres enveloppe le clavier dans l’aura spectrale du contrôleur fantôme de Valorant. Alphas blanc pur, châssis et accents violet sombre marqués « VALORANT », « BEHIND YOU » et capuche d’Omen sur Entrée, avec 14 touches illustrées et sa barre d’espace spectrale.",
+      "Sublimé en PBT épais de 1,5 mm sur profil OEM, il préserve ses reflets violet et cyan d’outre-tombe."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "14 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(14, "valorant"),
+    photo: "/products/set-depuis-les-ombres.webp",
+    photos: [
+      { src: "/products/set-depuis-les-ombres.webp", label: "Clavier complet", width: 1024, height: 768 },
+      { src: "/products/set-depuis-les-ombres-details.webp", label: "Détail des 14 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "14-touches",
+        label: "Pack 14 touches",
+        keyCount: 14,
+        priceCents: 2900,
+        layout: "14 touches · ISO-FR / ANSI",
+        includes: packIncludes(14, "valorant"),
+        media: [
+          { src: "/products/set-depuis-les-ombres.webp", label: "Clavier complet", width: 1024, height: 768 },
+          { src: "/products/set-depuis-les-ombres-details.webp", label: "Détail des 14 touches", width: 794, height: 794 }
+        ]
+      },
+      {
+        id: "30-touches",
+        label: "Pack 30 touches",
+        keyCount: 30,
+        priceCents: 4900,
+        layout: "30 touches · ISO-FR / ANSI",
+        includes: packIncludes(30, "valorant"),
+        media: [
+          { src: "/products/set-depuis-les-ombres-30.webp", label: "Clavier complet (30 touches)", width: 1024, height: 768 },
+          { src: "/products/set-depuis-les-ombres-30-details.webp", label: "Détail des 30 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#3B2D70", "#F8F9FA", "#5CE1FF"], mods: "#281D4E", accent: true },
+    featured: true
+  },
+  {
+    slug: "set-revanche-ardente",
+    name: "Set Phoenix · Revanche ardente",
+    universe: "valorant",
+    category: "sets",
+    figure: "Phoenix",
+    scene: "Haven",
+    tagline: "Or solaire, flammes orange et packs 14 ou 30 touches illustrées aux couleurs de Phoenix.",
+    description: [
+      "Le Set Phoenix · Revanche ardente embrase le clavier autour du duelliste britannique de Valorant. Alphas blanc pur, châssis et accents or solaire marqués « VALORANT », « SKRRA » et « PHOENIX », avec 14 touches illustrées de ses flammes et sa barre d’espace incandescente.",
+      "Sublimé en PBT épais de 1,5 mm sur profil OEM, il garde ses teintes dorées et flamboyantes nettes jusqu’à l’ultime manche."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "14 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(14, "valorant"),
+    photo: "/products/set-revanche-ardente.webp",
+    photos: [
+      { src: "/products/set-revanche-ardente.webp", label: "Clavier complet", width: 1024, height: 768 },
+      { src: "/products/set-revanche-ardente-details.webp", label: "Détail des 14 touches", width: 794, height: 792 }
+    ],
+    variants: [
+      {
+        id: "14-touches",
+        label: "Pack 14 touches",
+        keyCount: 14,
+        priceCents: 2900,
+        layout: "14 touches · ISO-FR / ANSI",
+        includes: packIncludes(14, "valorant"),
+        media: [
+          { src: "/products/set-revanche-ardente.webp", label: "Clavier complet", width: 1024, height: 768 },
+          { src: "/products/set-revanche-ardente-details.webp", label: "Détail des 14 touches", width: 794, height: 792 }
+        ]
+      },
+      {
+        id: "30-touches",
+        label: "Pack 30 touches",
+        keyCount: 30,
+        priceCents: 4900,
+        layout: "30 touches · ISO-FR / ANSI",
+        includes: packIncludes(30, "valorant"),
+        media: [
+          { src: "/products/set-revanche-ardente-30.webp", label: "Clavier complet (30 touches)", width: 1024, height: 768 },
+          { src: "/products/set-revanche-ardente-30-details.webp", label: "Détail des 30 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#E5A542", "#F8F9FA", "#FF5E1A"], mods: "#C48422", accent: true },
+    featured: true
+  },
+  {
+    slug: "set-boum-boum",
+    name: "Set Raze · Boum-boum",
+    universe: "valorant",
+    category: "sets",
+    figure: "Raze",
+    scene: "Bind",
+    tagline: "Orange explosif, graffiti turquoise et packs 14 ou 30 touches illustrées aux couleurs de Raze.",
+    description: [
+      "Le Set Raze · Boum-boum propulse l’énergie explosive de la duelliste brésilienne de Valorant sur le clavier. Alphas blanc pur, châssis et accents orange vif marqués « VALORANT », « FIRE IN THE HOLE » et tag « RAZE », avec 14 touches illustrées et sa barre d’espace.",
+      "Sublimé en PBT épais de 1,5 mm sur profil OEM, il résiste aux doubles satchels et garde ses graffitis éclatants."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "14 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(14, "valorant"),
+    photo: "/products/set-boum-boum.webp",
+    photos: [
+      { src: "/products/set-boum-boum.webp", label: "Clavier complet", width: 1024, height: 768 },
+      { src: "/products/set-boum-boum-details.webp", label: "Détail des 14 touches", width: 794, height: 792 }
+    ],
+    variants: [
+      {
+        id: "14-touches",
+        label: "Pack 14 touches",
+        keyCount: 14,
+        priceCents: 2900,
+        layout: "14 touches · ISO-FR / ANSI",
+        includes: packIncludes(14, "valorant"),
+        media: [
+          { src: "/products/set-boum-boum.webp", label: "Clavier complet", width: 1024, height: 768 },
+          { src: "/products/set-boum-boum-details.webp", label: "Détail des 14 touches", width: 794, height: 792 }
+        ]
+      },
+      {
+        id: "30-touches",
+        label: "Pack 30 touches",
+        keyCount: 30,
+        priceCents: 4900,
+        layout: "30 touches · ISO-FR / ANSI",
+        includes: packIncludes(30, "valorant"),
+        media: [
+          { src: "/products/set-boum-boum-30.webp", label: "Clavier complet (30 touches)", width: 1024, height: 768 },
+          { src: "/products/set-boum-boum-30-details.webp", label: "Détail des 30 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#E87A24", "#F8F9FA", "#39D2C0"], mods: "#C45D12", accent: true }
+  },
+  {
+    slug: "set-orbe-de-jade",
+    name: "Set Sage · Orbe de jade",
+    universe: "valorant",
+    category: "sets",
+    figure: "Sage",
+    scene: "Split",
+    tagline: "Jade céladon, blanc pur et packs 14 ou 30 touches illustrées aux couleurs de Sage.",
+    description: [
+      "Le Set Sage · Orbe de jade apporte la sérénité de la sentinelle chinoise de Valorant sur le bureau. Alphas blanc pur, châssis et accents vert jade marqués « VALORANT », « SHIELD SWORD » et calligraphie « SAGE », avec 14 touches illustrées de ses orbes curatifs et sa barre d’espace.",
+      "Sublimé en PBT épais de 1,5 mm sur profil OEM, il préserve l’éclat minéral de son jade, manche après manche."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "14 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(14, "valorant"),
+    photo: "/products/set-orbe-de-jade.webp",
+    photos: [
+      { src: "/products/set-orbe-de-jade.webp", label: "Clavier complet", width: 1024, height: 768 },
+      { src: "/products/set-orbe-de-jade-details.webp", label: "Détail des 14 touches", width: 791, height: 794 }
+    ],
+    variants: [
+      {
+        id: "14-touches",
+        label: "Pack 14 touches",
+        keyCount: 14,
+        priceCents: 2900,
+        layout: "14 touches · ISO-FR / ANSI",
+        includes: packIncludes(14, "valorant"),
+        media: [
+          { src: "/products/set-orbe-de-jade.webp", label: "Clavier complet", width: 1024, height: 768 },
+          { src: "/products/set-orbe-de-jade-details.webp", label: "Détail des 14 touches", width: 791, height: 794 }
+        ]
+      },
+      {
+        id: "30-touches",
+        label: "Pack 30 touches",
+        keyCount: 30,
+        priceCents: 4900,
+        layout: "30 touches · ISO-FR / ANSI",
+        includes: packIncludes(30, "valorant"),
+        media: [
+          { src: "/products/set-orbe-de-jade-30.webp", label: "Clavier complet (30 touches)", width: 1024, height: 768 },
+          { src: "/products/set-orbe-de-jade-30-details.webp", label: "Détail des 30 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#2F9E8C", "#F8F9FA", "#6FFFE9"], mods: "#1F786A", accent: true }
+  },
+  {
+    slug: "set-esprit-guide",
+    name: "Set Skye · Esprit guide",
+    universe: "valorant",
+    category: "sets",
+    figure: "Skye",
+    scene: "Breeze",
+    tagline: "Vert forêt, crème végétal et packs 14 ou 30 touches illustrées aux couleurs de Skye.",
+    description: [
+      "Le Set Skye · Esprit guide habille le clavier aux teintes boisées de l’initiatrice australienne de Valorant. Alphas blanc pur, châssis et accents vert forêt marqués « VALORANT », « BURIED » et « SKYE », avec 14 touches illustrées de ses éclaireurs et sa barre d’espace sylvestre.",
+      "Sublimé en PBT épais de 1,5 mm sur profil OEM, il conjugue confort tactile et contraste vert et crème durable."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "14 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(14, "valorant"),
+    photo: "/products/set-esprit-guide.webp",
+    photos: [
+      { src: "/products/set-esprit-guide.webp", label: "Clavier complet", width: 1024, height: 768 },
+      { src: "/products/set-esprit-guide-details.webp", label: "Détail des 14 touches", width: 789, height: 794 }
+    ],
+    variants: [
+      {
+        id: "14-touches",
+        label: "Pack 14 touches",
+        keyCount: 14,
+        priceCents: 2900,
+        layout: "14 touches · ISO-FR / ANSI",
+        includes: packIncludes(14, "valorant"),
+        media: [
+          { src: "/products/set-esprit-guide.webp", label: "Clavier complet", width: 1024, height: 768 },
+          { src: "/products/set-esprit-guide-details.webp", label: "Détail des 14 touches", width: 789, height: 794 }
+        ]
+      },
+      {
+        id: "30-touches",
+        label: "Pack 30 touches",
+        keyCount: 30,
+        priceCents: 4900,
+        layout: "30 touches · ISO-FR / ANSI",
+        includes: packIncludes(30, "valorant"),
+        media: [
+          { src: "/products/set-esprit-guide-30.webp", label: "Clavier complet (30 touches)", width: 1024, height: 768 },
+          { src: "/products/set-esprit-guide-30-details.webp", label: "Détail des 30 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#1B8F63", "#F8F9FA", "#9EF0B8"], mods: "#126947", accent: true }
+  },
+  {
+    slug: "set-fureur-du-chasseur",
+    name: "Set Sova · Fureur du chasseur",
+    universe: "valorant",
+    category: "sets",
+    figure: "Sova",
+    scene: "Ascent",
+    tagline: "Bleu cobalt glacial, blanc pur et packs 14 ou 30 touches illustrées aux couleurs de Sova.",
+    description: [
+      "Le Set Sova · Fureur du chasseur équipe le clavier autour du tireur d’élite de la toundra dans Valorant. Alphas blanc pur, châssis et accents bleu cobalt marqués « VALORANT », « HUNTER » et « SOVA », avec 14 touches illustrées de son drone-rapace, ses flèches et sa barre d’espace.",
+      "Sublimé en PBT épais de 1,5 mm sur profil OEM, il offre des line-ups précis et des légendes nettes sous toutes les lumières."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "14 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(14, "valorant"),
+    photo: "/products/set-fureur-du-chasseur.webp",
+    photos: [
+      { src: "/products/set-fureur-du-chasseur.webp", label: "Clavier complet", width: 1024, height: 768 },
+      { src: "/products/set-fureur-du-chasseur-details.webp", label: "Détail des 14 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "14-touches",
+        label: "Pack 14 touches",
+        keyCount: 14,
+        priceCents: 2900,
+        layout: "14 touches · ISO-FR / ANSI",
+        includes: packIncludes(14, "valorant"),
+        media: [
+          { src: "/products/set-fureur-du-chasseur.webp", label: "Clavier complet", width: 1024, height: 768 },
+          { src: "/products/set-fureur-du-chasseur-details.webp", label: "Détail des 14 touches", width: 794, height: 794 }
+        ]
+      },
+      {
+        id: "30-touches",
+        label: "Pack 30 touches",
+        keyCount: 30,
+        priceCents: 4900,
+        layout: "30 touches · ISO-FR / ANSI",
+        includes: packIncludes(30, "valorant"),
+        media: [
+          { src: "/products/set-fureur-du-chasseur-30.webp", label: "Clavier complet (30 touches)", width: 1024, height: 768 },
+          { src: "/products/set-fureur-du-chasseur-30-details.webp", label: "Détail des 30 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#2769B8", "#F8F9FA", "#85D7FF"], mods: "#1A4D8C", accent: true }
+  },
+  {
+    slug: "set-salve-guidee",
+    name: "Set Tejo · Salve guidée",
+    universe: "valorant",
+    category: "sets",
+    figure: "Tejo",
+    scene: "Lotus",
+    tagline: "Bronze charbon contrasté, touches crème doré et 14 touches illustrées de Tejo.",
+    description: [
+      "Le Set Tejo · Salve guidée associe un châssis et des alphas espresso-charbon contrastés aux 14 touches crème doré de l’initiateur colombien de Valorant. Touche Entrée « TEJO », Retour arrière « VALORANT », portrait sur Verr. Maj et barre d’espace explosive sous les tirs de Tejo.",
+      "Sublimé en PBT épais de 1,5 mm sur profil OEM, ce jeu à haut contraste met chaque icône bronze en relief."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "14 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(14, "valorant"),
+    photo: "/products/set-salve-guidee.webp",
+    photos: [
+      { src: "/products/set-salve-guidee.webp", label: "Clavier complet", width: 1024, height: 768 },
+      { src: "/products/set-salve-guidee-details.webp", label: "Détail des 14 touches", width: 794, height: 789 }
+    ],
+    variants: [
+      {
+        id: "14-touches",
+        label: "Pack 14 touches",
+        keyCount: 14,
+        priceCents: 2900,
+        layout: "14 touches · ISO-FR / ANSI",
+        includes: packIncludes(14, "valorant"),
+        media: [
+          { src: "/products/set-salve-guidee.webp", label: "Clavier complet", width: 1024, height: 768 },
+          { src: "/products/set-salve-guidee-details.webp", label: "Détail des 14 touches", width: 794, height: 789 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#2A2523", "#F5EEDB", "#F2A93B"], mods: "#1F1A18", accent: true }
+  },
+  {
+    slug: "set-nid-de-viper",
+    name: "Set Viper · Nid de Viper",
+    universe: "valorant",
+    category: "sets",
+    figure: "Viper",
+    scene: "Breeze",
+    tagline: "Vert toxique profond, blanc pur et packs 14 ou 30 touches illustrées aux couleurs de Viper.",
+    description: [
+      "Le Set Viper · Nid de Viper diffuse les vapeurs acides de la chimiste américaine de Valorant sur le clavier. Alphas blanc pur, châssis et accents vert forêt marqués « VALORANT », « TOXINS GOING UP! » et emblème serpent sur Entrée, avec 14 touches illustrées et sa barre d’espace venimeuse.",
+      "Sublimé en PBT épais de 1,5 mm sur profil OEM, il garde ses contrastes vert acide et blanc nets, manche après manche."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "14 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(14, "valorant"),
+    photo: "/products/set-nid-de-viper.webp",
+    photos: [
+      { src: "/products/set-nid-de-viper.webp", label: "Clavier complet", width: 1024, height: 768 },
+      { src: "/products/set-nid-de-viper-details.webp", label: "Détail des 14 touches", width: 792, height: 794 }
+    ],
+    variants: [
+      {
+        id: "14-touches",
+        label: "Pack 14 touches",
+        keyCount: 14,
+        priceCents: 2900,
+        layout: "14 touches · ISO-FR / ANSI",
+        includes: packIncludes(14, "valorant"),
+        media: [
+          { src: "/products/set-nid-de-viper.webp", label: "Clavier complet", width: 1024, height: 768 },
+          { src: "/products/set-nid-de-viper-details.webp", label: "Détail des 14 touches", width: 792, height: 794 }
+        ]
+      },
+      {
+        id: "30-touches",
+        label: "Pack 30 touches",
+        keyCount: 30,
+        priceCents: 4900,
+        layout: "30 touches · ISO-FR / ANSI",
+        includes: packIncludes(30, "valorant"),
+        media: [
+          { src: "/products/set-nid-de-viper-30.webp", label: "Clavier complet (30 touches)", width: 1024, height: 768 },
+          { src: "/products/set-nid-de-viper-30-details.webp", label: "Détail des 30 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#1A422B", "#F8F9FA", "#4BF06A"], mods: "#112E1D", accent: true },
+    featured: true
+  },
+  {
+    slug: "set-jardin-d-acier",
+    name: "Set Vyse · Jardin d’acier",
+    universe: "valorant",
+    category: "sets",
+    figure: "Vyse",
+    scene: "Abyss",
+    tagline: "Ardoise violette contrastée, argent lavande et packs 14 ou 30 touches métalliques de Vyse.",
+    description: [
+      "Le Set Vyse · Jardin d’acier oppose un châssis violet obsidienne et des alphas ardoise sombre aux 14 touches argent lavande de la sentinelle métallurgiste de Valorant. Touche Entrée « VYSE » ornée de ronces, Retour arrière « VALORANT » et barre d’espace « ALL PATHS END WITH VYSE ».",
+      "Sublimé en PBT épais de 1,5 mm sur profil OEM, il fait ressortir chaque épine violette avec un contraste acéré."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "14 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(14, "valorant"),
+    photo: "/products/set-jardin-d-acier.webp",
+    photos: [
+      { src: "/products/set-jardin-d-acier.webp", label: "Clavier complet", width: 1024, height: 768 },
+      { src: "/products/set-jardin-d-acier-details.webp", label: "Détail des 14 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "14-touches",
+        label: "Pack 14 touches",
+        keyCount: 14,
+        priceCents: 2900,
+        layout: "14 touches · ISO-FR / ANSI",
+        includes: packIncludes(14, "valorant"),
+        media: [
+          { src: "/products/set-jardin-d-acier.webp", label: "Clavier complet", width: 1024, height: 768 },
+          { src: "/products/set-jardin-d-acier-details.webp", label: "Détail des 14 touches", width: 794, height: 794 }
+        ]
+      },
+      {
+        id: "30-touches",
+        label: "Pack 30 touches",
+        keyCount: 30,
+        priceCents: 4900,
+        layout: "30 touches · ISO-FR / ANSI",
+        includes: packIncludes(30, "valorant"),
+        media: [
+          { src: "/products/set-jardin-d-acier-30.webp", label: "Clavier complet (30 touches)", width: 1024, height: 768 },
+          { src: "/products/set-jardin-d-acier-30-details.webp", label: "Détail des 30 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#24222D", "#DDE0EC", "#9C5BFF"], mods: "#1A1526", accent: true }
+  },
+  {
+    slug: "set-prisme-convergent",
+    name: "Set Waylay · Prisme convergent",
+    universe: "valorant",
+    category: "sets",
+    figure: "Waylay",
+    scene: "Sunset",
+    tagline: "Indigo profond contrasté et pack étendu de 30 touches prismatiques aux couleurs de Waylay.",
+    description: [
+      "Le Set Waylay · Prisme convergent habille le clavier autour de la duelliste prismatique thaïlandaise de Valorant. Alphas centraux indigo sombre haute lisibilité contre 30 touches illustrées blanc irisé et lavande : fresque complète sur la colonne gauche, bloc ZQSD/WASD, tag « WAYLAY », touche Maj chibi et barre d’espace lumineuse.",
+      "Sublimé en PBT épais de 1,5 mm sur profil OEM, ce pack étendu couvre toutes les zones d’action du clavier."
+    ],
+    priceCents: 4900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "30 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(30, "valorant"),
+    photo: "/products/set-prisme-convergent.webp",
+    photos: [
+      { src: "/products/set-prisme-convergent.webp", label: "Clavier complet", width: 1024, height: 768 },
+      { src: "/products/set-prisme-convergent-details.webp", label: "Détail des 30 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "30-touches",
+        label: "Pack 30 touches",
+        keyCount: 30,
+        priceCents: 4900,
+        layout: "30 touches · ISO-FR / ANSI",
+        includes: packIncludes(30, "valorant"),
+        media: [
+          { src: "/products/set-prisme-convergent.webp", label: "Clavier complet", width: 1024, height: 768 },
+          { src: "/products/set-prisme-convergent-details.webp", label: "Détail des 30 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#252136", "#F2ECFF", "#8F6BFF"], mods: "#3A287A", accent: true }
+  },
+  {
+    slug: "set-faille-dimensionnelle",
+    name: "Set Yoru · Faille dimensionnelle",
+    universe: "valorant",
+    category: "sets",
+    figure: "Yoru",
+    scene: "Bind",
+    tagline: "Bleu saphir électrique, blanc pur et packs 14 ou 30 touches illustrées aux couleurs de Yoru.",
+    description: [
+      "Le Set Yoru · Faille dimensionnelle ouvre une brèche dimensionnelle sur le clavier autour du duelliste japonais de Valorant. Alphas blanc pur, châssis et accents bleu saphir marqués « VALORANT », « HEADSHOT » et « YORU », avec 14 touches illustrées de son masque, ses portails et sa barre d’espace.",
+      "Sublimé en PBT épais de 1,5 mm sur profil OEM, il garde ses éclairs bleu électrique nets à chaque téléportation."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "14 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(14, "valorant"),
+    photo: "/products/set-faille-dimensionnelle.webp",
+    photos: [
+      { src: "/products/set-faille-dimensionnelle.webp", label: "Clavier complet", width: 1024, height: 768 },
+      { src: "/products/set-faille-dimensionnelle-details.webp", label: "Détail des 14 touches", width: 794, height: 791 }
+    ],
+    variants: [
+      {
+        id: "14-touches",
+        label: "Pack 14 touches",
+        keyCount: 14,
+        priceCents: 2900,
+        layout: "14 touches · ISO-FR / ANSI",
+        includes: packIncludes(14, "valorant"),
+        media: [
+          { src: "/products/set-faille-dimensionnelle.webp", label: "Clavier complet", width: 1024, height: 768 },
+          { src: "/products/set-faille-dimensionnelle-details.webp", label: "Détail des 14 touches", width: 794, height: 791 }
+        ]
+      },
+      {
+        id: "30-touches",
+        label: "Pack 30 touches",
+        keyCount: 30,
+        priceCents: 4900,
+        layout: "30 touches · ISO-FR / ANSI",
+        includes: packIncludes(30, "valorant"),
+        media: [
+          { src: "/products/set-faille-dimensionnelle-30.webp", label: "Clavier complet (30 touches)", width: 1024, height: 768 },
+          { src: "/products/set-faille-dimensionnelle-30-details.webp", label: "Détail des 30 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#2F7ED8", "#F8F9FA", "#4CC9FF"], mods: "#1D56A3", accent: true }
   }
 ];
 
@@ -758,20 +3179,52 @@ export function getUniverse(id: Universe): UniverseInfo {
   return universe;
 }
 
-export function getCollection(id: CollectionId): Collection {
-  const collection = COLLECTIONS.find((item) => item.id === id);
-  if (!collection) throw new Error(`Collection inconnue : ${id}`);
-  return collection;
-}
-
 export function productsOf(universe: Universe): readonly Product[] {
   return PRODUCTS.filter((product) => product.universe === universe);
+}
+
+export function getVariant(product: Product, variantId?: string): ProductVariant | undefined {
+  if (!product.variants || product.variants.length === 0) return undefined;
+  return (variantId ? product.variants.find((variant) => variant.id === variantId) : undefined) ?? product.variants[0];
+}
+
+export function getVariantMedia(product: Product, variant?: ProductVariant): readonly ProductMedia[] {
+  const base = variant?.media && variant.media.length > 0 ? variant.media : (product.photos ?? []);
+  const shared = product.sharedMedia ?? [];
+  const seen = new Set<string>();
+  const combined: ProductMedia[] = [];
+  for (const item of [...base, ...shared]) {
+    if (seen.has(item.src)) continue;
+    seen.add(item.src);
+    combined.push(item);
+  }
+  return combined;
+}
+
+export function getVariantPhoto(product: Product, variant?: ProductVariant): string | undefined {
+  const firstImage = getVariantMedia(product, variant).find((item) => item.kind !== "video");
+  return firstImage?.src ?? product.photo;
+}
+
+export function getMinPriceCents(product: Product): number {
+  if (!product.variants || product.variants.length === 0) return product.priceCents;
+  return Math.min(...product.variants.map((variant) => variant.priceCents));
+}
+
+export function getLinePriceCents(product: Product, variantId?: string): number {
+  return getVariant(product, variantId)?.priceCents ?? product.priceCents;
 }
 
 const priceFormatter = new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR" });
 
 export function formatPrice(cents: number): string {
   return priceFormatter.format(cents / 100);
+}
+
+export function getProductCardPrice(product: Product): string {
+  const min = getMinPriceCents(product);
+  const distinctPrices = new Set(product.variants?.map((variant) => variant.priceCents) ?? [product.priceCents]);
+  return distinctPrices.size > 1 ? `Dès ${formatPrice(min)}` : formatPrice(min);
 }
 
 export const SHIPPING = { freeFromCents: 8000, flatCents: 490 } as const;

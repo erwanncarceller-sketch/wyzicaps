@@ -1,33 +1,43 @@
 import Link from "next/link";
 import { BrandMark } from "@/app/components/brand-mark";
 import { CartLink } from "@/app/components/cart/cart-link";
+import { LanguageSwitcher } from "@/app/components/language-switcher";
 import { SiteSearch } from "@/app/components/site-search";
-import { PAGES } from "@/content/pages";
+import { getLocale } from "@/app/lib/locale-server";
+import { UI_COPY } from "@/content/i18n";
+import { getPageCopy, PAGES } from "@/content/pages";
 import { SITE } from "@/content/site";
-const links = PAGES.filter((page) => page.nav).map((page) => ({ href: page.route, label: page.label, universe: page.universe }));
-export function SiteHeader({ current }: { current: string }) {
+
+const navPages = PAGES.filter((page) => page.nav);
+
+export async function SiteHeader({ current }: { current: string }) {
+  const locale = await getLocale();
+  const copy = UI_COPY[locale];
+
   return (
     <header className="site-header">
       <div className="site-header__inner shell">
-        <Link className="site-header__brand" href="/" aria-label={`${SITE.name}, accueil`}>
+        <Link className="site-header__brand" href="/" aria-label={`${SITE.name}, ${copy.nav.homeAria}`}>
           <BrandMark />
         </Link>
-        <nav className="site-header__nav" aria-label="Navigation principale">
-          {links.map((link) => {
-            const active = current === link.href || (link.href !== "/" && current.startsWith(`${link.href}/`));
+        <nav className="site-header__nav" aria-label={copy.nav.mainAria}>
+          {navPages.map((page) => {
+            const active = current === page.route || (page.route !== "/" && current.startsWith(`${page.route}/`));
+            const label = getPageCopy(page.route, locale)?.label ?? page.label;
             return (
               <Link
-                key={link.href}
-                href={link.href}
-                aria-current={current === link.href ? "page" : undefined}
+                key={page.route}
+                href={page.route}
+                aria-current={current === page.route ? "page" : undefined}
                 data-active={active || undefined}
-                data-universe={link.universe}
+                data-universe={page.universe}
               >
-                {link.label}
+                {label}
               </Link>
             );
           })}
         </nav>
+        <LanguageSwitcher />
         <SiteSearch />
         <CartLink />
       </div>

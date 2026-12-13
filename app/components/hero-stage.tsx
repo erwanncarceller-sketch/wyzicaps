@@ -1,5 +1,7 @@
 "use client";
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useLocale } from "@/app/components/locale-provider";
+import { UI_COPY } from "@/content/i18n";
 
 /**
  * Scène animée (fondu entre personnages, particules).
@@ -19,6 +21,8 @@ export function HeroStage({
   universe?: "lol" | "valorant";
   children: ReactNode;
 }) {
+  const locale = useLocale();
+  const copy = UI_COPY[locale].hero;
   const ref = useRef<HTMLElement>(null);
   const [paused, setPaused] = useState(false);
   const [ready, setReady] = useState(false);
@@ -67,7 +71,7 @@ export function HeroStage({
         <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false">
           {paused ? <path d="M4 2.5 13 8 4 13.5Z" fill="currentColor" /> : <path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor" />}
         </svg>
-        {paused ? "Relancer l’animation" : "Mettre l’animation en pause"}
+        {paused ? copy.resume : copy.pause}
       </button>
     </section>
   );

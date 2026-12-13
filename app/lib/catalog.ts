@@ -1,0 +1,270 @@
+import type { ProductCopy } from "@/content/product-translations";
+import { PRODUCT_TRANSLATIONS } from "@/content/product-translations";
+import {
+  PRODUCTS,
+  type ArtKind,
+  type Product,
+  type ProductCategory,
+  type ProductMedia,
+  type ProductVariant,
+  type Universe
+} from "@/content/products";
+import { client } from "@/sanity/lib/client";
+
+type SanityLocalizedText = { en?: string; fr?: string; de?: string };
+type SanityLocalizedParagraphs = { en?: string[]; fr?: string[]; de?: string[] };
+type SanityAssetRef = {
+  url?: string;
+  metadata?: { dimensions?: { width?: number; height?: number } };
+};
+type SanityVariantRow = {
+  id?: string;
+  keyCount?: number;
+  priceCents?: number;
+  keyboardImage?: { asset?: SanityAssetRef };
+  detailsImage?: { asset?: SanityAssetRef };
+  fallbackKbdSrc?: string;
+  fallbackDetailsSrc?: string;
+};
+type SanityProductRow = {
+  slug?: string;
+  order?: number;
+  universe?: Universe;
+  category?: ProductCategory;
+  figure?: string;
+  scene?: string;
+  featured?: boolean;
+  inStock?: boolean;
+  badge?: "Nouveau" | "Édition limitée";
+  name?: SanityLocalizedText;
+  tagline?: SanityLocalizedText;
+  description?: SanityLocalizedParagraphs;
+  material?: string;
+  profile?: Product["profile"];
+  compatibility?: string;
+  variants?: SanityVariantRow[];
+  sharedVideo?: { src?: string; poster?: string; width?: number; height?: number };
+  art?: { kind?: ArtKind; colors?: string[]; mods?: string; accent?: string };
+};
+
+export type CatalogData = {
+  products: readonly Product[];
+  translations: Readonly<Record<string, { readonly en: ProductCopy; readonly de: ProductCopy }>>;
+  source: "sanity" | "fallback";
+};
+
+const CATALOG_QUERY = `*[_type == "product" && inStock != false] | order(order asc) {
+  "slug": slug.current,
+  order,
+  universe,
+  category,
+  figure,
+  scene,
+  featured,
+  inStock,
+  badge,
+  name,
+  tagline,
+  description,
+  material,
+  profile,
+  compatibility,
+  variants[]{
+    id,
+    keyCount,
+    priceCents,
+    fallbackKbdSrc,
+    fallbackDetailsSrc,
+    keyboardImage { asset->{ url, metadata { dimensions { width, height } } } },
+    detailsImage { asset->{ url, metadata { dimensions { width, height } } } }
+  },
+  sharedVideo,
+  art
+}`;
+
+function optimizeSanityImage(url: string | undefined, width: number): string | undefined {
+  if (!url) return undefined;
+  try {
+    const parsed = new URL(url);
+    if (parsed.hostname === "cdn.sanity.io") {
+      parsed.searchParams.set("w", String(width));
+      parsed.searchParams.set("auto", "format");
+      parsed.searchParams.set("q", "82");
+      return parsed.toString();
+    }
+  } catch {
+    // URL relative locale conservée telle quelle.
+  }
+  return url;
+}
+
+function packIncludes(count: number, universe: Universe): readonly string[] {
+  return [
+    universe === "lol"
+      ? `${count} touches illustrées (sorts, invocateur, barre d’espace et touches signatures)`
+      : `${count} touches illustrées (capacités, armes, chibi et barre d’espace)`,
+    "Compatible claviers mécaniques ISO-FR (AZERTY) et ANSI (QWERTY)",
+    "1 extracteur de touches (keycap puller)",
+    "Sachet de protection en tissu",
+    "Clavier mécanique non inclus (keycaps seules)"
+  ];
+}
+
+function mapSanityProduct(row: SanityProductRow): { product: Product; translation: { en: ProductCopy; de: ProductCopy } } | null {
+  const slug = row.slug?.trim();
+  if (!slug || !row.universe) return null;
+
+  const figure = row.figure?.trim() || slug;
+  const universe: Universe = row.universe === "valorant" ? "valorant" : "lol";
+  const category: ProductCategory = row.category === "touches-uniques" ? "touches-uniques" : "sets";
+
+  const variants: ProductVariant[] = (row.variants ?? []).map((v) => {
+    const keyCount = v.keyCount ?? 14;
+    const id = v.keyCount ? `${v.keyCount}-touches` : (v.id || "14-touches");
+    const priceCents = v.priceCents ?? (keyCount >= 30 ? 4900 : 2900);
+    const kbdUrl = optimizeSanityImage(v.keyboardImage?.asset?.url, 1080) ?? v.fallbackKbdSrc;
+    const detUrl = optimizeSanityImage(v.detailsImage?.asset?.url, 1080) ?? v.fallbackDetailsSrc;
+    const kbdDims = v.keyboardImage?.asset?.metadata?.dimensions;
+    const detDims = v.detailsImage?.asset?.metadata?.dimensions;
+
+    const media: ProductMedia[] = [];
+    if (kbdUrl) {
+      media.push({
+        src: kbdUrl,
+        label: `Clavier complet (${keyCount} touches)`,
+        width: kbdDims?.width ?? 1024,
+        height: kbdDims?.height ?? 768
+      });
+    }
+    if (detUrl) {
+      media.push({
+        src: detUrl,
+        label: `Détail des ${keyCount} touches`,
+        width: detDims?.width ?? 794,
+        height: detDims?.height ?? 794
+      });
+    }
+
+    return {
+      id,
+      label: `Pack ${keyCount} touches`,
+      keyCount,
+      priceCents,
+      layout: `${keyCount} touches · ISO-FR / ANSI`,
+      includes: packIncludes(keyCount, universe),
+      media
+    };
+  });
+
+  const defaultVariant = variants[0];
+  const defaultMedia = [...(defaultVariant?.media ?? [])];
+  const sharedMedia: ProductMedia[] = [];
+  if (row.sharedVideo?.src) {
+    const videoItem: ProductMedia = {
+      kind: "video",
+      src: row.sharedVideo.src,
+      poster: row.sharedVideo.poster ?? defaultMedia[0]?.src,
+      label: "Vidéo du clavier (10 s)",
+      width: row.sharedVideo.width ?? 1280,
+      height: row.sharedVideo.height ?? 720
+    };
+    sharedMedia.push(videoItem);
+    defaultMedia.push(videoItem);
+  }
+
+  const colors = row.art?.colors && row.art.colors.length >= 3
+    ? ([row.art.colors[0], row.art.colors[1], row.art.colors[2]] as const)
+    : (["#1C2538", "#F0E6D2", "#C8AA6E"] as const);
+
+  const accentVal = row.art?.accent === "escape" ? "escape" : row.art?.accent === "true" ? true : undefined;
+
+  const frName = row.name?.fr || row.name?.en || figure;
+  const enName = row.name?.en || frName;
+  const deName = row.name?.de || enName;
+
+  const frTagline = row.tagline?.fr || row.tagline?.en || "";
+  const enTagline = row.tagline?.en || frTagline;
+  const deTagline = row.tagline?.de || enTagline;
+
+  const frDesc = row.description?.fr?.length ? row.description.fr : row.description?.en ?? [frTagline];
+  const enDesc = row.description?.en?.length ? row.description.en : frDesc;
+  const deDesc = row.description?.de?.length ? row.description.de : enDesc;
+
+  const product: Product = {
+    slug,
+    name: frName,
+    universe,
+    category,
+    figure,
+    ...(row.scene ? { scene: row.scene } : {}),
+    tagline: frTagline,
+    description: frDesc,
+    priceCents: defaultVariant?.priceCents ?? 2900,
+    ...(row.badge ? { badge: row.badge } : {}),
+    material: row.material || "PBT sublimation (dye-sub), 1,5 mm",
+    ...(row.profile ? { profile: row.profile } : {}),
+    layout: defaultVariant?.layout ?? "14 touches · ISO-FR / ANSI",
+    compatibility: row.compatibility || "Switches à tige MX (Cherry MX, Gateron, Kailh). Non compatible Topre / Alps.",
+    includes: defaultVariant?.includes ?? packIncludes(14, universe),
+    ...(defaultMedia[0]?.src ? { photo: defaultMedia[0].src } : {}),
+    ...(defaultMedia.length > 0 ? { photos: defaultMedia } : {}),
+    ...(variants.length > 0 ? { variants } : {}),
+    ...(sharedMedia.length > 0 ? { sharedMedia } : {}),
+    art: {
+      kind: row.art?.kind ?? "set",
+      colors,
+      ...(row.art?.mods ? { mods: row.art.mods } : {}),
+      ...(accentVal !== undefined ? { accent: accentVal } : {})
+    },
+    ...(row.featured ? { featured: true } : {})
+  };
+
+  return {
+    product,
+    translation: {
+      en: { name: enName, tagline: enTagline, description: enDesc },
+      de: { name: deName, tagline: deTagline, description: deDesc }
+    }
+  };
+}
+
+export async function getCatalog(): Promise<CatalogData> {
+  try {
+    const rows = await client.fetch<SanityProductRow[]>(
+      CATALOG_QUERY,
+      {},
+      { next: { tags: ["products"], revalidate: 60 } }
+    );
+    if (Array.isArray(rows) && rows.length > 0) {
+      const products: Product[] = [];
+      const translations: Record<string, { en: ProductCopy; de: ProductCopy }> = {};
+      for (const row of rows) {
+        const mapped = mapSanityProduct(row);
+        if (mapped) {
+          products.push(mapped.product);
+          translations[mapped.product.slug] = mapped.translation;
+        }
+      }
+      if (products.length > 0) {
+        return { products, translations, source: "sanity" };
+      }
+    }
+  } catch (err) {
+    console.warn("[Sanity] Fallback to static catalog:", err instanceof Error ? err.message : err);
+  }
+  return { products: PRODUCTS, translations: PRODUCT_TRANSLATIONS, source: "fallback" };
+}
+
+export async function getCatalogProducts(): Promise<readonly Product[]> {
+  return (await getCatalog()).products;
+}
+
+export async function getCatalogProduct(slug: string): Promise<Product | undefined> {
+  const { products } = await getCatalog();
+  return products.find((p) => p.slug === slug);
+}
+
+export async function getCatalogByUniverse(universe: Universe): Promise<readonly Product[]> {
+  const { products } = await getCatalog();
+  return products.filter((p) => p.universe === universe);
+}

@@ -1,8 +1,10 @@
 import { ImageResponse } from "next/og";
 import { SITE } from "@/content/site";
+
 export const alt = SITE.name;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
+
 export default function OpenGraphImage() {
   return new ImageResponse(
     (
@@ -26,13 +28,18 @@ export default function OpenGraphImage() {
           <span style={{ color: "#B8B3A8", margin: "0 18px" }}>·</span>
           <span style={{ color: "#FF4655" }}>Valorant</span>
         </div>
-        <div style={{ fontSize: 112, fontWeight: 700, lineHeight: 1.05, marginTop: 24 }}>{SITE.name}</div>
+        <div style={{ display: "flex", fontSize: 112, fontWeight: 700, lineHeight: 1.05, marginTop: 24 }}>
+          <span>Wy</span>
+          <span style={{ color: "#C8AA6E", fontWeight: 900 }}>Z</span>
+          <span>i</span>
+          <span style={{ color: "#B8B3A8", fontWeight: 600 }}>Caps</span>
+        </div>
         <div style={{ display: "flex", marginTop: 32 }}>
           <div style={{ width: 90, height: 6, background: "#C8AA6E" }} />
           <div style={{ width: 90, height: 6, background: "#FF4655", marginLeft: 12 }} />
         </div>
         <div style={{ fontSize: 38, marginTop: 32, color: "#F0E6D2" }}>{SITE.tagline}</div>
-        <div style={{ fontSize: 22, marginTop: 40, color: "#B8B3A8" }}>Boutique de démonstration, projet de fan non affilié à Riot Games.</div>
+        <div style={{ fontSize: 22, marginTop: 40, color: "#B8B3A8" }}>Demo storefront, fan project not affiliated with Riot Games.</div>
       </div>
     ),
     size

@@ -1,13 +1,22 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-export const metadata: Metadata = { title: "Page introuvable", robots: { index: false, follow: false } };
-export default function NotFound() {
+import { getLocale } from "@/app/lib/locale-server";
+import { UI_COPY } from "@/content/i18n";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getLocale();
+  return { title: UI_COPY[locale].notFound.title, robots: { index: false, follow: false } };
+}
+
+export default async function NotFound() {
+  const locale = await getLocale();
+  const copy = UI_COPY[locale].notFound;
   return (
     <main className="legal-page shell" id="contenu" tabIndex={-1}>
-      <p className="eyebrow">Erreur 404</p>
-      <h1>Page introuvable</h1>
-      <p className="lead">Cette page n’existe pas ou a été déplacée.</p>
-      <Link className="button" href="/">Retour à l’accueil</Link>
+      <p className="eyebrow">{copy.eyebrow}</p>
+      <h1>{copy.title}</h1>
+      <p className="lead">{copy.lead}</p>
+      <Link className="button" href="/">{copy.backHome}</Link>
     </main>
   );
 }

@@ -1,48 +1,48 @@
 import Link from "next/link";
 import { BrandMark } from "@/app/components/brand-mark";
 import { FAN_ART_ENABLED } from "@/app/lib/fan-art";
+import { getLocale } from "@/app/lib/locale-server";
+import { UI_COPY } from "@/content/i18n";
 import { SITE } from "@/content/site";
-export function SiteFooter() {
+
+export async function SiteFooter() {
+  const locale = await getLocale();
+  const copy = UI_COPY[locale];
+
   return (
     <footer className="site-footer">
       <div className="shell">
         <div className="site-footer__grid">
           <div className="site-footer__brand">
             <BrandMark />
-            <p>{SITE.tagline}</p>
-            <p className="site-footer__demo">Boutique de démonstration : aucun paiement, aucune commande réelle.</p>
+            <p>{copy.siteTagline}</p>
+            <p className="site-footer__demo">{copy.footer.demoNotice}</p>
           </div>
-          <nav aria-label="Boutique">
-            <h2>Boutique</h2>
+          <nav aria-label={copy.nav.shopAria}>
+            <h2>{copy.footer.shopTitle}</h2>
             <ul>
-              <li><Link href="/boutique">Toute la boutique</Link></li>
-              <li><Link href="/panier">Panier</Link></li>
+              <li><Link href="/boutique">{copy.footer.allShop}</Link></li>
+              <li><Link href="/panier">{copy.footer.cart}</Link></li>
             </ul>
           </nav>
-          <nav aria-label="Univers">
-            <h2>Univers</h2>
+          <nav aria-label={copy.nav.universesAria}>
+            <h2>{copy.footer.universesTitle}</h2>
             <ul>
               <li><Link href="/league-of-legends">League of Legends</Link></li>
               <li><Link href="/valorant">Valorant</Link></li>
             </ul>
           </nav>
-          <nav aria-label="Informations légales">
-            <h2>Légal</h2>
+          <nav aria-label={copy.nav.legalAria}>
+            <h2>{copy.footer.legalTitle}</h2>
             <ul>
-              <li><Link href="/mentions-legales">Mentions légales</Link></li>
-              <li><Link href="/confidentialite">Confidentialité</Link></li>
+              <li><Link href="/mentions-legales">{copy.footer.legalNotice}</Link></li>
+              <li><Link href="/confidentialite">{copy.footer.privacy}</Link></li>
             </ul>
           </nav>
         </div>
         <div className="site-footer__legal">
           <p className="site-footer__copy">© {new Date().getFullYear()} {SITE.name}</p>
-          <p className="site-footer__riot">
-            {SITE.name} est un projet de fan, ni affilié à Riot Games ni approuvé par Riot Games. League of Legends, Valorant, leurs
-            personnages, leurs lieux et leurs illustrations sont des marques et des œuvres de Riot Games, Inc.
-            {FAN_ART_ENABLED
-              ? ` ${SITE.name} a été créé dans le cadre de la politique « Legal Jibber Jabber » de Riot Games, à l’aide de ressources appartenant à Riot Games. Riot Games ne cautionne ni ne sponsorise ce projet.`
-              : ""}
-          </p>
+          <p className="site-footer__riot">{copy.footer.riotDisclaimer(SITE.name, FAN_ART_ENABLED)}</p>
         </div>
       </div>
     </footer>
