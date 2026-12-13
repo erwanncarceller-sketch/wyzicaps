@@ -248,7 +248,12 @@ export const UI_COPY = {
       basedOn: (universe: string, fig: string) => `${universe} · inspired by ${fig}`,
       chooseOptionAria: "Choose a pack option",
       packFormatLabel: "Pack size",
-      taxNotice: (freeFrom: string, currency?: Currency) => {
+      taxNotice: (freeFrom: string, currency?: Currency, alwaysFree?: boolean) => {
+        if (alwaysFree) {
+          return currency === "EUR"
+            ? "Free worldwide tracked shipping."
+            : "Free US & worldwide tracked shipping.";
+        }
         if (!freeFrom) {
           return currency === "EUR" ? "Incl. VAT. Tracked EU & worldwide delivery." : "Tracked US & worldwide delivery.";
         }
@@ -329,6 +334,7 @@ export const UI_COPY = {
       freeShipping: "Free",
       total: "Total",
       freeHint: (freeFrom: string) => `Free shipping from ${freeFrom}.`,
+      alwaysFreeHint: "Free tracked shipping included on all orders.",
       checkout: "Checkout with Stripe",
       checkoutLoading: "Redirecting to Stripe…",
       checkoutCanceled: "Payment canceled. Your cart items are still saved.",
@@ -367,7 +373,7 @@ export const UI_COPY = {
       backToShop: "Back to shop",
     },
     footer: {
-      demoNotice: "Secure checkout via Stripe · Worldwide tracked delivery.",
+      demoNotice: "Secure checkout via Stripe · Free worldwide tracked shipping.",
       shopTitle: "Shop",
       allShop: "Full catalog",
       cart: "Cart",
@@ -480,8 +486,10 @@ export const UI_COPY = {
       basedOn: (universe: string, fig: string) => `${universe} · d’après ${fig}`,
       chooseOptionAria: "Choisir une option",
       packFormatLabel: "Format du pack",
-      taxNotice: (freeFrom: string) =>
-        freeFrom ? `TTC. Livraison offerte dès ${freeFrom}.` : "TTC. Livraison suivie.",
+      taxNotice: (freeFrom: string, _currency?: Currency, alwaysFree?: boolean) => {
+        if (alwaysFree) return "Livraison suivie gratuite partout.";
+        return freeFrom ? `TTC. Livraison offerte dès ${freeFrom}.` : "TTC. Livraison suivie.";
+      },
       addToCart: "Ajouter au panier",
       addedToCart: "Ajouté au panier",
       descriptionTitle: "Description",
@@ -555,6 +563,7 @@ export const UI_COPY = {
       freeShipping: "Offerte",
       total: "Total",
       freeHint: (freeFrom: string) => `Livraison offerte dès ${freeFrom}.`,
+      alwaysFreeHint: "Livraison suivie offerte sur toutes les commandes.",
       checkout: "Payer avec Stripe",
       checkoutLoading: "Redirection vers Stripe…",
       checkoutCanceled: "Paiement annulé. Votre panier est toujours conservé.",
@@ -593,7 +602,7 @@ export const UI_COPY = {
       backToShop: "Retour à la boutique",
     },
     footer: {
-      demoNotice: "Paiement sécurisé via Stripe · Prix TTC.",
+      demoNotice: "Paiement sécurisé via Stripe · Livraison suivie gratuite.",
       shopTitle: "Boutique",
       allShop: "Toute la boutique",
       cart: "Panier",
@@ -706,8 +715,10 @@ export const UI_COPY = {
       basedOn: (universe: string, fig: string) => `${universe} · inspiriert von ${fig}`,
       chooseOptionAria: "Option wählen",
       packFormatLabel: "Pack-Größe",
-      taxNotice: (freeFrom: string) =>
-        freeFrom ? `Inkl. MwSt. Kostenloser Versand ab ${freeFrom}.` : "Inkl. MwSt. Versicherter Versand.",
+      taxNotice: (freeFrom: string, _currency?: Currency, alwaysFree?: boolean) => {
+        if (alwaysFree) return "Kostenloser weltweiter Versand mit Sendungsverfolgung.";
+        return freeFrom ? `Inkl. MwSt. Kostenloser Versand ab ${freeFrom}.` : "Inkl. MwSt. Versicherter Versand.";
+      },
       addToCart: "In den Warenkorb",
       addedToCart: "Im Warenkorb",
       descriptionTitle: "Beschreibung",
@@ -781,6 +792,7 @@ export const UI_COPY = {
       freeShipping: "Kostenlos",
       total: "Gesamtsumme",
       freeHint: (freeFrom: string) => `Kostenloser Versand ab ${freeFrom}.`,
+      alwaysFreeHint: "Kostenloser Versand mit Sendungsverfolgung bei jeder Bestellung.",
       checkout: "Mit Stripe bezahlen",
       checkoutLoading: "Weiterleitung zu Stripe…",
       checkoutCanceled: "Zahlung abgebrochen. Dein Warenkorb bleibt gespeichert.",
@@ -819,7 +831,7 @@ export const UI_COPY = {
       backToShop: "Zurück zum Shop",
     },
     footer: {
-      demoNotice: "Sichere Zahlung über Stripe · Preise inkl. MwSt.",
+      demoNotice: "Sichere Zahlung über Stripe · Kostenloser weltweiter Versand.",
       shopTitle: "Shop",
       allShop: "Gesamter Katalog",
       cart: "Warenkorb",

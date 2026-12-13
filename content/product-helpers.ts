@@ -158,7 +158,7 @@ export type ShippingConfig = {
   readonly EUR: ShippingRule;
 };
 
-export const SHIPPING = { freeFromCents: 8000, flatCents: 490 } as const;
+export const SHIPPING = { freeFromCents: 0, flatCents: 0 } as const;
 
 export const DEFAULT_SHIPPING_CONFIG: ShippingConfig = {
   USD: { flatCents: SHIPPING.flatCents, freeFromCents: SHIPPING.freeFromCents },

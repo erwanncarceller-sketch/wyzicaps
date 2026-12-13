@@ -144,7 +144,8 @@ export function ProductDetail({
                   shippingRule.flatCents > 0 && shippingRule.freeFromCents > 0
                     ? formatLocalizedPrice(shippingRule.freeFromCents, locale, currency)
                     : "",
-                  currency
+                  currency,
+                  shippingRule.flatCents <= 0
                 )}
               </p>
               <AddToCartButton slug={product.slug} name={product.name} variantId={activeVariant?.id} variantLabel={activeVariant?.label} />

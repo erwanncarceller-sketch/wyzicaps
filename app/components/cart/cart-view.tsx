@@ -159,7 +159,9 @@ export function CartView({
           <div><dt>{copy.shipping}</dt><dd>{shipping === 0 ? copy.freeShipping : formatLocalizedPrice(shipping, locale, currency)}</dd></div>
           <div className="cart__total"><dt>{copy.total}</dt><dd>{formatLocalizedPrice(subtotal + shipping, locale, currency)}</dd></div>
         </dl>
-        {shippingRule.flatCents > 0 && shippingRule.freeFromCents > 0 ? (
+        {shippingRule.flatCents <= 0 ? (
+          <p className="cart__hint">{copy.alwaysFreeHint}</p>
+        ) : shippingRule.freeFromCents > 0 ? (
           <p className="cart__hint">{copy.freeHint(formatLocalizedPrice(shippingRule.freeFromCents, locale, currency))}</p>
         ) : null}
         <button className="button button--buy" type="button" disabled={loading} onClick={handleCheckout}>

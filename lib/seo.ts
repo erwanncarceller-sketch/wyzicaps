@@ -177,10 +177,29 @@ export function buildMerchantFeedXml({
   shippingRule?: ShippingRule;
 }): string {
   const cleanSiteUrl = siteUrl.replace(/\/+$/, "");
-  const shippingCountries =
-    currency === "USD"
-      ? ["US", "CA", "GB", "AU"]
-      : ["FR", "DE", "BE", "CH", "LU", "NL", "ES", "IT", "AT", "PT", "IE", "PL", "SE", "DK", "FI"];
+  const shippingCountries = [
+    "US",
+    "CA",
+    "GB",
+    "AU",
+    "NZ",
+    "FR",
+    "DE",
+    "BE",
+    "CH",
+    "LU",
+    "NL",
+    "ES",
+    "IT",
+    "AT",
+    "PT",
+    "IE",
+    "PL",
+    "SE",
+    "DK",
+    "FI",
+    "NO",
+  ];
 
   const itemXmlParts: string[] = [];
 

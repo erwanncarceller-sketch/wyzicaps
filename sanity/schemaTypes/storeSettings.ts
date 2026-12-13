@@ -15,7 +15,7 @@ export const storeSettingsType = defineType({
       title: "Frais de port US / International ($ USD)",
       type: "number",
       group: "us",
-      initialValue: 490,
+      initialValue: 0,
       description: "Tarif de livraison standard en $ USD (mettre 0 pour offrir la livraison partout).",
       validation: (Rule) => Rule.required().min(0).integer(),
       options: {
@@ -34,7 +34,7 @@ export const storeSettingsType = defineType({
       title: "Livraison gratuite US dès ($ USD)",
       type: "number",
       group: "us",
-      initialValue: 8000,
+      initialValue: 0,
       description: "Montant du panier en $ USD pour débloquer la livraison gratuite (mettre 0 pour désactiver le seuil).",
       validation: (Rule) => Rule.required().min(0).integer(),
       options: {
@@ -53,7 +53,7 @@ export const storeSettingsType = defineType({
       title: "Frais de port Europe (€ EUR)",
       type: "number",
       group: "eu",
-      initialValue: 490,
+      initialValue: 0,
       description: "Tarif de livraison standard en € EUR (mettre 0 pour offrir la livraison partout).",
       validation: (Rule) => Rule.required().min(0).integer(),
       options: {
@@ -72,7 +72,7 @@ export const storeSettingsType = defineType({
       title: "Livraison gratuite Europe dès (€ EUR)",
       type: "number",
       group: "eu",
-      initialValue: 8000,
+      initialValue: 0,
       description: "Montant du panier en € EUR pour débloquer la livraison gratuite (mettre 0 pour désactiver le seuil).",
       validation: (Rule) => Rule.required().min(0).integer(),
       options: {
