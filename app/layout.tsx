@@ -8,6 +8,7 @@ import { getCatalog } from "@/app/lib/catalog";
 import { getLocale } from "@/app/lib/locale-server";
 import { LOCALE_OPTIONS, UI_COPY } from "@/content/i18n";
 import { SITE } from "@/content/site";
+import { buildOrganizationJsonLd, serializeJsonLd } from "@/lib/seo";
 import "./globals.css";
 
 // Polices des univers, auto-hébergées (SIL Open Font License 1.1, licences dans app/fonts/) : compatibles avec font-src 'self'.
@@ -69,6 +70,10 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
     // une navigation ; le retour en haut de la nouvelle page est alors annulé et la page s'ouvre au milieu ou en bas.
     <html lang={locale} data-scroll-behavior="smooth" className={`${cinzel.variable} ${teko.variable}`}>
       <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(buildOrganizationJsonLd(siteUrl)) }}
+        />
         <LocaleProvider initialLocale={locale}>
           <CatalogProvider products={catalog.products} translations={catalog.translations}>
             <a className="skip-link" href="#contenu">{copy.skipLink}</a>

@@ -1,0 +1,219 @@
+import type { Locale } from "@/content/i18n";
+import { localizeProduct } from "@/content/product-i18n";
+import type { ProductCopy } from "@/content/product-translations";
+import {
+  SHIPPING,
+  getMinPriceCents,
+  getVariantMedia,
+  getVariantPhoto,
+  type Product,
+} from "@/content/products";
+import { SITE } from "@/content/site";
+
+function toAbsoluteUrl(src: string | undefined, siteUrl: string): string | null {
+  if (!src) return null;
+  try {
+    return new URL(src, siteUrl).toString();
+  } catch {
+    return null;
+  }
+}
+
+function escapeXml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&apos;");
+}
+
+export function serializeJsonLd(data: unknown): string {
+  return JSON.stringify(data).replace(/</g, "\\u003c");
+}
+
+export function buildOrganizationJsonLd(siteUrl: string) {
+  const cleanUrl = siteUrl.replace(/\/+$/, "");
+  return {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: SITE.name,
+    url: cleanUrl,
+    logo: `${cleanUrl}/brand/wyzicaps-logo.svg`,
+  };
+}
+
+export function buildBreadcrumbJsonLd(items: readonly { name: string; url: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, idx) => ({
+      "@type": "ListItem",
+      position: idx + 1,
+      name: item.name,
+      item: item.url,
+    })),
+  };
+}
+
+export function buildProductJsonLd({
+  product,
+  siteUrl,
+}: {
+  product: Product;
+  siteUrl: string;
+}) {
+  const cleanSiteUrl = siteUrl.replace(/\/+$/, "");
+  const productUrl = `${cleanSiteUrl}/boutique/${product.slug}`;
+
+  const imageSet = new Set<string>();
+  const addImage = (src: string | undefined) => {
+    const abs = toAbsoluteUrl(src, cleanSiteUrl);
+    if (abs) imageSet.add(abs);
+  };
+
+  addImage(product.photo);
+  for (const media of product.photos ?? []) {
+    if (media.kind !== "video") addImage(media.src);
+  }
+  for (const variant of product.variants ?? []) {
+    for (const media of variant.media ?? []) {
+      if (media.kind !== "video") addImage(media.src);
+    }
+  }
+
+  const variants = product.variants ?? [];
+  const offers =
+    variants.length > 1
+      ? {
+          "@type": "AggregateOffer",
+          priceCurrency: "EUR",
+          lowPrice: (Math.min(...variants.map((v) => v.priceCents)) / 100).toFixed(2),
+          highPrice: (Math.max(...variants.map((v) => v.priceCents)) / 100).toFixed(2),
+          offerCount: variants.length,
+          availability: "https://schema.org/InStock",
+          offers: variants.map((v) => ({
+            "@type": "Offer",
+            sku: `${product.slug}-${v.id}`,
+            name: v.label,
+            price: (v.priceCents / 100).toFixed(2),
+            priceCurrency: "EUR",
+            availability: "https://schema.org/InStock",
+            itemCondition: "https://schema.org/NewCondition",
+            url: productUrl,
+          })),
+        }
+      : {
+          "@type": "Offer",
+          sku: variants[0] ? `${product.slug}-${variants[0].id}` : product.slug,
+          price: ((variants[0]?.priceCents ?? getMinPriceCents(product)) / 100).toFixed(2),
+          priceCurrency: "EUR",
+          availability: "https://schema.org/InStock",
+          itemCondition: "https://schema.org/NewCondition",
+          url: productUrl,
+        };
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: product.name,
+    description: product.description.join(" ") || product.tagline,
+    sku: product.slug,
+    brand: {
+      "@type": "Brand",
+      name: SITE.name,
+    },
+    url: productUrl,
+    ...(imageSet.size > 0 ? { image: [...imageSet] } : {}),
+    offers,
+  };
+}
+
+export function buildMerchantFeedXml({
+  products,
+  translations,
+  siteUrl,
+  locale,
+}: {
+  products: readonly Product[];
+  translations: Readonly<Record<string, { readonly en: ProductCopy; readonly de: ProductCopy }>>;
+  siteUrl: string;
+  locale: Locale;
+}): string {
+  const cleanSiteUrl = siteUrl.replace(/\/+$/, "");
+  const shippingCountries = ["FR", "DE", "BE", "CH", "LU", "NL", "ES", "IT", "AT"];
+
+  const itemXmlParts: string[] = [];
+
+  for (const raw of products) {
+    const product = localizeProduct(raw, locale, translations);
+    const productUrl = `${cleanSiteUrl}/boutique/${raw.slug}`;
+    const variants = product.variants && product.variants.length > 0
+      ? product.variants
+      : [
+          {
+            id: "default",
+            label: product.layout || product.name,
+            priceCents: product.priceCents,
+            includes: product.includes,
+            media: product.photos,
+          },
+        ];
+
+    const isMultiVariant = variants.length > 1;
+
+    for (const variant of variants) {
+      const id = isMultiVariant ? `${raw.slug}-${variant.id}` : raw.slug;
+      const primaryPhoto = toAbsoluteUrl(getVariantPhoto(product, variant), cleanSiteUrl);
+      if (!primaryPhoto) continue;
+
+      const mediaList = getVariantMedia(product, variant)
+        .filter((m) => m.kind !== "video")
+        .map((m) => toAbsoluteUrl(m.src, cleanSiteUrl))
+        .filter((u): u is string => Boolean(u && u !== primaryPhoto));
+
+      const additionalImagesXml = mediaList
+        .slice(0, 4)
+        .map((u) => `      <g:additional_image_link>${escapeXml(u)}</g:additional_image_link>`)
+        .join("\n");
+
+      const title = isMultiVariant ? `${product.name} (${variant.label})` : product.name;
+      const description = product.description.join(" ") || product.tagline;
+      const shippingCents = variant.priceCents >= SHIPPING.freeFromCents ? 0 : SHIPPING.flatCents;
+
+      const shippingXml = shippingCountries
+        .map(
+          (country) =>
+            `      <g:shipping>\n        <g:country>${country}</g:country>\n        <g:service>Standard</g:service>\n        <g:price>${(shippingCents / 100).toFixed(2)} EUR</g:price>\n      </g:shipping>`
+        )
+        .join("\n");
+
+      itemXmlParts.push(`    <item>
+      <g:id>${escapeXml(id)}</g:id>
+      ${isMultiVariant ? `<g:item_group_id>${escapeXml(raw.slug)}</g:item_group_id>` : ""}
+      <g:title>${escapeXml(title)}</g:title>
+      <g:description>${escapeXml(description)}</g:description>
+      <g:link>${escapeXml(productUrl)}</g:link>
+      <g:image_link>${escapeXml(primaryPhoto)}</g:image_link>
+${additionalImagesXml ? `${additionalImagesXml}\n` : ""}      <g:availability>in_stock</g:availability>
+      <g:condition>new</g:condition>
+      <g:price>${(variant.priceCents / 100).toFixed(2)} EUR</g:price>
+      <g:brand>${escapeXml(SITE.name)}</g:brand>
+      <g:identifier_exists>false</g:identifier_exists>
+      <g:google_product_category>Electronics &gt; Electronics Accessories &gt; Computer Accessories &gt; Keyboard &amp; Mouse Accessories</g:google_product_category>
+${shippingXml}
+    </item>`);
+    }
+  }
+
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">
+  <channel>
+    <title>${escapeXml(SITE.name)} (${locale.toUpperCase()})</title>
+    <link>${escapeXml(cleanSiteUrl)}</link>
+    <description>${escapeXml(SITE.description)}</description>
+${itemXmlParts.join("\n")}
+  </channel>
+</rss>
+`;
+}

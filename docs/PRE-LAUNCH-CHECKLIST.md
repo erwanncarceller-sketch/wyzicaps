@@ -91,3 +91,30 @@ Uniquement **après** validation des étapes 1 à 4 :
 - **Cloudflare (Gratuit)** : DNS illimité (hors coût annuel du nom de domaine).
 - **Images produits** : servies directement en WebP redimensionné depuis `cdn.sanity.io` (`?w=1080&auto=format&q=82`) pour **zéro consommation** du quota Image Optimization de Vercel.
 - **Stripe Invoicing** : `invoice_creation` génère les factures PDF légales automatiquement contre **0,4 %** par facture (plafonné à 2 €), en plus de la commission carte standard. Peut être remplacé plus tard par une facture PDF générée côté Next.js si souhaité.
+
+---
+
+## 8. SEO, Google Search Console, Google Ads / Shopping & Avis clients
+
+### A. Google Search Console (indexation gratuite)
+- [ ] Uniquement **après** avoir passé `NEXT_PUBLIC_SITE_INDEXABLE=true` sur Vercel :
+  - Ajouter la propriété domaine **`wyzicaps.com`** dans Google Search Console (vérification DNS TXT dans Cloudflare).
+  - Soumettre le plan du site : **`https://wyzicaps.com/sitemap.xml`** (généré dynamiquement depuis Sanity).
+  - Les fiches produits intègrent déjà les balises **JSON-LD `Product` / `Offer` / `BreadcrumbList`** + les images **OpenGraph / Twitter** pour l’affichage enrichi Google et le partage social.
+
+### B. Google Merchant Center & Google Shopping (flux XML déjà prêt)
+- [ ] Créer un compte **Google Merchant Center** associé à `wyzicaps.com`.
+- [ ] Ajouter le flux produit automatique généré depuis Sanity :
+  - Flux principal (EN) : **`https://wyzicaps.com/api/merchant-feed.xml`**
+  - Flux FR (France / Belgique) : **`https://wyzicaps.com/api/merchant-feed.xml?lang=fr`**
+  - Flux DE (Allemagne) : **`https://wyzicaps.com/api/merchant-feed.xml?lang=de`**
+- [ ] Remplir la politique de retours / livraison dans Merchant Center (en phase avec vos futures CGV).
+
+### C. Google Ads (suivi des conversions & RGPD)
+- [ ] Avant d’activer des campagnes Google Ads : ajouter la balise Google Ads (`gtag`) sur la boutique avec **suivi de conversion achat** sur `/panier/merci`.
+- [ ] **Bannière cookies obligatoire (Consent Mode v2)** : conformément à `AGENTS.md`, aucune bannière cookies n’est affichée aujourd’hui car aucun traceur publicitaire n’est chargé. Dès qu’un tag Google Ads / Analytics est ajouté, il faut intégrer un bandeau de consentement RGPD avant tout dépôt.
+- [ ] **Vigilance annonces** : éviter d’utiliser des marques déposées tierces (« League of Legends », « Valorant ») dans les titres d’annonces sponsorisées pour éviter les blocages automatiques Google Ads.
+
+### D. Avis clients (étoiles sur Google & confiance)
+- [ ] Pour un e-commerce sans boutique physique, privilégier **Trustpilot** (offre gratuite de départ, compatible avec les étoiles Google Shopping / Google Ads) plutôt que Google Business Profile.
+- [ ] Optionnel plus tard : envoyer automatiquement un e-mail via Resend 7 jours après passage en statut `Livré` invitant le client à laisser un avis.

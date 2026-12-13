@@ -4,20 +4,25 @@ import { notFound } from "next/navigation";
 import { ProductCard } from "@/app/components/shop/product-card";
 import { ProductDetail } from "@/app/components/shop/product-detail";
 import { SiteHeader } from "@/app/components/site-header";
-import { getCatalog } from "@/app/lib/catalog";
+import { getCatalog, getCatalogProducts } from "@/app/lib/catalog";
 import { cssSized, getCardVisual, getSceneVisual, visualCredit } from "@/app/lib/fan-art";
 import { getLocale } from "@/app/lib/locale-server";
 import { CATEGORIES_COPY, UI_COPY } from "@/content/i18n";
+import { getPageCopy } from "@/content/pages";
 import { figureDisplayName, localizeProduct } from "@/content/product-i18n";
-import { PRODUCTS, getUniverse, type Product } from "@/content/products";
+import { getUniverse, getVariantPhoto, type Product } from "@/content/products";
 import { SITE } from "@/content/site";
+import { buildBreadcrumbJsonLd, buildProductJsonLd, serializeJsonLd } from "@/lib/seo";
 
-export const dynamicParams = false;
+export const dynamicParams = true;
+
+const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/+$/, "");
 
 type Params = { slug: string };
 
-export function generateStaticParams(): Params[] {
-  return PRODUCTS.map((product) => ({ slug: product.slug }));
+export async function generateStaticParams(): Promise<Params[]> {
+  const products = await getCatalogProducts();
+  return products.map((product) => ({ slug: product.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
@@ -27,11 +32,32 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   if (!raw) return {};
   const product = localizeProduct(raw, locale, catalog.translations);
   const url = `/boutique/${product.slug}`;
+  const primaryPhoto = getVariantPhoto(product, product.variants?.[0]) ?? product.photo;
+  let ogImage: string | undefined;
+  if (primaryPhoto) {
+    try {
+      ogImage = new URL(primaryPhoto, siteUrl).toString();
+    } catch {
+      ogImage = undefined;
+    }
+  }
+  const fullTitle = `${product.name} | ${SITE.name}`;
   return {
     title: product.name,
     description: product.tagline,
     alternates: { canonical: url },
-    openGraph: { title: `${product.name} | ${SITE.name}`, description: product.tagline, url }
+    openGraph: {
+      title: fullTitle,
+      description: product.tagline,
+      url,
+      ...(ogImage ? { images: [{ url: ogImage, width: 1024, height: 768, alt: product.name }] } : {}),
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: fullTitle,
+      description: product.tagline,
+      ...(ogImage ? { images: [ogImage] } : {}),
+    },
   };
 }
 
@@ -55,6 +81,17 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
   const credit = visualCredit(product, visual, locale);
   const isPrint = product.category === "tableaux";
   const related = relatedTo(product, catalog.products);
+  const localizedProduct = localizeProduct(product, locale, catalog.translations);
+  const homeLabel = getPageCopy("/", locale).label;
+  const universeLabel = getPageCopy(universe.route, locale).label;
+  const jsonLd = serializeJsonLd([
+    buildProductJsonLd({ product: localizedProduct, siteUrl }),
+    buildBreadcrumbJsonLd([
+      { name: homeLabel, url: siteUrl },
+      { name: universeLabel, url: `${siteUrl}${universe.route}` },
+      { name: localizedProduct.name, url: `${siteUrl}/boutique/${localizedProduct.slug}` },
+    ]),
+  ]);
 
   const sceneStyle = {
     "--glow": product.art.colors[2],
@@ -64,6 +101,7 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
       <SiteHeader current={`${universe.route}/${product.slug}`} />
       <main id="contenu" tabIndex={-1} data-universe={product.universe}>
         <ProductDetail
