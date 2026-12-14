@@ -274,7 +274,14 @@ export function buildMerchantFeedXml({
       const suffix = locale === "fr" ? "Keycaps PBT Custom" : "Custom PBT Keycaps";
       const profileTag = product.profile ? ` ${product.profile}` : "";
       const title = `${baseTitle} — ${suffix}${profileTag}`.slice(0, 150);
-      const description = product.description.join(" ") || product.tagline;
+      const baseDescription = product.description.join(" ") || product.tagline;
+      const unofficialNotice =
+        locale === "fr"
+          ? "Jeu de touches personnalisé non officiel inspiré par la communauté — produit non licencié, non affilié ni approuvé par Riot Games."
+          : locale === "de"
+            ? "Inoffizielles, von Fans inspiriertes Custom-Keycap-Set — kein offizielles Lizenzprodukt, nicht mit Riot Games verbunden oder unterstützt."
+            : "Unofficial fan-inspired custom keycap set — not an official licensed product and not affiliated with or endorsed by Riot Games.";
+      const description = `${baseDescription} ${unofficialNotice}`.trim().slice(0, 5000);
       const resolvedPrice = resolveVariantPricing(product, variant, currency);
       const shippingCents = computeShippingCents(resolvedPrice.priceCents, shippingRule);
       const regularCents = resolvedPrice.compareAtCents ?? resolvedPrice.priceCents;
