@@ -4,6 +4,7 @@ import { CookiePreferencesLink } from "@/app/components/cookie-preferences-link"
 import { FAN_ART_ENABLED } from "@/app/lib/fan-art";
 import { getLocale } from "@/app/lib/locale-server";
 import { UI_COPY } from "@/content/i18n";
+import { LEGAL } from "@/content/legal";
 import { SITE } from "@/content/site";
 
 export async function SiteFooter() {
@@ -18,6 +19,9 @@ export async function SiteFooter() {
             <BrandMark />
             <p>{copy.siteTagline}</p>
             <p className="site-footer__demo">{copy.footer.demoNotice}</p>
+            <p className="site-footer__demo">
+              <a href={`mailto:${LEGAL.publisher.email}`}>{LEGAL.publisher.email}</a>
+            </p>
           </div>
           <nav aria-label={copy.nav.shopAria}>
             <h2>{copy.footer.shopTitle}</h2>

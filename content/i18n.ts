@@ -251,8 +251,8 @@ export const UI_COPY = {
       taxNotice: (freeFrom: string, currency?: Currency, alwaysFree?: boolean) => {
         if (alwaysFree) {
           return currency === "EUR"
-            ? "Free worldwide tracked shipping."
-            : "Free US & worldwide tracked shipping.";
+            ? "Free worldwide tracked shipping (11–22 days)."
+            : "Free US & worldwide tracked shipping (11–22 days).";
         }
         if (!freeFrom) {
           return currency === "EUR" ? "Incl. VAT. Tracked EU & worldwide delivery." : "Tracked US & worldwide delivery.";
@@ -366,7 +366,7 @@ export const UI_COPY = {
       freeShipping: "Free",
       total: "Total",
       freeHint: (freeFrom: string) => `Free shipping from ${freeFrom}.`,
-      alwaysFreeHint: "Free tracked shipping included on all orders.",
+      alwaysFreeHint: "Free tracked shipping included on all orders (11–22 days).",
       checkout: "Checkout with Stripe",
       checkoutLoading: "Redirecting to Stripe…",
       checkoutCanceled: "Payment canceled. Your cart items are still saved.",
@@ -405,7 +405,7 @@ export const UI_COPY = {
       backToShop: "Back to shop",
     },
     footer: {
-      demoNotice: "Secure checkout via Stripe · Free worldwide tracked shipping.",
+      demoNotice: "Secure checkout via Stripe · Free worldwide tracked shipping (11–22 days).",
       shopTitle: "Shop",
       allShop: "Full catalog",
       cart: "Cart",
@@ -533,7 +533,7 @@ export const UI_COPY = {
       chooseOptionAria: "Choisir une option",
       packFormatLabel: "Format du pack",
       taxNotice: (freeFrom: string, _currency?: Currency, alwaysFree?: boolean) => {
-        if (alwaysFree) return "Livraison suivie gratuite partout.";
+        if (alwaysFree) return "Livraison suivie gratuite (11 à 22 jours).";
         return freeFrom ? `TTC. Livraison offerte dès ${freeFrom}.` : "TTC. Livraison suivie.";
       },
       addToCart: "Ajouter au panier",
@@ -641,7 +641,7 @@ export const UI_COPY = {
       freeShipping: "Offerte",
       total: "Total",
       freeHint: (freeFrom: string) => `Livraison offerte dès ${freeFrom}.`,
-      alwaysFreeHint: "Livraison suivie offerte sur toutes les commandes.",
+      alwaysFreeHint: "Livraison suivie offerte sur toutes les commandes (11 à 22 jours).",
       checkout: "Payer avec Stripe",
       checkoutLoading: "Redirection vers Stripe…",
       checkoutCanceled: "Paiement annulé. Votre panier est toujours conservé.",
@@ -680,7 +680,7 @@ export const UI_COPY = {
       backToShop: "Retour à la boutique",
     },
     footer: {
-      demoNotice: "Paiement sécurisé via Stripe · Livraison suivie gratuite.",
+      demoNotice: "Paiement sécurisé via Stripe · Livraison suivie gratuite (11 à 22 jours).",
       shopTitle: "Boutique",
       allShop: "Toute la boutique",
       cart: "Panier",
@@ -808,7 +808,7 @@ export const UI_COPY = {
       chooseOptionAria: "Option wählen",
       packFormatLabel: "Pack-Größe",
       taxNotice: (freeFrom: string, _currency?: Currency, alwaysFree?: boolean) => {
-        if (alwaysFree) return "Kostenloser weltweiter Versand mit Sendungsverfolgung.";
+        if (alwaysFree) return "Kostenloser Versand mit Sendungsverfolgung (11–22 Tage).";
         return freeFrom ? `Inkl. MwSt. Kostenloser Versand ab ${freeFrom}.` : "Inkl. MwSt. Versicherter Versand.";
       },
       addToCart: "In den Warenkorb",
@@ -916,7 +916,7 @@ export const UI_COPY = {
       freeShipping: "Kostenlos",
       total: "Gesamtsumme",
       freeHint: (freeFrom: string) => `Kostenloser Versand ab ${freeFrom}.`,
-      alwaysFreeHint: "Kostenloser Versand mit Sendungsverfolgung bei jeder Bestellung.",
+      alwaysFreeHint: "Kostenloser Versand mit Sendungsverfolgung bei jeder Bestellung (11–22 Tage).",
       checkout: "Mit Stripe bezahlen",
       checkoutLoading: "Weiterleitung zu Stripe…",
       checkoutCanceled: "Zahlung abgebrochen. Dein Warenkorb bleibt gespeichert.",
@@ -955,7 +955,7 @@ export const UI_COPY = {
       backToShop: "Zurück zum Shop",
     },
     footer: {
-      demoNotice: "Sichere Zahlung über Stripe · Kostenloser weltweiter Versand.",
+      demoNotice: "Sichere Zahlung über Stripe · Kostenloser Versand (11–22 Tage).",
       shopTitle: "Shop",
       allShop: "Gesamter Katalog",
       cart: "Warenkorb",
@@ -1006,28 +1006,28 @@ export function buildProductFaqItems(
   if (locale === "fr") {
     if (rule.flatCents <= 0) {
       shippingAnswer =
-        "La livraison suivie est offerte sur toutes les commandes. Dès le paiement Stripe validé, vous recevez votre facture PDF et votre lien de suivi personnel, mis à jour en direct avec le lien transporteur dès l’expédition.";
+        "La livraison suivie est offerte sur toutes les commandes. Délai estimé : 11 à 22 jours (préparation et transport inclus). Dès le paiement Stripe validé, vous recevez votre facture PDF et votre lien de suivi personnel, mis à jour en direct avec le lien transporteur dès l’expédition.";
     } else if (rule.freeFromCents > 0) {
-      shippingAnswer = `La livraison est à ${flatStr} et offerte dès ${freeStr}. Dès le paiement Stripe validé, vous recevez votre facture PDF et votre lien de suivi personnel, mis à jour en direct avec le lien transporteur dès l’expédition.`;
+      shippingAnswer = `La livraison est à ${flatStr} et offerte dès ${freeStr}. Délai estimé : 11 à 22 jours (préparation et transport inclus). Dès le paiement Stripe validé, vous recevez votre facture PDF et votre lien de suivi personnel, mis à jour en direct avec le lien transporteur dès l’expédition.`;
     } else {
-      shippingAnswer = `La livraison suivie est au tarif unique de ${flatStr}. Dès le paiement Stripe validé, vous recevez votre facture PDF et votre lien de suivi personnel, mis à jour en direct avec le lien transporteur dès l’expédition.`;
+      shippingAnswer = `La livraison suivie est au tarif unique de ${flatStr}. Délai estimé : 11 à 22 jours (préparation et transport inclus). Dès le paiement Stripe validé, vous recevez votre facture PDF et votre lien de suivi personnel, mis à jour en direct avec le lien transporteur dès l’expédition.`;
     }
   } else if (locale === "de") {
     if (rule.flatCents <= 0) {
       shippingAnswer =
-        "Der versicherte Versand ist bei allen Bestellungen kostenlos. Nach der Stripe-Zahlung erhältst du deine PDF-Rechnung sowie deine persönliche Statusseite mit Live-Tracking-Link nach dem Versand.";
+        "Der versicherte Versand ist bei allen Bestellungen kostenlos. Geschätzte Lieferzeit: 11–22 Tage (inkl. Bearbeitung und Versand). Nach der Stripe-Zahlung erhältst du deine PDF-Rechnung sowie deine persönliche Statusseite mit Live-Tracking-Link nach dem Versand.";
     } else if (rule.freeFromCents > 0) {
-      shippingAnswer = `Der Versand kostet pauschal ${flatStr} und ist ab ${freeStr} kostenlos. Nach der Stripe-Zahlung erhältst du deine PDF-Rechnung sowie deine persönliche Statusseite mit Live-Tracking-Link nach dem Versand.`;
+      shippingAnswer = `Der Versand kostet pauschal ${flatStr} und ist ab ${freeStr} kostenlos. Geschätzte Lieferzeit: 11–22 Tage (inkl. Bearbeitung und Versand). Nach der Stripe-Zahlung erhältst du deine PDF-Rechnung sowie deine persönliche Statusseite mit Live-Tracking-Link nach dem Versand.`;
     } else {
-      shippingAnswer = `Der versicherte Versand kostet pauschal ${flatStr}. Nach der Stripe-Zahlung erhältst du deine PDF-Rechnung sowie deine persönliche Statusseite mit Live-Tracking-Link nach dem Versand.`;
+      shippingAnswer = `Der versicherte Versand kostet pauschal ${flatStr}. Geschätzte Lieferzeit: 11–22 Tage (inkl. Bearbeitung und Versand). Nach der Stripe-Zahlung erhältst du deine PDF-Rechnung sowie deine persönliche Statusseite mit Live-Tracking-Link nach dem Versand.`;
     }
   } else if (rule.flatCents <= 0) {
     shippingAnswer =
-      "Tracked shipping is free on all orders. After checkout via Stripe, you receive a confirmation email with your PDF invoice and a live tracking page that updates with your carrier link once shipped.";
+      "Tracked shipping is free on all orders. Estimated delivery: 11–22 days (including processing and transit). After checkout via Stripe, you receive a confirmation email with your PDF invoice and a live tracking page that updates with your carrier link once shipped.";
   } else if (rule.freeFromCents > 0) {
-    shippingAnswer = `Shipping is ${flatStr} flat rate and free from ${freeStr}. After checkout via Stripe, you receive a confirmation email with your PDF invoice and a live tracking page that updates with your carrier link once shipped.`;
+    shippingAnswer = `Shipping is ${flatStr} flat rate and free from ${freeStr}. Estimated delivery: 11–22 days (including processing and transit). After checkout via Stripe, you receive a confirmation email with your PDF invoice and a live tracking page that updates with your carrier link once shipped.`;
   } else {
-    shippingAnswer = `Tracked shipping is ${flatStr} flat rate. After checkout via Stripe, you receive a confirmation email with your PDF invoice and a live tracking page that updates with your carrier link once shipped.`;
+    shippingAnswer = `Tracked shipping is ${flatStr} flat rate. Estimated delivery: 11–22 days (including processing and transit). After checkout via Stripe, you receive a confirmation email with your PDF invoice and a live tracking page that updates with your carrier link once shipped.`;
   }
 
   return UI_COPY[locale].productFaq.items.map((item, idx) =>

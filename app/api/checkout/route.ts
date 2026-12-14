@@ -126,6 +126,10 @@ export async function POST(request: Request) {
           type: "fixed_amount",
           fixed_amount: { amount: shippingCents, currency: stripeCurrency },
           display_name: shippingLabel,
+          delivery_estimate: {
+            minimum: { unit: "day", value: 11 },
+            maximum: { unit: "day", value: 22 },
+          },
         },
       },
     ],
