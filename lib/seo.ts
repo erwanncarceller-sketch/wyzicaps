@@ -79,14 +79,24 @@ export function buildFaqJsonLd(items: readonly { question: string; answer: strin
   };
 }
 
+export type JsonLdReview = {
+  readonly author: string;
+  readonly rating: number;
+  readonly title?: string;
+  readonly body: string;
+  readonly createdAt: string;
+};
+
 export function buildProductJsonLd({
   product,
   siteUrl,
   currency = "USD",
+  reviews,
 }: {
   product: Product;
   siteUrl: string;
   currency?: Currency;
+  reviews?: readonly JsonLdReview[];
 }) {
   const cleanSiteUrl = siteUrl.replace(/\/+$/, "");
   const productUrl = `${cleanSiteUrl}/boutique/${product.slug}`;
@@ -151,6 +161,12 @@ export function buildProductJsonLd({
           url: currencyQuery ? `${productUrl}?${currencyQuery}` : productUrl,
         };
 
+  const reviewCount = reviews?.length ?? 0;
+  const ratingValue =
+    reviewCount > 0 && reviews
+      ? (reviews.reduce((sum, item) => sum + item.rating, 0) / reviewCount).toFixed(1)
+      : undefined;
+
   return {
     "@context": "https://schema.org",
     "@type": "Product",
@@ -164,6 +180,33 @@ export function buildProductJsonLd({
     url: productUrl,
     ...(imageSet.size > 0 ? { image: [...imageSet] } : {}),
     offers,
+    ...(reviewCount > 0 && ratingValue && reviews
+      ? {
+          aggregateRating: {
+            "@type": "AggregateRating",
+            ratingValue,
+            reviewCount,
+            bestRating: "5",
+            worstRating: "1",
+          },
+          review: reviews.slice(0, 10).map((item) => ({
+            "@type": "Review",
+            author: {
+              "@type": "Person",
+              name: item.author,
+            },
+            datePublished: item.createdAt.slice(0, 10),
+            ...(item.title ? { name: item.title } : {}),
+            reviewBody: item.body,
+            reviewRating: {
+              "@type": "Rating",
+              ratingValue: String(item.rating),
+              bestRating: "5",
+              worstRating: "1",
+            },
+          })),
+        }
+      : {}),
   };
 }
 

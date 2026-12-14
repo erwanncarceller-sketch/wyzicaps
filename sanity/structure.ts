@@ -111,4 +111,23 @@ export const structure: StructureResolver = (S) =>
             .title("Toutes les commandes")
             .defaultOrdering([{ field: "createdAt", direction: "desc" }])
         ),
+      S.divider(),
+      S.listItem()
+        .title("Avis à modérer")
+        .child(
+          S.documentList()
+            .title("Avis à modérer")
+            .schemaType("review")
+            .filter('_type == "review" && approved != true')
+            .defaultOrdering([{ field: "createdAt", direction: "desc" }])
+        ),
+      S.listItem()
+        .title("Avis publiés")
+        .child(
+          S.documentList()
+            .title("Avis publiés")
+            .schemaType("review")
+            .filter('_type == "review" && approved == true')
+            .defaultOrdering([{ field: "createdAt", direction: "desc" }])
+        ),
     ]);

@@ -296,6 +296,38 @@ export const UI_COPY = {
       hintVideo: "Swipe or use ← / → keys to switch media",
       hintImage: "Tap or click image to zoom ×2",
     },
+    reviews: {
+      eyebrow: "Customer Reviews",
+      title: "Player reviews",
+      summaryText: (avg: number, count: number) =>
+        `${avg.toFixed(1)} / 5 · ${count} ${count > 1 ? "reviews" : "review"}`,
+      pillAria: (avg: number, count: number) =>
+        `Rated ${avg.toFixed(1)} out of 5 across ${count} ${count > 1 ? "reviews" : "review"} — jump to reviews`,
+      emptyText: "No reviews yet. Be the first to share your setup with this pack.",
+      toggleOpen: "Write a review",
+      toggleClose: "Cancel",
+      ratingLabel: "Your rating",
+      starLabel: (stars: number) => `${stars} ${stars > 1 ? "stars" : "star"} out of 5`,
+      authorLabel: "Name or handle",
+      authorPlaceholder: "Alex R.",
+      titleLabel: "Headline (optional)",
+      titlePlaceholder: "Crisp dye-sub art and solid PBT feel",
+      bodyLabel: "Your review",
+      bodyPlaceholder: "Tell other players about the print quality, fit, and look on your keyboard...",
+      emailLabel: "Order email (optional — unlocks Verified Purchase badge, never published)",
+      emailPlaceholder: "you@example.com",
+      submit: "Submit review",
+      submitting: "Submitting…",
+      successMessage: (verified: boolean) =>
+        verified
+          ? "Thank you! Verified purchase confirmed — your review will appear after quick moderation."
+          : "Thank you! Your review has been received and will appear after quick moderation.",
+      errorRateLimit: "Too many submissions from your connection. Please try again shortly.",
+      errorInvalid: "Please select 1–5 stars, enter your name (2+ chars), and write at least 10 characters.",
+      errorGeneric: "Could not submit your review right now. Please try again.",
+      verifiedBadge: "Verified purchase",
+      starsAria: (rating: number) => `${rating} out of 5 stars`,
+    },
     productFaq: {
       eyebrow: "FAQ",
       title: "Compatibility & Shipping",
@@ -539,6 +571,38 @@ export const UI_COPY = {
       hintVideo: "Balayez ou utilisez ← / → pour changer de média",
       hintImage: "Touchez ou cliquez l’image pour zoomer ×2",
     },
+    reviews: {
+      eyebrow: "Avis clients",
+      title: "Retours des joueurs",
+      summaryText: (avg: number, count: number) =>
+        `${avg.toFixed(1)} / 5 · ${count} avis`,
+      pillAria: (avg: number, count: number) =>
+        `Noté ${avg.toFixed(1)} sur 5 sur ${count} avis — voir les avis`,
+      emptyText: "Aucun avis pour le moment. Soyez le premier à partager votre setup.",
+      toggleOpen: "Laisser un avis",
+      toggleClose: "Annuler",
+      ratingLabel: "Votre note",
+      starLabel: (stars: number) => `${stars} ${stars > 1 ? "étoiles" : "étoile"} sur 5`,
+      authorLabel: "Prénom ou pseudo",
+      authorPlaceholder: "Lucas M.",
+      titleLabel: "Titre (optionnel)",
+      titlePlaceholder: "Rendu net et touches épaisses",
+      bodyLabel: "Votre commentaire",
+      bodyPlaceholder: "Partagez votre ressenti sur la qualité d’impression, le toucher PBT et le montage...",
+      emailLabel: "E-mail de commande (optionnel — active le badge Achat vérifié, jamais publié)",
+      emailPlaceholder: "vous@exemple.com",
+      submit: "Publier mon avis",
+      submitting: "Envoi…",
+      successMessage: (verified: boolean) =>
+        verified
+          ? "Merci ! Achat vérifié confirmé — votre avis sera publié après validation rapide."
+          : "Merci ! Votre avis a bien été enregistré et apparaîtra après validation rapide.",
+      errorRateLimit: "Trop d’envois récents. Veuillez réessayer dans quelques minutes.",
+      errorInvalid: "Merci d’indiquer une note (1 à 5), un prénom (2+ car.) et au moins 10 caractères d’avis.",
+      errorGeneric: "Impossible d’enregistrer votre avis pour le moment. Réessayez.",
+      verifiedBadge: "Achat vérifié",
+      starsAria: (rating: number) => `${rating} sur 5 étoiles`,
+    },
     productFaq: {
       eyebrow: "FAQ",
       title: "Compatibilité & Livraison",
@@ -781,6 +845,38 @@ export const UI_COPY = {
       zoomToggleAria: (isZoomed: boolean) => (isZoomed ? "Zoom zurücksetzen" : "Bild ×2 vergrößern"),
       hintVideo: "Wische oder nutze ← / → zum Wechseln",
       hintImage: "Tippe oder klicke auf das Bild für ×2-Zoom",
+    },
+    reviews: {
+      eyebrow: "Kundenbewertungen",
+      title: "Spieler-Bewertungen",
+      summaryText: (avg: number, count: number) =>
+        `${avg.toFixed(1)} / 5 · ${count} ${count > 1 ? "Bewertungen" : "Bewertung"}`,
+      pillAria: (avg: number, count: number) =>
+        `${avg.toFixed(1)} von 5 bei ${count} ${count > 1 ? "Bewertungen" : "Bewertung"} — zu den Bewertungen`,
+      emptyText: "Noch keine Bewertungen. Teile als Erster dein Setup mit diesem Set.",
+      toggleOpen: "Bewertung schreiben",
+      toggleClose: "Abbrechen",
+      ratingLabel: "Deine Bewertung",
+      starLabel: (stars: number) => `${stars} von 5 Sternen`,
+      authorLabel: "Name oder Nickname",
+      authorPlaceholder: "Jonas K.",
+      titleLabel: "Überschrift (optional)",
+      titlePlaceholder: "Gestochen scharfer Druck und sattes PBT-Gefühl",
+      bodyLabel: "Deine Erfahrung",
+      bodyPlaceholder: "Wie gefallen dir Verarbeitung, Passform und Look auf deiner Tastatur?",
+      emailLabel: "Bestell-E-Mail (optional — für „Verifizierter Kauf“, wird nicht veröffentlicht)",
+      emailPlaceholder: "du@beispiel.de",
+      submit: "Bewertung absenden",
+      submitting: "Wird gesendet…",
+      successMessage: (verified: boolean) =>
+        verified
+          ? "Danke! Verifizierter Kauf bestätigt — deine Bewertung erscheint nach kurzer Freigabe."
+          : "Danke! Deine Bewertung wurde gespeichert und erscheint nach kurzer Freigabe.",
+      errorRateLimit: "Zu viele Anfragen. Bitte versuche es in wenigen Minuten erneut.",
+      errorInvalid: "Bitte wähle 1–5 Sterne, einen Namen (ab 2 Zeichen) und mindestens 10 Zeichen Text.",
+      errorGeneric: "Deine Bewertung konnte gerade nicht gesendet werden. Bitte versuche es erneut.",
+      verifiedBadge: "Verifizierter Kauf",
+      starsAria: (rating: number) => `${rating} von 5 Sternen`,
     },
     productFaq: {
       eyebrow: "FAQ",

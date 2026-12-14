@@ -1,10 +1,11 @@
 import type { SchemaTypeDefinition, Template } from "sanity";
 import { orderType } from "./order";
 import { productType } from "./product";
+import { reviewType } from "./review";
 import { storeSettingsType } from "./storeSettings";
 
 export const schema: { types: SchemaTypeDefinition[] } = {
-  types: [productType, orderType, storeSettingsType],
+  types: [productType, orderType, reviewType, storeSettingsType],
 };
 
 export const productTemplates: Template[] = [

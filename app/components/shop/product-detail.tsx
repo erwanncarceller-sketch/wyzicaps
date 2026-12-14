@@ -6,6 +6,7 @@ import Link from "next/link";
 import { AddToCartButton } from "@/app/components/cart/add-to-cart-button";
 import { useCatalog, useShipping, useTracking } from "@/app/components/catalog-provider";
 import { useCurrency, useLocale } from "@/app/components/locale-provider";
+import type { ReviewSummary } from "@/app/lib/reviews";
 import { ProductZoom } from "@/app/components/shop/product-zoom";
 import { CATEGORIES_COPY, UI_COPY, UNIVERSES_COPY, formatLocalizedPrice, type Currency, type Locale } from "@/content/i18n";
 import { figureDisplayName, localizeBadge, localizeProduct } from "@/content/product-i18n";
@@ -32,6 +33,7 @@ type ProductDetailProps = {
   printImage?: string;
   sceneStyle: CSSProperties;
   credit?: string;
+  reviewSummary?: ReviewSummary;
 };
 
 function specsOf(product: Product, universe: UniverseInfo, figureName: string, locale: Locale, layout?: string): [string, string][] {
@@ -68,7 +70,8 @@ export function ProductDetail({
   initialCurrency,
   printImage,
   sceneStyle,
-  credit
+  credit,
+  reviewSummary
 }: ProductDetailProps) {
   const locale = useLocale();
   const contextCurrency = useCurrency();
@@ -132,6 +135,18 @@ export function ProductDetail({
               <p className="eyebrow">{copy.basedOn(universe.name, figureName)}</p>
               {badgeText ? <span className="badge">{badgeText}</span> : null}
               <h1 id="product-title">{product.name}</h1>
+              {reviewSummary && reviewSummary.count > 0 ? (
+                <a
+                  href="#reviews"
+                  className="product-rating-pill"
+                  aria-label={UI_COPY[locale].reviews.pillAria(reviewSummary.average, reviewSummary.count)}
+                >
+                  <span className="review-stars" aria-hidden="true">
+                    {"★".repeat(Math.round(reviewSummary.average))}
+                  </span>
+                  <span>{UI_COPY[locale].reviews.summaryText(reviewSummary.average, reviewSummary.count)}</span>
+                </a>
+              ) : null}
               <p className="lead">{product.tagline}</p>
 
               {hasVariants && product.variants ? (

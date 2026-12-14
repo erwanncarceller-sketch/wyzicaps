@@ -4,8 +4,10 @@ import { notFound } from "next/navigation";
 import { ProductCard } from "@/app/components/shop/product-card";
 import { ProductDetail } from "@/app/components/shop/product-detail";
 import { ProductFaq } from "@/app/components/shop/product-faq";
+import { ProductReviews } from "@/app/components/shop/product-reviews";
 import { SiteHeader } from "@/app/components/site-header";
 import { getCatalog, getCatalogProducts, getShippingConfig } from "@/app/lib/catalog";
+import { getProductReviews, summarizeReviews } from "@/app/lib/reviews";
 import { cssSized, getCardVisual, getSceneVisual, visualCredit } from "@/app/lib/fan-art";
 import { getCurrency, getLocale } from "@/app/lib/locale-server";
 import { CATEGORIES_COPY, UI_COPY, buildProductFaqItems, parseCurrency } from "@/content/i18n";
@@ -77,12 +79,13 @@ export default async function ProductPage({
   params: Promise<Params>;
   searchParams?: Promise<{ pack?: string; currency?: string }>;
 }) {
-  const [{ slug }, resolvedSearchParams, locale, catalog, shipping] = await Promise.all([
+  const [{ slug }, resolvedSearchParams, locale, catalog, shipping, reviews] = await Promise.all([
     params,
     searchParams ?? Promise.resolve(undefined),
     getLocale(),
     getCatalog(),
     getShippingConfig(),
+    params.then(({ slug: productSlug }) => getProductReviews(productSlug)),
   ]);
   const initialPack = resolvedSearchParams?.pack;
   const queryCurrency = resolvedSearchParams?.currency;
@@ -90,6 +93,7 @@ export default async function ProductPage({
   const activeCurrency = queryCurrency ? parseCurrency(queryCurrency, locale) : cookieCurrency;
   const product = catalog.products.find((p) => p.slug === slug);
   if (!product) notFound();
+  const reviewSummary = summarizeReviews(reviews);
   const copy = UI_COPY[locale].product;
   const universe = getUniverse(product.universe);
   const categoryLabel = CATEGORIES_COPY[locale][product.category].label;
@@ -101,7 +105,7 @@ export default async function ProductPage({
   const homeLabel = getPageCopy("/", locale).label;
   const universeLabel = getPageCopy(universe.route, locale).label;
   const jsonLd = serializeJsonLd([
-    buildProductJsonLd({ product: localizedProduct, siteUrl, currency: activeCurrency }),
+    buildProductJsonLd({ product: localizedProduct, siteUrl, currency: activeCurrency, reviews }),
     buildBreadcrumbJsonLd([
       { name: homeLabel, url: siteUrl },
       { name: universeLabel, url: `${siteUrl}${universe.route}` },
@@ -134,6 +138,12 @@ export default async function ProductPage({
           printImage={visual.print?.large}
           sceneStyle={sceneStyle}
           credit={credit}
+          reviewSummary={reviewSummary}
+        />
+        <ProductReviews
+          productSlug={product.slug}
+          productName={localizedProduct.name}
+          initialReviews={reviews}
         />
         <ProductFaq currency={activeCurrency} />
         {related.length > 0 ? (
