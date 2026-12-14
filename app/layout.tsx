@@ -10,6 +10,7 @@ import { getCurrency, getLocale } from "@/app/lib/locale-server";
 import { LOCALE_OPTIONS, UI_COPY } from "@/content/i18n";
 import { SITE } from "@/content/site";
 import { buildOrganizationJsonLd, preconnectSanityCdn, serializeJsonLd } from "@/lib/seo";
+import { buildGoogleConsentBootstrapScript, getGtmScriptSrc } from "@/lib/tracking";
 import "./globals.css";
 
 // Polices des univers, auto-hébergées (SIL Open Font License 1.1, licences dans app/fonts/) : compatibles avec font-src 'self'.
@@ -90,6 +91,17 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
     // data-scroll-behavior : depuis Next 16, sans cet attribut, le défilement doux (globals.css) reste actif pendant
     // une navigation ; le retour en haut de la nouvelle page est alors annulé et la page s'ouvre au milieu ou en bas.
     <html lang={locale} data-scroll-behavior="smooth" className={`${cinzel.variable} ${teko.variable}`}>
+      <head>
+        {tracking.gtmId ? (
+          <>
+            <script
+              id="wyzicaps-consent-default"
+              dangerouslySetInnerHTML={{ __html: buildGoogleConsentBootstrapScript(tracking.gtmId) }}
+            />
+            <script async src={getGtmScriptSrc(tracking.gtmId)} data-wyzicaps-gtm="true" />
+          </>
+        ) : null}
+      </head>
       <body>
         <script
           type="application/ld+json"

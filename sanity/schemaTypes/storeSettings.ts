@@ -232,6 +232,15 @@ export const storeSettingsType = defineType({
       components: { input: ShippingAmountInput },
     }),
     defineField({
+      name: "gtmId",
+      title: "Google Tag Manager ID",
+      type: "string",
+      group: "tracking",
+      initialValue: "GTM-W55CM3WP",
+      placeholder: "GTM-W55CM3WP",
+      description: "Conteneur Google Tag Manager (format GTM-XXXXXXX).",
+    }),
+    defineField({
       name: "googleAdsId",
       title: "Google Ads ID",
       type: "string",

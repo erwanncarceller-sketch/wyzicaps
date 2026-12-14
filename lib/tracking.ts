@@ -1,4 +1,5 @@
 export type TrackingConfig = {
+  readonly gtmId?: string;
   readonly googleAdsId?: string;
   readonly googleAdsPurchaseLabel?: string;
   readonly ga4Id?: string;
@@ -15,13 +16,16 @@ export type TrackingItem = {
   readonly quantity: number;
 };
 
+export const DEFAULT_GTM_ID = "GTM-W55CM3WP";
 export const CONSENT_COOKIE = "wyzicaps_consent";
 export const OPEN_CONSENT_EVENT = "wyzicaps:open-cookie-settings";
 export const TRACKED_ORDERS_KEY = "wyzicaps:tracked_orders:v1";
 export const GTAG_SCRIPT_BASE = "https://www.googletagmanager.com/gtag/js";
+export const GTM_SCRIPT_BASE = "https://www.googletagmanager.com/gtm.js";
 export const META_PIXEL_SCRIPT = "https://connect.facebook.net/en_US/fbevents.js";
 
 const GTAG_SCRIPT_ATTR = "data-wyzicaps-gtag";
+const GTM_SCRIPT_ATTR = "data-wyzicaps-gtm";
 const META_SCRIPT_ATTR = "data-wyzicaps-meta";
 
 type GtagFn = (...args: unknown[]) => void;
@@ -36,7 +40,7 @@ type FbqFn = ((...args: unknown[]) => void) & {
 
 declare global {
   interface Window {
-    dataLayer?: unknown[][];
+    dataLayer?: unknown[];
     gtag?: GtagFn;
     fbq?: FbqFn;
     _fbq?: FbqFn;
@@ -44,6 +48,12 @@ declare global {
     __wyzicapsGtagConsentInitialized?: boolean;
     __wyzicapsMetaPixelId?: string;
   }
+}
+
+export function sanitizeGtmId(value: unknown): string | undefined {
+  if (typeof value !== "string") return undefined;
+  const trimmed = value.trim().toUpperCase();
+  return /^GTM-[A-Z0-9_-]{4,20}$/.test(trimmed) ? trimmed : undefined;
 }
 
 export function sanitizeGoogleAdsId(value: unknown): string | undefined {
@@ -71,7 +81,27 @@ export function sanitizeMetaPixelId(value: unknown): string | undefined {
 }
 
 export function hasActiveTrackers(config: TrackingConfig): boolean {
-  return Boolean(config.googleAdsId || config.ga4Id || config.metaPixelId);
+  return Boolean(config.gtmId || config.googleAdsId || config.ga4Id || config.metaPixelId);
+}
+
+export function getGtmScriptSrc(gtmId: string): string {
+  return `${GTM_SCRIPT_BASE}?id=${encodeURIComponent(gtmId)}`;
+}
+
+export function buildGoogleConsentBootstrapScript(gtmId?: string): string {
+  const gtmPush = gtmId
+    ? `window.dataLayer.push({"gtm.start":Date.now(),event:"gtm.js"});`
+    : "";
+  return [
+    `window.dataLayer=window.dataLayer||[];`,
+    `window.gtag=window.gtag||function(){window.dataLayer.push(arguments);};`,
+    `if(!window.__wyzicapsGtagConsentInitialized){`,
+    `window.__wyzicapsGtagConsentInitialized=true;`,
+    `window.gtag("consent","default",{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",analytics_storage:"denied",wait_for_update:500});`,
+    `window.gtag("js",new Date());`,
+    `}`,
+    gtmPush,
+  ].join("");
 }
 
 export function readStoredConsent(): ConsentChoice | null {
@@ -105,8 +135,8 @@ function getGtag(): GtagFn | null {
 
 export function ensureGoogleConsentMode(config: TrackingConfig, consent: ConsentChoice | null): void {
   if (typeof window === "undefined" || typeof document === "undefined") return;
-  const primaryId = config.googleAdsId || config.ga4Id;
-  if (!primaryId) return;
+  const primaryGtagId = config.googleAdsId || config.ga4Id;
+  if (!primaryGtagId && !config.gtmId) return;
 
   const gtag = getGtag();
   if (!gtag) return;
@@ -132,10 +162,19 @@ export function ensureGoogleConsentMode(config: TrackingConfig, consent: Consent
     });
   }
 
-  if (!document.querySelector(`script[${GTAG_SCRIPT_ATTR}="true"]`)) {
+  if (config.gtmId && !document.querySelector(`script[${GTM_SCRIPT_ATTR}="true"]`)) {
+    window.dataLayer?.push({ "gtm.start": Date.now(), event: "gtm.js" });
+    const gtmScript = document.createElement("script");
+    gtmScript.async = true;
+    gtmScript.src = getGtmScriptSrc(config.gtmId);
+    gtmScript.setAttribute(GTM_SCRIPT_ATTR, "true");
+    document.head.appendChild(gtmScript);
+  }
+
+  if (primaryGtagId && !document.querySelector(`script[${GTAG_SCRIPT_ATTR}="true"]`)) {
     const script = document.createElement("script");
     script.async = true;
-    script.src = `${GTAG_SCRIPT_BASE}?id=${encodeURIComponent(primaryId)}`;
+    script.src = `${GTAG_SCRIPT_BASE}?id=${encodeURIComponent(primaryGtagId)}`;
     script.setAttribute(GTAG_SCRIPT_ATTR, "true");
     document.head.appendChild(script);
   }
@@ -197,7 +236,7 @@ export function ensureMetaPixel(config: TrackingConfig, consent: ConsentChoice |
 
 export function trackPageView(path: string, config: TrackingConfig, consent: ConsentChoice | null): void {
   if (typeof window === "undefined") return;
-  if (window.gtag && config.ga4Id) {
+  if (window.gtag && (config.ga4Id || config.gtmId)) {
     window.gtag("event", "page_view", { page_path: path });
   }
   if (consent === "granted" && config.metaPixelId && typeof window.fbq === "function") {

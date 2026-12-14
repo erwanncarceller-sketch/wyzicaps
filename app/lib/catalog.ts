@@ -16,9 +16,11 @@ import {
 } from "@/content/products";
 import { client } from "@/sanity/lib/client";
 import {
+  DEFAULT_GTM_ID,
   sanitizeConversionLabel,
   sanitizeGa4Id,
   sanitizeGoogleAdsId,
+  sanitizeGtmId,
   sanitizeMetaPixelId,
   type TrackingConfig,
 } from "@/lib/tracking";
@@ -507,6 +509,7 @@ export const getShippingConfig = cache(async (): Promise<ShippingConfig> => {
 });
 
 type SanityTrackingRow = {
+  gtmId?: string;
   googleAdsId?: string;
   googleAdsPurchaseLabel?: string;
   ga4Id?: string;
@@ -519,7 +522,7 @@ export const getTrackingConfig = cache(async (): Promise<TrackingConfig> => {
     row = await client
       .withConfig({ useCdn: true })
       .fetch<SanityTrackingRow | null>(
-        `*[_type == "storeSettings" && _id == "storeSettings"][0]{ googleAdsId, googleAdsPurchaseLabel, ga4Id, metaPixelId }`,
+        `*[_type == "storeSettings" && _id == "storeSettings"][0]{ gtmId, googleAdsId, googleAdsPurchaseLabel, ga4Id, metaPixelId }`,
         {},
         { next: { tags: ["products", "settings"], revalidate: 60 } }
       );
@@ -527,6 +530,7 @@ export const getTrackingConfig = cache(async (): Promise<TrackingConfig> => {
     console.warn("[Sanity] Tracking settings fallback:", err instanceof Error ? err.message : err);
   }
 
+  const gtmId = sanitizeGtmId(row?.gtmId !== undefined ? row.gtmId : (process.env.NEXT_PUBLIC_GTM_ID ?? DEFAULT_GTM_ID));
   const googleAdsId = sanitizeGoogleAdsId(row?.googleAdsId ?? process.env.NEXT_PUBLIC_GOOGLE_ADS_ID);
   const googleAdsPurchaseLabel = sanitizeConversionLabel(
     row?.googleAdsPurchaseLabel ?? process.env.NEXT_PUBLIC_GOOGLE_ADS_PURCHASE_LABEL
@@ -535,6 +539,7 @@ export const getTrackingConfig = cache(async (): Promise<TrackingConfig> => {
   const metaPixelId = sanitizeMetaPixelId(row?.metaPixelId ?? process.env.NEXT_PUBLIC_META_PIXEL_ID);
 
   return {
+    ...(gtmId ? { gtmId } : {}),
     ...(googleAdsId ? { googleAdsId } : {}),
     ...(googleAdsPurchaseLabel ? { googleAdsPurchaseLabel } : {}),
     ...(ga4Id ? { ga4Id } : {}),
