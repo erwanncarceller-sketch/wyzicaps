@@ -19,6 +19,7 @@ export type TrackingItem = {
 export const DEFAULT_GTM_ID = "GTM-W55CM3WP";
 export const DEFAULT_GOOGLE_ADS_ID = "AW-18633461676";
 export const DEFAULT_GOOGLE_ADS_PURCHASE_LABEL = "Db5cCNbP7ssdEKyfkLVF";
+export const DEFAULT_GA4_ID = "G-T4KTGYBJWM";
 export const CONSENT_COOKIE = "wyzicaps_consent";
 export const OPEN_CONSENT_EVENT = "wyzicaps:open-cookie-settings";
 export const TRACKED_ORDERS_KEY = "wyzicaps:tracked_orders:v1";
@@ -90,7 +91,11 @@ export function getGtmScriptSrc(gtmId: string): string {
   return `${GTM_SCRIPT_BASE}?id=${encodeURIComponent(gtmId)}`;
 }
 
-export function buildGoogleConsentBootstrapScript(gtmId?: string, googleAdsId?: string): string {
+export function buildGoogleConsentBootstrapScript(
+  gtmId?: string,
+  googleAdsId?: string,
+  ga4Id?: string
+): string {
   const gtmLoader = gtmId
     ? [
         `window.dataLayer.push({"gtm.start":Date.now(),event:"gtm.js"});`,
@@ -103,20 +108,22 @@ export function buildGoogleConsentBootstrapScript(gtmId?: string, googleAdsId?: 
         `}`,
       ].join("")
     : "";
-  const adsLoader = googleAdsId
+  const primaryGtagId = googleAdsId || ga4Id;
+  const gtagIds = [googleAdsId, ga4Id].filter((id): id is string => Boolean(id));
+  const gtagLoader = primaryGtagId
     ? [
         `if(!document.querySelector('script[data-wyzicaps-gtag="true"]')){`,
         `var g=document.createElement("script");`,
         `g.async=true;`,
-        `g.src=${JSON.stringify(`${GTAG_SCRIPT_BASE}?id=${encodeURIComponent(googleAdsId)}`)};`,
+        `g.src=${JSON.stringify(`${GTAG_SCRIPT_BASE}?id=${encodeURIComponent(primaryGtagId)}`)};`,
         `g.setAttribute("data-wyzicaps-gtag","true");`,
         `document.head.appendChild(g);`,
         `}`,
         `window.__wyzicapsGtagIds=window.__wyzicapsGtagIds||[];`,
-        `if(window.__wyzicapsGtagIds.indexOf(${JSON.stringify(googleAdsId)})===-1){`,
-        `window.__wyzicapsGtagIds.push(${JSON.stringify(googleAdsId)});`,
-        `window.gtag("config",${JSON.stringify(googleAdsId)});`,
-        `}`,
+        ...gtagIds.map(
+          (id) =>
+            `if(window.__wyzicapsGtagIds.indexOf(${JSON.stringify(id)})===-1){window.__wyzicapsGtagIds.push(${JSON.stringify(id)});window.gtag("config",${JSON.stringify(id)});}`
+        ),
       ].join("")
     : "";
   return [
@@ -128,7 +135,7 @@ export function buildGoogleConsentBootstrapScript(gtmId?: string, googleAdsId?: 
     `window.gtag("js",new Date());`,
     `}`,
     gtmLoader,
-    adsLoader,
+    gtagLoader,
   ].join("");
 }
 

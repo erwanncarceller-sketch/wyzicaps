@@ -263,7 +263,8 @@ export const storeSettingsType = defineType({
       title: "Google Analytics 4 ID (optionnel)",
       type: "string",
       group: "tracking",
-      placeholder: "G-XXXXXXXXXX",
+      initialValue: "G-T4KTGYBJWM",
+      placeholder: "G-T4KTGYBJWM",
       description: "Identifiant de flux Google Analytics 4 (format G-XXXXXXXXXX).",
     }),
     defineField({

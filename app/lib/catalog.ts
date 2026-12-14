@@ -16,6 +16,7 @@ import {
 } from "@/content/products";
 import { client } from "@/sanity/lib/client";
 import {
+  DEFAULT_GA4_ID,
   DEFAULT_GOOGLE_ADS_ID,
   DEFAULT_GOOGLE_ADS_PURCHASE_LABEL,
   DEFAULT_GTM_ID,
@@ -543,7 +544,9 @@ export const getTrackingConfig = cache(async (): Promise<TrackingConfig> => {
       ? row.googleAdsPurchaseLabel
       : (process.env.NEXT_PUBLIC_GOOGLE_ADS_PURCHASE_LABEL ?? DEFAULT_GOOGLE_ADS_PURCHASE_LABEL)
   );
-  const ga4Id = sanitizeGa4Id(row?.ga4Id ?? process.env.NEXT_PUBLIC_GA4_ID);
+  const ga4Id = sanitizeGa4Id(
+    row?.ga4Id !== undefined ? row.ga4Id : (process.env.NEXT_PUBLIC_GA4_ID ?? DEFAULT_GA4_ID)
+  );
   const metaPixelId = sanitizeMetaPixelId(row?.metaPixelId ?? process.env.NEXT_PUBLIC_META_PIXEL_ID);
 
   return {
