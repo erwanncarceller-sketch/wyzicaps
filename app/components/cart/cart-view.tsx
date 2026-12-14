@@ -3,11 +3,12 @@
 import Link from "next/link";
 import { useState } from "react";
 import { MAX_QTY, lineKey, removeItem, setQty, useCart } from "@/app/components/cart/cart-store";
-import { useCatalog, useShipping } from "@/app/components/catalog-provider";
+import { useCatalog, useShipping, useTracking } from "@/app/components/catalog-provider";
 import { useCurrency, useLocale } from "@/app/components/locale-provider";
 import { ProductArt } from "@/app/components/shop/product-art";
 import { UI_COPY, formatLocalizedPrice } from "@/content/i18n";
 import { localizeProduct } from "@/content/product-i18n";
+import { hasActiveTrackers, trackBeginCheckout } from "@/lib/tracking";
 import {
   computeShippingCents,
   getVariant,
@@ -39,6 +40,7 @@ export function CartView({
   const currency = useCurrency();
   const shippingConfig = useShipping();
   const shippingRule = shippingConfig[currency];
+  const tracking = useTracking();
   const { products: catalogProducts, translations } = useCatalog();
   const copy = UI_COPY[locale].cart;
   const lines = useCart();
@@ -80,6 +82,19 @@ export function CartView({
     if (loading) return;
     setLoading(true);
     setStatusMessage("");
+    if (hasActiveTrackers(tracking)) {
+      trackBeginCheckout({
+        items: rows.map((row) => ({
+          id: row.variantId ? `${row.product.slug}-${row.variantId}` : row.product.slug,
+          name: row.product.name,
+          variant: row.variant?.label,
+          price: row.unitPriceCents / 100,
+          quantity: row.qty,
+        })),
+        value: (subtotal + shipping) / 100,
+        currency,
+      });
+    }
     try {
       const response = await fetch("/api/checkout", {
         method: "POST",

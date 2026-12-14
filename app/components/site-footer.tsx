@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { BrandMark } from "@/app/components/brand-mark";
+import { CookiePreferencesLink } from "@/app/components/cookie-preferences-link";
 import { FAN_ART_ENABLED } from "@/app/lib/fan-art";
 import { getLocale } from "@/app/lib/locale-server";
 import { UI_COPY } from "@/content/i18n";
@@ -38,6 +39,7 @@ export async function SiteFooter() {
               <li><Link href="/mentions-legales">{copy.footer.legalNotice}</Link></li>
               <li><Link href="/cgv">{copy.footer.terms}</Link></li>
               <li><Link href="/confidentialite">{copy.footer.privacy}</Link></li>
+              <li><CookiePreferencesLink label={copy.footer.cookieSettings} /></li>
             </ul>
           </nav>
         </div>

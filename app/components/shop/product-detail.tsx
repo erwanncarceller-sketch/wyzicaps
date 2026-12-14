@@ -1,15 +1,16 @@
 "use client";
 
 import type { CSSProperties } from "react";
-import { useState, useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { AddToCartButton } from "@/app/components/cart/add-to-cart-button";
-import { useCatalog, useShipping } from "@/app/components/catalog-provider";
+import { useCatalog, useShipping, useTracking } from "@/app/components/catalog-provider";
 import { useCurrency, useLocale } from "@/app/components/locale-provider";
 import { ProductZoom } from "@/app/components/shop/product-zoom";
 import { CATEGORIES_COPY, UI_COPY, UNIVERSES_COPY, formatLocalizedPrice, type Currency, type Locale } from "@/content/i18n";
 import { figureDisplayName, localizeBadge, localizeProduct } from "@/content/product-i18n";
 import type { ProductCopy } from "@/content/product-translations";
+import { hasActiveTrackers, trackViewItem } from "@/lib/tracking";
 import {
   getVariant,
   getVariantMedia,
@@ -74,6 +75,7 @@ export function ProductDetail({
   const currency = initialCurrency ?? contextCurrency;
   const shippingConfig = useShipping();
   const shippingRule = shippingConfig[currency];
+  const tracking = useTracking();
   const { translations: ctxTranslations } = useCatalog();
   const mergedTranslations = productTranslation
     ? { ...ctxTranslations, [rawProduct.slug]: productTranslation }
@@ -95,6 +97,22 @@ export function ProductDetail({
   const activeLayout = activeVariant?.layout ?? product.layout;
   const activeMedia = getVariantMedia(product, activeVariant);
   const hasVariants = (product.variants?.length ?? 0) > 1;
+  const trackingItemId = activeVariant ? `${product.slug}-${activeVariant.id}` : product.slug;
+
+  useEffect(() => {
+    if (!hasActiveTrackers(tracking)) return;
+    trackViewItem({
+      item: {
+        id: trackingItemId,
+        name: product.name,
+        variant: activeVariant?.label,
+        price: activePricing.priceCents / 100,
+        quantity: 1,
+      },
+      value: activePricing.priceCents / 100,
+      currency,
+    });
+  }, [tracking, trackingItemId, product.name, activeVariant?.label, activePricing.priceCents, currency]);
 
   return (
     <>
@@ -166,7 +184,15 @@ export function ProductDetail({
                   shippingRule.flatCents <= 0
                 )}
               </p>
-              <AddToCartButton slug={product.slug} name={product.name} variantId={activeVariant?.id} variantLabel={activeVariant?.label} />
+              <AddToCartButton
+                slug={product.slug}
+                name={product.name}
+                variantId={activeVariant?.id}
+                variantLabel={activeVariant?.label}
+                itemId={trackingItemId}
+                priceCents={activePricing.priceCents}
+                currency={currency}
+              />
             </div>
             <div className={isPrint ? "product-page__visual product-page__visual--print" : "product-page__visual"}>
               <ProductZoom

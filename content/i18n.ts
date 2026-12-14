@@ -382,12 +382,26 @@ export const UI_COPY = {
       legalNotice: "Legal notice",
       privacy: "Privacy policy",
       terms: "Terms, Shipping & Returns",
+      cookieSettings: "Cookie settings",
       riotDisclaimer: (name: string, fanArt: boolean) =>
         `${name} is a fan project and isn’t endorsed by Riot Games and doesn’t reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. League of Legends, Valorant, and Riot Games are trademarks or registered trademarks of Riot Games, Inc.${
           fanArt
             ? ` ${name} was created under Riot Games’ “Legal Jibber Jabber” policy using assets owned by Riot Games. Riot Games does not endorse or sponsor this project.`
             : ""
         }`,
+    },
+    cookies: {
+      dialogAria: "Cookie preferences",
+      title: "Cookie & measurement settings",
+      body: "We use strictly necessary storage for your cart, language, and currency. Optional measurement cookies (Google Ads / Meta) help measure ad performance and are disabled until you accept them.",
+      noTrackersNote: "No advertising trackers are active yet. Strictly necessary storage stays enabled for your cart and currency.",
+      statusLabel: "Current choice:",
+      statusGranted: "All accepted",
+      statusDenied: "Essential only",
+      acceptAll: "Accept all",
+      rejectAll: "Essential only",
+      privacyLink: "Privacy policy",
+      close: "Close",
     },
     notFound: {
       eyebrow: "Error 404",
@@ -611,12 +625,26 @@ export const UI_COPY = {
       legalNotice: "Mentions légales",
       privacy: "Confidentialité",
       terms: "CGV, Livraison & Retours",
+      cookieSettings: "Gestion des cookies",
       riotDisclaimer: (name: string, fanArt: boolean) =>
         `${name} est un projet de fan, ni affilié à Riot Games ni approuvé par Riot Games. League of Legends, Valorant, leurs personnages, leurs lieux et leurs illustrations sont des marques et des œuvres de Riot Games, Inc.${
           fanArt
             ? ` ${name} a été créé dans le cadre de la politique « Legal Jibber Jabber » de Riot Games, à l’aide de ressources appartenant à Riot Games. Riot Games ne cautionne ni ne sponsorise ce projet.`
             : ""
         }`,
+    },
+    cookies: {
+      dialogAria: "Préférences de cookies",
+      title: "Gestion des cookies & mesure d’audience",
+      body: "Nous utilisons le stockage strictement nécessaire pour votre panier, la langue et la devise. Les traceurs publicitaires optionnels (Google Ads / Meta) mesurent l’efficacité des annonces et restent désactivés sans votre accord.",
+      noTrackersNote: "Aucun traceur publicitaire n’est encore activé. Seul le stockage fonctionnel (panier, langue, devise) est utilisé.",
+      statusLabel: "Choix actuel :",
+      statusGranted: "Tout accepter",
+      statusDenied: "Essentiels uniquement",
+      acceptAll: "Tout accepter",
+      rejectAll: "Refuser les optionnels",
+      privacyLink: "Confidentialité",
+      close: "Fermer",
     },
     notFound: {
       eyebrow: "Erreur 404",
@@ -840,12 +868,26 @@ export const UI_COPY = {
       legalNotice: "Impressum",
       privacy: "Datenschutz",
       terms: "AGB, Versand & Rückgabe",
+      cookieSettings: "Cookie-Einstellungen",
       riotDisclaimer: (name: string, fanArt: boolean) =>
         `${name} ist ein Fan-Projekt und steht in keiner Verbindung zu Riot Games und wird nicht von Riot Games unterstützt. League of Legends, Valorant sowie deren Charaktere und Illustrationen sind Marken der Riot Games, Inc.${
           fanArt
             ? ` ${name} wurde gemäß der Riot Games „Legal Jibber Jabber“-Richtlinie mit Materialien von Riot Games erstellt. Riot Games unterstützt oder sponsert dieses Projekt nicht.`
             : ""
         }`,
+    },
+    cookies: {
+      dialogAria: "Cookie-Einstellungen",
+      title: "Cookie- & Mess-Einstellungen",
+      body: "Wir nutzen technisch notwendigen Speicher für Warenkorb, Sprache und Währung. Optionale Werbe-Cookies (Google Ads / Meta) bleiben standardmäßig deaktiviert, bis du zustimmst.",
+      noTrackersNote: "Derzeit sind keine Werbe-Tracker aktiv. Nur technisch notwendiger Speicher für Warenkorb und Währung wird verwendet.",
+      statusLabel: "Aktuelle Auswahl:",
+      statusGranted: "Alle akzeptiert",
+      statusDenied: "Nur essenzielle",
+      acceptAll: "Alle akzeptieren",
+      rejectAll: "Nur essenzielle",
+      privacyLink: "Datenschutz",
+      close: "Schließen",
     },
     notFound: {
       eyebrow: "Fehler 404",

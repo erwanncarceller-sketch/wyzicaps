@@ -2,19 +2,35 @@
 
 import { useState } from "react";
 import { addItem } from "@/app/components/cart/cart-store";
-import { useLocale } from "@/app/components/locale-provider";
-import { UI_COPY } from "@/content/i18n";
+import { useTracking } from "@/app/components/catalog-provider";
+import { useCurrency, useLocale } from "@/app/components/locale-provider";
+import { UI_COPY, type Currency } from "@/content/i18n";
+import { hasActiveTrackers, trackAddToCart } from "@/lib/tracking";
 
 type AddToCartButtonProps = {
   slug: string;
   name: string;
   variantId?: string;
   variantLabel?: string;
+  itemId?: string;
+  priceCents?: number;
+  currency?: Currency;
 };
 
-export function AddToCartButton({ slug, name, variantId, variantLabel }: AddToCartButtonProps) {
+export function AddToCartButton({
+  slug,
+  name,
+  variantId,
+  variantLabel,
+  itemId,
+  priceCents,
+  currency: currencyProp,
+}: AddToCartButtonProps) {
   const [addedFor, setAddedFor] = useState<string | null>(null);
   const locale = useLocale();
+  const contextCurrency = useCurrency();
+  const activeCurrency = currencyProp ?? contextCurrency;
+  const tracking = useTracking();
   const copy = UI_COPY[locale].product;
   const currentKey = variantId ?? "__default__";
   const isAdded = addedFor === currentKey;
@@ -27,6 +43,20 @@ export function AddToCartButton({ slug, name, variantId, variantLabel }: AddToCa
         onClick={() => {
           addItem(slug, variantId);
           setAddedFor(currentKey);
+          if (hasActiveTrackers(tracking) && typeof priceCents === "number") {
+            const value = priceCents / 100;
+            trackAddToCart({
+              item: {
+                id: itemId ?? (variantId ? `${slug}-${variantId}` : slug),
+                name,
+                variant: variantLabel,
+                price: value,
+                quantity: 1,
+              },
+              value,
+              currency: activeCurrency,
+            });
+          }
         }}
       >
         {copy.addToCart}<span className="sr-only"> : {name}{variantLabel ? ` (${variantLabel})` : ""}</span>

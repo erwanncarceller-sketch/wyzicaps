@@ -10,6 +10,7 @@ export const storeSettingsType = defineType({
     { name: "pricingEu", title: "Tarifs Europe (€ EUR)" },
     { name: "us", title: "Livraison US ($ USD)" },
     { name: "eu", title: "Livraison Europe (€ EUR)" },
+    { name: "tracking", title: "Pubs & Tracking (Google / Meta)" },
   ],
   fields: [
     defineField({
@@ -229,6 +230,38 @@ export const storeSettingsType = defineType({
         ],
       } as Record<string, unknown>,
       components: { input: ShippingAmountInput },
+    }),
+    defineField({
+      name: "googleAdsId",
+      title: "Google Ads ID",
+      type: "string",
+      group: "tracking",
+      placeholder: "AW-12345678901",
+      description: "Identifiant du compte Google Ads (format AW-XXXXXXXXX). Laisse vide pour désactiver.",
+    }),
+    defineField({
+      name: "googleAdsPurchaseLabel",
+      title: "Google Ads — Label de conversion Achat",
+      type: "string",
+      group: "tracking",
+      placeholder: "AbCdEfGhIjKlMnOp",
+      description: "Label donné par Google Ads pour la conversion « Achat » sur /panier/merci.",
+    }),
+    defineField({
+      name: "ga4Id",
+      title: "Google Analytics 4 ID (optionnel)",
+      type: "string",
+      group: "tracking",
+      placeholder: "G-XXXXXXXXXX",
+      description: "Identifiant de flux Google Analytics 4 (format G-XXXXXXXXXX).",
+    }),
+    defineField({
+      name: "metaPixelId",
+      title: "Meta Pixel ID (Facebook / Instagram, optionnel)",
+      type: "string",
+      group: "tracking",
+      placeholder: "123456789012345",
+      description: "Identifiant numérique du Pixel Meta (15 à 16 chiffres).",
     }),
   ],
   preview: {

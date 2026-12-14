@@ -1,0 +1,359 @@
+export type TrackingConfig = {
+  readonly googleAdsId?: string;
+  readonly googleAdsPurchaseLabel?: string;
+  readonly ga4Id?: string;
+  readonly metaPixelId?: string;
+};
+
+export type ConsentChoice = "granted" | "denied";
+
+export type TrackingItem = {
+  readonly id: string;
+  readonly name: string;
+  readonly variant?: string;
+  readonly price: number;
+  readonly quantity: number;
+};
+
+export const CONSENT_COOKIE = "wyzicaps_consent";
+export const OPEN_CONSENT_EVENT = "wyzicaps:open-cookie-settings";
+export const TRACKED_ORDERS_KEY = "wyzicaps:tracked_orders:v1";
+export const GTAG_SCRIPT_BASE = "https://www.googletagmanager.com/gtag/js";
+export const META_PIXEL_SCRIPT = "https://connect.facebook.net/en_US/fbevents.js";
+
+const GTAG_SCRIPT_ATTR = "data-wyzicaps-gtag";
+const META_SCRIPT_ATTR = "data-wyzicaps-meta";
+
+type GtagFn = (...args: unknown[]) => void;
+
+type FbqFn = ((...args: unknown[]) => void) & {
+  callMethod?: (...args: unknown[]) => void;
+  queue?: unknown[][];
+  push?: (...args: unknown[]) => void;
+  loaded?: boolean;
+  version?: string;
+};
+
+declare global {
+  interface Window {
+    dataLayer?: unknown[][];
+    gtag?: GtagFn;
+    fbq?: FbqFn;
+    _fbq?: FbqFn;
+    __wyzicapsGtagIds?: string[];
+    __wyzicapsGtagConsentInitialized?: boolean;
+    __wyzicapsMetaPixelId?: string;
+  }
+}
+
+export function sanitizeGoogleAdsId(value: unknown): string | undefined {
+  if (typeof value !== "string") return undefined;
+  const trimmed = value.trim().toUpperCase();
+  return /^AW-[A-Z0-9_-]{5,25}$/.test(trimmed) ? trimmed : undefined;
+}
+
+export function sanitizeGa4Id(value: unknown): string | undefined {
+  if (typeof value !== "string") return undefined;
+  const trimmed = value.trim().toUpperCase();
+  return /^G-[A-Z0-9_-]{5,25}$/.test(trimmed) ? trimmed : undefined;
+}
+
+export function sanitizeConversionLabel(value: unknown): string | undefined {
+  if (typeof value !== "string") return undefined;
+  const trimmed = value.trim();
+  return /^[A-Za-z0-9_-]{4,40}$/.test(trimmed) ? trimmed : undefined;
+}
+
+export function sanitizeMetaPixelId(value: unknown): string | undefined {
+  if (typeof value !== "string") return undefined;
+  const trimmed = value.trim();
+  return /^\d{8,20}$/.test(trimmed) ? trimmed : undefined;
+}
+
+export function hasActiveTrackers(config: TrackingConfig): boolean {
+  return Boolean(config.googleAdsId || config.ga4Id || config.metaPixelId);
+}
+
+export function readStoredConsent(): ConsentChoice | null {
+  if (typeof document === "undefined") return null;
+  const cookies = document.cookie.split(";");
+  for (const rawCookie of cookies) {
+    const [k, v] = rawCookie.trim().split("=");
+    if (k === CONSENT_COOKIE) {
+      if (v === "granted" || v === "denied") return v;
+      return null;
+    }
+  }
+  return null;
+}
+
+export function writeStoredConsent(choice: ConsentChoice): void {
+  if (typeof document === "undefined") return;
+  document.cookie = `${CONSENT_COOKIE}=${choice}; max-age=15552000; path=/; samesite=lax`;
+}
+
+function getGtag(): GtagFn | null {
+  if (typeof window === "undefined") return null;
+  if (!window.dataLayer) window.dataLayer = [];
+  if (!window.gtag) {
+    window.gtag = function gtag(...args: unknown[]) {
+      window.dataLayer?.push(args);
+    };
+  }
+  return window.gtag;
+}
+
+export function ensureGoogleConsentMode(config: TrackingConfig, consent: ConsentChoice | null): void {
+  if (typeof window === "undefined" || typeof document === "undefined") return;
+  const primaryId = config.googleAdsId || config.ga4Id;
+  if (!primaryId) return;
+
+  const gtag = getGtag();
+  if (!gtag) return;
+
+  if (!window.__wyzicapsGtagConsentInitialized) {
+    window.__wyzicapsGtagConsentInitialized = true;
+    gtag("consent", "default", {
+      ad_storage: "denied",
+      ad_user_data: "denied",
+      ad_personalization: "denied",
+      analytics_storage: "denied",
+      wait_for_update: 500,
+    });
+    gtag("js", new Date());
+  }
+
+  if (consent === "granted" || consent === "denied") {
+    gtag("consent", "update", {
+      ad_storage: consent,
+      ad_user_data: consent,
+      ad_personalization: consent,
+      analytics_storage: consent,
+    });
+  }
+
+  if (!document.querySelector(`script[${GTAG_SCRIPT_ATTR}="true"]`)) {
+    const script = document.createElement("script");
+    script.async = true;
+    script.src = `${GTAG_SCRIPT_BASE}?id=${encodeURIComponent(primaryId)}`;
+    script.setAttribute(GTAG_SCRIPT_ATTR, "true");
+    document.head.appendChild(script);
+  }
+
+  const configured = window.__wyzicapsGtagIds ?? [];
+  for (const id of [config.googleAdsId, config.ga4Id]) {
+    if (id && !configured.includes(id)) {
+      configured.push(id);
+      gtag("config", id);
+    }
+  }
+  window.__wyzicapsGtagIds = configured;
+}
+
+export function ensureMetaPixel(config: TrackingConfig, consent: ConsentChoice | null): void {
+  if (typeof window === "undefined" || typeof document === "undefined") return;
+  const pixelId = config.metaPixelId;
+  if (!pixelId) return;
+
+  if (consent !== "granted") {
+    if (consent === "denied" && typeof window.fbq === "function") {
+      window.fbq("consent", "revoke");
+    }
+    return;
+  }
+
+  if (!window.fbq) {
+    const fbqImpl: FbqFn = function fbq(...args: unknown[]) {
+      if (fbqImpl.callMethod) {
+        fbqImpl.callMethod(...args);
+      } else {
+        fbqImpl.queue?.push(args);
+      }
+    };
+    fbqImpl.push = fbqImpl;
+    fbqImpl.loaded = true;
+    fbqImpl.version = "2.0";
+    fbqImpl.queue = [];
+    window.fbq = fbqImpl;
+    if (!window._fbq) window._fbq = fbqImpl;
+  }
+
+  window.fbq("consent", "grant");
+
+  if (!document.querySelector(`script[${META_SCRIPT_ATTR}="true"]`)) {
+    const script = document.createElement("script");
+    script.async = true;
+    script.src = META_PIXEL_SCRIPT;
+    script.setAttribute(META_SCRIPT_ATTR, "true");
+    document.head.appendChild(script);
+  }
+
+  if (window.__wyzicapsMetaPixelId !== pixelId) {
+    window.__wyzicapsMetaPixelId = pixelId;
+    window.fbq("init", pixelId);
+    window.fbq("track", "PageView");
+  }
+}
+
+export function trackPageView(path: string, config: TrackingConfig, consent: ConsentChoice | null): void {
+  if (typeof window === "undefined") return;
+  if (window.gtag && config.ga4Id) {
+    window.gtag("event", "page_view", { page_path: path });
+  }
+  if (consent === "granted" && config.metaPixelId && typeof window.fbq === "function") {
+    window.fbq("track", "PageView");
+  }
+}
+
+function toGaItems(items: readonly TrackingItem[]) {
+  return items.map((item) => ({
+    item_id: item.id,
+    item_name: item.name,
+    ...(item.variant ? { item_variant: item.variant } : {}),
+    price: Number(item.price.toFixed(2)),
+    quantity: item.quantity,
+  }));
+}
+
+export function trackViewItem({
+  item,
+  value,
+  currency,
+}: {
+  item: TrackingItem;
+  value: number;
+  currency: "USD" | "EUR";
+}): void {
+  if (typeof window === "undefined") return;
+  if (window.gtag) {
+    window.gtag("event", "view_item", {
+      currency,
+      value: Number(value.toFixed(2)),
+      items: toGaItems([item]),
+    });
+  }
+  if (typeof window.fbq === "function" && readStoredConsent() === "granted") {
+    window.fbq("track", "ViewContent", {
+      content_ids: [item.id],
+      content_name: item.name,
+      content_type: "product",
+      value: Number(value.toFixed(2)),
+      currency,
+    });
+  }
+}
+
+export function trackAddToCart({
+  item,
+  value,
+  currency,
+}: {
+  item: TrackingItem;
+  value: number;
+  currency: "USD" | "EUR";
+}): void {
+  if (typeof window === "undefined") return;
+  if (window.gtag) {
+    window.gtag("event", "add_to_cart", {
+      currency,
+      value: Number(value.toFixed(2)),
+      items: toGaItems([item]),
+    });
+  }
+  if (typeof window.fbq === "function" && readStoredConsent() === "granted") {
+    window.fbq("track", "AddToCart", {
+      content_ids: [item.id],
+      content_name: item.name,
+      content_type: "product",
+      value: Number(value.toFixed(2)),
+      currency,
+    });
+  }
+}
+
+export function trackBeginCheckout({
+  items,
+  value,
+  currency,
+}: {
+  items: readonly TrackingItem[];
+  value: number;
+  currency: "USD" | "EUR";
+}): void {
+  if (typeof window === "undefined") return;
+  if (window.gtag) {
+    window.gtag("event", "begin_checkout", {
+      currency,
+      value: Number(value.toFixed(2)),
+      items: toGaItems(items),
+    });
+  }
+  if (typeof window.fbq === "function" && readStoredConsent() === "granted") {
+    window.fbq("track", "InitiateCheckout", {
+      content_ids: items.map((i) => i.id),
+      content_type: "product",
+      num_items: items.reduce((sum, i) => sum + i.quantity, 0),
+      value: Number(value.toFixed(2)),
+      currency,
+    });
+  }
+}
+
+export function trackPurchaseOnce({
+  transactionId,
+  items,
+  value,
+  currency,
+  config,
+}: {
+  transactionId: string;
+  items: readonly TrackingItem[];
+  value: number;
+  currency: "USD" | "EUR";
+  config: TrackingConfig;
+}): void {
+  if (typeof window === "undefined" || !transactionId) return;
+
+  try {
+    const raw = window.localStorage.getItem(TRACKED_ORDERS_KEY);
+    const seen = raw ? (JSON.parse(raw) as unknown) : [];
+    const seenList = Array.isArray(seen) ? seen.filter((x): x is string => typeof x === "string") : [];
+    if (seenList.includes(transactionId)) return;
+    window.localStorage.setItem(TRACKED_ORDERS_KEY, JSON.stringify([...seenList.slice(-49), transactionId]));
+  } catch {
+    // Stockage local indisponible (navigation privée stricte).
+  }
+
+  const cleanValue = Number(value.toFixed(2));
+  if (window.gtag) {
+    window.gtag("event", "purchase", {
+      transaction_id: transactionId,
+      currency,
+      value: cleanValue,
+      items: toGaItems(items),
+    });
+    if (config.googleAdsId && config.googleAdsPurchaseLabel) {
+      window.gtag("event", "conversion", {
+        send_to: `${config.googleAdsId}/${config.googleAdsPurchaseLabel}`,
+        value: cleanValue,
+        currency,
+        transaction_id: transactionId,
+      });
+    }
+  }
+
+  if (typeof window.fbq === "function" && readStoredConsent() === "granted") {
+    window.fbq(
+      "track",
+      "Purchase",
+      {
+        content_ids: items.map((i) => i.id),
+        content_type: "product",
+        num_items: items.reduce((sum, i) => sum + i.quantity, 0),
+        value: cleanValue,
+        currency,
+      },
+      { eventID: transactionId }
+    );
+  }
+}

@@ -6,15 +6,16 @@ const isDevelopment = process.env.NODE_ENV === "development";
 // 'unsafe-inline' reste donc nécessaire pour les scripts et styles injectés par Next ; tout le reste est restreint.
 const contentSecurityPolicy = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isDevelopment ? " 'unsafe-eval'" : ""}`,
+  `script-src 'self' 'unsafe-inline'${isDevelopment ? " 'unsafe-eval'" : ""} www.googletagmanager.com www.googleadservices.com googleads.g.doubleclick.net connect.facebook.net`,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob: cdn.sanity.io",
+  "img-src 'self' data: blob: cdn.sanity.io www.google.com www.google.fr www.google.de www.googleadservices.com googleads.g.doubleclick.net www.googletagmanager.com www.facebook.com",
   "media-src 'self'",
   "font-src 'self'",
-  `connect-src 'self'${isDevelopment ? " ws: wss:" : ""}`,
+  `connect-src 'self'${isDevelopment ? " ws: wss:" : ""} www.google-analytics.com region1.google-analytics.com analytics.google.com stats.g.doubleclick.net www.google.com www.googleadservices.com googleads.g.doubleclick.net www.facebook.com connect.facebook.net`,
+  "frame-src 'self' bid.g.doubleclick.net td.doubleclick.net www.googletagmanager.com",
   "object-src 'none'",
   "base-uri 'self'",
-  "form-action 'self'",
+  "form-action 'self' www.facebook.com",
   "frame-ancestors 'none'"
 ].join("; ");
 

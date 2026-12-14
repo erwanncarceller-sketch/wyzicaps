@@ -105,9 +105,10 @@ Uniquement **après** validation des étapes 1 à 4 :
 - [ ] Régler les frais de port US (`$ USD`) et Europe (`€ EUR`) directement dans **`/studio` → Livraison & Frais de port** (rafraîchi automatiquement sur la boutique et les flux XML).
 - [ ] Remplir la politique de retours / livraison dans Merchant Center (en phase avec vos futures CGV).
 
-### C. Google Ads (suivi des conversions & RGPD)
-- [ ] Avant d’activer des campagnes Google Ads : ajouter la balise Google Ads (`gtag`) sur la boutique avec **suivi de conversion achat** sur `/panier/merci`.
-- [ ] **Bannière cookies obligatoire (Consent Mode v2)** : conformément à `AGENTS.md`, aucune bannière cookies n’est affichée aujourd’hui car aucun traceur publicitaire n’est chargé. Dès qu’un tag Google Ads / Analytics est ajouté, il faut intégrer un bandeau de consentement RGPD avant tout dépôt.
+### C. Google Ads / Meta Ads (suivi des conversions & RGPD — PRÊT)
+- [x] **Code Google Ads (`gtag`) + Meta Pixel + e-commerce branché** : événements `view_item` (`ViewContent`), `add_to_cart` (`AddToCart`), `begin_checkout` (`InitiateCheckout`) et `purchase` (`Purchase` dédupliqué + conversion `AW-.../...`) sur `/panier/merci`.
+- [x] **Bannière cookies RGPD + Google Consent Mode v2 en place** : `ad_storage`, `ad_user_data`, `ad_personalization`, `analytics_storage` sont bloqués (`denied`) par défaut tant que le visiteur n’a pas accepté, et modifiables à tout moment via « Gestion des cookies » en pied de page.
+- [ ] **Coller vos IDs quand le compte Ads est prêt** : dans **`/studio` → Tarifs & Livraison → Pubs & Tracking (Google / Meta)**, saisir `Google Ads ID` (`AW-...`), `Label de conversion Achat`, `GA4 ID` (`G-...`, optionnel) et/ou `Meta Pixel ID`.
 - [ ] **Vigilance annonces** : éviter d’utiliser des marques déposées tierces (« League of Legends », « Valorant ») dans les titres d’annonces sponsorisées pour éviter les blocages automatiques Google Ads.
 
 ### D. Avis clients (étoiles sur Google & confiance)

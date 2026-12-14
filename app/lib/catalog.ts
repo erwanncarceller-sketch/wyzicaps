@@ -15,6 +15,13 @@ import {
   type Universe
 } from "@/content/products";
 import { client } from "@/sanity/lib/client";
+import {
+  sanitizeConversionLabel,
+  sanitizeGa4Id,
+  sanitizeGoogleAdsId,
+  sanitizeMetaPixelId,
+  type TrackingConfig,
+} from "@/lib/tracking";
 
 type SanityLocalizedText = { en?: string; fr?: string; de?: string };
 type SanityLocalizedParagraphs = { en?: string[]; fr?: string[]; de?: string[] };
@@ -497,4 +504,40 @@ export const getShippingConfig = cache(async (): Promise<ShippingConfig> => {
     console.warn("[Sanity] Shipping settings fallback:", err instanceof Error ? err.message : err);
   }
   return DEFAULT_SHIPPING_CONFIG;
+});
+
+type SanityTrackingRow = {
+  googleAdsId?: string;
+  googleAdsPurchaseLabel?: string;
+  ga4Id?: string;
+  metaPixelId?: string;
+};
+
+export const getTrackingConfig = cache(async (): Promise<TrackingConfig> => {
+  let row: SanityTrackingRow | null = null;
+  try {
+    row = await client
+      .withConfig({ useCdn: true })
+      .fetch<SanityTrackingRow | null>(
+        `*[_type == "storeSettings" && _id == "storeSettings"][0]{ googleAdsId, googleAdsPurchaseLabel, ga4Id, metaPixelId }`,
+        {},
+        { next: { tags: ["products", "settings"], revalidate: 60 } }
+      );
+  } catch (err) {
+    console.warn("[Sanity] Tracking settings fallback:", err instanceof Error ? err.message : err);
+  }
+
+  const googleAdsId = sanitizeGoogleAdsId(row?.googleAdsId ?? process.env.NEXT_PUBLIC_GOOGLE_ADS_ID);
+  const googleAdsPurchaseLabel = sanitizeConversionLabel(
+    row?.googleAdsPurchaseLabel ?? process.env.NEXT_PUBLIC_GOOGLE_ADS_PURCHASE_LABEL
+  );
+  const ga4Id = sanitizeGa4Id(row?.ga4Id ?? process.env.NEXT_PUBLIC_GA4_ID);
+  const metaPixelId = sanitizeMetaPixelId(row?.metaPixelId ?? process.env.NEXT_PUBLIC_META_PIXEL_ID);
+
+  return {
+    ...(googleAdsId ? { googleAdsId } : {}),
+    ...(googleAdsPurchaseLabel ? { googleAdsPurchaseLabel } : {}),
+    ...(ga4Id ? { ga4Id } : {}),
+    ...(metaPixelId ? { metaPixelId } : {}),
+  };
 });

@@ -41,7 +41,7 @@ const COPY: Record<
     rightsTitle: "Your rights",
     rightsBody: "Under GDPR, you may request access, rectification, erasure, restriction, objection, or portability of your personal data, and lodge a complaint with your supervisory authority (CNIL in France).",
     cookiesTitle: "Cookies & storage",
-    cookiesBody: "No advertising or tracking cookies are set. Your cart stays in browser localStorage (key wyzicaps:panier:v1), and your selected language (wyzicaps_lang) and currency (wyzicaps_currency) are stored in strictly functional cookies. No consent banner is required for strictly necessary storage.",
+    cookiesBody: "Your cart stays in browser localStorage (key wyzicaps:panier:v1), and your selected language (wyzicaps_lang) and currency (wyzicaps_currency) are stored in strictly functional cookies. When advertising measurement tools (Google Ads Consent Mode v2 or Meta Pixel) are enabled, their optional cookies remain strictly disabled by default until you accept them in our cookie banner. You can change or withdraw consent anytime via Cookie settings in the footer (stored in wyzicaps_consent).",
   },
   fr: {
     pageTitle: "Confidentialité",
@@ -59,7 +59,7 @@ const COPY: Record<
     rightsTitle: "Vos droits",
     rightsBody: "Conformément au RGPD, vous pouvez demander l’accès, la rectification, l’effacement, la limitation ou l’opposition au traitement de vos données, ainsi que leur portabilité. Vous pouvez également saisir la CNIL.",
     cookiesTitle: "Cookies et traceurs",
-    cookiesBody: `${LEGAL.tracking.statement} Aucune donnée publicitaire n’est collectée.`,
+    cookiesBody: `${LEGAL.tracking.statement} Lorsque des balises publicitaires (Google Ads Consent Mode v2 ou Meta Pixel) sont actives, leurs traceurs optionnels restent strictement refusés par défaut tant que vous n’avez pas donné votre accord dans le bandeau dédié. Vous pouvez modifier ou retirer votre choix à tout moment via « Gestion des cookies » en pied de page (cookie wyzicaps_consent).`,
   },
   de: {
     pageTitle: "Datenschutz",
@@ -77,7 +77,7 @@ const COPY: Record<
     rightsTitle: "Deine Rechte",
     rightsBody: "Du hast gemäß DSGVO das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung, Widerspruch sowie Datenübertragbarkeit und kannst dich bei einer Datenschutz-Aufsichtsbehörde (z. B. CNIL) beschweren.",
     cookiesTitle: "Cookies & lokaler Speicher",
-    cookiesBody: "Es werden keine Werbe- oder Tracking-Cookies gesetzt. Der Warenkorb bleibt im localStorage (wyzicaps:panier:v1) und Sprach- sowie Währungswahl (wyzicaps_lang, wyzicaps_currency) werden in rein funktionalen Cookies gespeichert.",
+    cookiesBody: "Der Warenkorb bleibt im localStorage (wyzicaps:panier:v1) und Sprach- sowie Währungswahl (wyzicaps_lang, wyzicaps_currency) werden in rein funktionalen Cookies gespeichert. Sofern Werbe-Tags (Google Ads Consent Mode v2 oder Meta Pixel) aktiv sind, bleiben optionale Cookies standardmäßig deaktiviert, bis du im Cookie-Banner zustimmst. Deine Auswahl (wyzicaps_consent) kannst du jederzeit über „Cookie-Einstellungen“ im Footer ändern.",
   },
 };
 

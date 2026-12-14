@@ -4,7 +4,8 @@ import type { ReactNode } from "react";
 import { CatalogProvider } from "@/app/components/catalog-provider";
 import { LocaleProvider } from "@/app/components/locale-provider";
 import { SiteFooter } from "@/app/components/site-footer";
-import { getCatalog, getShippingConfig, toClientCatalog } from "@/app/lib/catalog";
+import { TrackingConsent } from "@/app/components/tracking-consent";
+import { getCatalog, getShippingConfig, getTrackingConfig, toClientCatalog } from "@/app/lib/catalog";
 import { getCurrency, getLocale } from "@/app/lib/locale-server";
 import { LOCALE_OPTIONS, UI_COPY } from "@/content/i18n";
 import { SITE } from "@/content/site";
@@ -76,7 +77,12 @@ export const viewport: Viewport = {
 
 export default async function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   preconnectSanityCdn();
-  const [locale, catalog, shipping] = await Promise.all([getLocale(), getCatalog(), getShippingConfig()]);
+  const [locale, catalog, shipping, tracking] = await Promise.all([
+    getLocale(),
+    getCatalog(),
+    getShippingConfig(),
+    getTrackingConfig(),
+  ]);
   const currency = await getCurrency(locale);
   const clientCatalog = toClientCatalog(catalog);
   const copy = UI_COPY[locale];
@@ -90,10 +96,11 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
           dangerouslySetInnerHTML={{ __html: serializeJsonLd(buildOrganizationJsonLd(siteUrl)) }}
         />
         <LocaleProvider initialLocale={locale} initialCurrency={currency}>
-          <CatalogProvider products={clientCatalog.products} translations={clientCatalog.translations} shipping={shipping}>
+          <CatalogProvider products={clientCatalog.products} translations={clientCatalog.translations} shipping={shipping} tracking={tracking}>
             <a className="skip-link" href="#contenu">{copy.skipLink}</a>
             {children}
             <SiteFooter />
+            <TrackingConsent />
           </CatalogProvider>
         </LocaleProvider>
       </body>
