@@ -89,8 +89,17 @@ export function getGtmScriptSrc(gtmId: string): string {
 }
 
 export function buildGoogleConsentBootstrapScript(gtmId?: string): string {
-  const gtmPush = gtmId
-    ? `window.dataLayer.push({"gtm.start":Date.now(),event:"gtm.js"});`
+  const gtmLoader = gtmId
+    ? [
+        `window.dataLayer.push({"gtm.start":Date.now(),event:"gtm.js"});`,
+        `if(!document.querySelector('script[data-wyzicaps-gtm="true"]')){`,
+        `var s=document.createElement("script");`,
+        `s.async=true;`,
+        `s.src=${JSON.stringify(getGtmScriptSrc(gtmId))};`,
+        `s.setAttribute("data-wyzicaps-gtm","true");`,
+        `document.head.appendChild(s);`,
+        `}`,
+      ].join("")
     : "";
   return [
     `window.dataLayer=window.dataLayer||[];`,
@@ -100,7 +109,7 @@ export function buildGoogleConsentBootstrapScript(gtmId?: string): string {
     `window.gtag("consent","default",{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",analytics_storage:"denied",wait_for_update:500});`,
     `window.gtag("js",new Date());`,
     `}`,
-    gtmPush,
+    gtmLoader,
   ].join("");
 }
 

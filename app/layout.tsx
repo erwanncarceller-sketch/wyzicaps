@@ -10,7 +10,7 @@ import { getCurrency, getLocale } from "@/app/lib/locale-server";
 import { LOCALE_OPTIONS, UI_COPY } from "@/content/i18n";
 import { SITE } from "@/content/site";
 import { buildOrganizationJsonLd, preconnectSanityCdn, serializeJsonLd } from "@/lib/seo";
-import { buildGoogleConsentBootstrapScript, getGtmScriptSrc } from "@/lib/tracking";
+import { buildGoogleConsentBootstrapScript } from "@/lib/tracking";
 import "./globals.css";
 
 // Polices des univers, auto-hébergées (SIL Open Font License 1.1, licences dans app/fonts/) : compatibles avec font-src 'self'.
@@ -93,13 +93,10 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
     <html lang={locale} data-scroll-behavior="smooth" className={`${cinzel.variable} ${teko.variable}`}>
       <head>
         {tracking.gtmId ? (
-          <>
-            <script
-              id="wyzicaps-consent-default"
-              dangerouslySetInnerHTML={{ __html: buildGoogleConsentBootstrapScript(tracking.gtmId) }}
-            />
-            <script async src={getGtmScriptSrc(tracking.gtmId)} data-wyzicaps-gtm="true" />
-          </>
+          <script
+            id="wyzicaps-consent-default"
+            dangerouslySetInnerHTML={{ __html: buildGoogleConsentBootstrapScript(tracking.gtmId) }}
+          />
         ) : null}
       </head>
       <body>
