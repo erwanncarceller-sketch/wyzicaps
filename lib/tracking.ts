@@ -17,6 +17,8 @@ export type TrackingItem = {
 };
 
 export const DEFAULT_GTM_ID = "GTM-W55CM3WP";
+export const DEFAULT_GOOGLE_ADS_ID = "AW-18633461676";
+export const DEFAULT_GOOGLE_ADS_PURCHASE_LABEL = "Db5cCNbP7ssdEKyfkLVF";
 export const CONSENT_COOKIE = "wyzicaps_consent";
 export const OPEN_CONSENT_EVENT = "wyzicaps:open-cookie-settings";
 export const TRACKED_ORDERS_KEY = "wyzicaps:tracked_orders:v1";
@@ -88,7 +90,7 @@ export function getGtmScriptSrc(gtmId: string): string {
   return `${GTM_SCRIPT_BASE}?id=${encodeURIComponent(gtmId)}`;
 }
 
-export function buildGoogleConsentBootstrapScript(gtmId?: string): string {
+export function buildGoogleConsentBootstrapScript(gtmId?: string, googleAdsId?: string): string {
   const gtmLoader = gtmId
     ? [
         `window.dataLayer.push({"gtm.start":Date.now(),event:"gtm.js"});`,
@@ -101,6 +103,22 @@ export function buildGoogleConsentBootstrapScript(gtmId?: string): string {
         `}`,
       ].join("")
     : "";
+  const adsLoader = googleAdsId
+    ? [
+        `if(!document.querySelector('script[data-wyzicaps-gtag="true"]')){`,
+        `var g=document.createElement("script");`,
+        `g.async=true;`,
+        `g.src=${JSON.stringify(`${GTAG_SCRIPT_BASE}?id=${encodeURIComponent(googleAdsId)}`)};`,
+        `g.setAttribute("data-wyzicaps-gtag","true");`,
+        `document.head.appendChild(g);`,
+        `}`,
+        `window.__wyzicapsGtagIds=window.__wyzicapsGtagIds||[];`,
+        `if(window.__wyzicapsGtagIds.indexOf(${JSON.stringify(googleAdsId)})===-1){`,
+        `window.__wyzicapsGtagIds.push(${JSON.stringify(googleAdsId)});`,
+        `window.gtag("config",${JSON.stringify(googleAdsId)});`,
+        `}`,
+      ].join("")
+    : "";
   return [
     `window.dataLayer=window.dataLayer||[];`,
     `window.gtag=window.gtag||function(){window.dataLayer.push(arguments);};`,
@@ -110,6 +128,7 @@ export function buildGoogleConsentBootstrapScript(gtmId?: string): string {
     `window.gtag("js",new Date());`,
     `}`,
     gtmLoader,
+    adsLoader,
   ].join("");
 }
 

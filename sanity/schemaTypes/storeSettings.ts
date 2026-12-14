@@ -245,7 +245,8 @@ export const storeSettingsType = defineType({
       title: "Google Ads ID",
       type: "string",
       group: "tracking",
-      placeholder: "AW-12345678901",
+      initialValue: "AW-18633461676",
+      placeholder: "AW-18633461676",
       description: "Identifiant du compte Google Ads (format AW-XXXXXXXXX). Laisse vide pour désactiver.",
     }),
     defineField({
@@ -253,7 +254,8 @@ export const storeSettingsType = defineType({
       title: "Google Ads — Label de conversion Achat",
       type: "string",
       group: "tracking",
-      placeholder: "AbCdEfGhIjKlMnOp",
+      initialValue: "Db5cCNbP7ssdEKyfkLVF",
+      placeholder: "Db5cCNbP7ssdEKyfkLVF",
       description: "Label donné par Google Ads pour la conversion « Achat » sur /panier/merci.",
     }),
     defineField({

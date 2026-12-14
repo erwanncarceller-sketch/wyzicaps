@@ -16,6 +16,8 @@ import {
 } from "@/content/products";
 import { client } from "@/sanity/lib/client";
 import {
+  DEFAULT_GOOGLE_ADS_ID,
+  DEFAULT_GOOGLE_ADS_PURCHASE_LABEL,
   DEFAULT_GTM_ID,
   sanitizeConversionLabel,
   sanitizeGa4Id,
@@ -531,9 +533,15 @@ export const getTrackingConfig = cache(async (): Promise<TrackingConfig> => {
   }
 
   const gtmId = sanitizeGtmId(row?.gtmId !== undefined ? row.gtmId : (process.env.NEXT_PUBLIC_GTM_ID ?? DEFAULT_GTM_ID));
-  const googleAdsId = sanitizeGoogleAdsId(row?.googleAdsId ?? process.env.NEXT_PUBLIC_GOOGLE_ADS_ID);
+  const googleAdsId = sanitizeGoogleAdsId(
+    row?.googleAdsId !== undefined
+      ? row.googleAdsId
+      : (process.env.NEXT_PUBLIC_GOOGLE_ADS_ID ?? DEFAULT_GOOGLE_ADS_ID)
+  );
   const googleAdsPurchaseLabel = sanitizeConversionLabel(
-    row?.googleAdsPurchaseLabel ?? process.env.NEXT_PUBLIC_GOOGLE_ADS_PURCHASE_LABEL
+    row?.googleAdsPurchaseLabel !== undefined
+      ? row.googleAdsPurchaseLabel
+      : (process.env.NEXT_PUBLIC_GOOGLE_ADS_PURCHASE_LABEL ?? DEFAULT_GOOGLE_ADS_PURCHASE_LABEL)
   );
   const ga4Id = sanitizeGa4Id(row?.ga4Id ?? process.env.NEXT_PUBLIC_GA4_ID);
   const metaPixelId = sanitizeMetaPixelId(row?.metaPixelId ?? process.env.NEXT_PUBLIC_META_PIXEL_ID);

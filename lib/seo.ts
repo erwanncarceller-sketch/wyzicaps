@@ -269,6 +269,19 @@ export function buildMerchantFeedXml({
         ? `      <g:item_group_id>${escapeXml(raw.slug)}</g:item_group_id>\n`
         : "";
 
+      const isLargePack = variant.id === "pack-30" || /\b30\b/.test(variant.label);
+      const universeLabel = raw.universe === "lol" || raw.universe === "valorant" ? raw.universe : "custom";
+      const packLabel = isLargePack ? "30-keys" : "12-14-keys";
+      const discountPercent = resolvedPrice.discountPercent ?? 0;
+      const promoLabel = discountPercent > 0 ? `promo-${discountPercent}pct` : "standard";
+      const productType = `Custom Mechanical Keycaps > ${
+        universeLabel === "lol"
+          ? "MOBA Edition"
+          : universeLabel === "valorant"
+            ? "Tactical FPS Edition"
+            : "Custom Edition"
+      } > ${isLargePack ? "30-Key Set" : "12-14 Key Set"}`;
+
       itemXmlParts.push(`    <item>
       <g:id>${escapeXml(id)}</g:id>
 ${itemGroupLine}      <g:title>${escapeXml(title)}</g:title>
@@ -281,6 +294,11 @@ ${additionalImagesXml ? `${additionalImagesXml}\n` : ""}      <g:availability>in
 ${salePriceXml}      <g:brand>${escapeXml(SITE.name)}</g:brand>
       <g:identifier_exists>false</g:identifier_exists>
       <g:google_product_category>Electronics &gt; Electronics Accessories &gt; Computer Accessories &gt; Keyboard &amp; Mouse Accessories</g:google_product_category>
+      <g:product_type>${escapeXml(productType)}</g:product_type>
+      <g:material>PBT</g:material>
+      <g:custom_label_0>${escapeXml(universeLabel)}</g:custom_label_0>
+      <g:custom_label_1>${escapeXml(packLabel)}</g:custom_label_1>
+      <g:custom_label_2>${escapeXml(promoLabel)}</g:custom_label_2>
 ${shippingXml}
     </item>`);
     }
