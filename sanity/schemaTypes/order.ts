@@ -108,6 +108,14 @@ export const orderType = defineType({
       readOnly: true,
     }),
     defineField({
+      name: "metaCapiSentAt",
+      title: "Achat envoyé à Meta (CAPI) le",
+      group: "fulfillment",
+      fieldset: "emailLogs",
+      type: "datetime",
+      readOnly: true,
+    }),
+    defineField({
       name: "shippedEmailSentAt",
       title: "E-mail expédition envoyé le",
       group: "fulfillment",

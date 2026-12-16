@@ -87,7 +87,7 @@ export default async function CheckoutSuccessPage({
     if (stripe && (!sanityOrder || (!sanityOrder.invoicePdfUrl && !sanityOrder.invoiceHostedUrl))) {
       try {
         const session = await stripe.checkout.sessions.retrieve(sessionId, {
-          expand: ["invoice", "line_items"],
+          expand: ["invoice", "line_items.data.price.product"],
         });
         const invoiceObj =
           typeof session.invoice === "object" && session.invoice !== null
@@ -104,11 +104,21 @@ export default async function CheckoutSuccessPage({
         } else {
           const shippingDetails = session.collected_information?.shipping_details;
           const addr = shippingDetails?.address ?? session.customer_details?.address;
-          const items = (session.line_items?.data ?? []).map((item) => ({
-            name: item.description || "Keycap set",
-            qty: item.quantity ?? 1,
-            unitPriceCents: item.price?.unit_amount ?? 0,
-          }));
+          const items = (session.line_items?.data ?? []).map((item) => {
+            const prod = item.price?.product;
+            const meta =
+              typeof prod === "object" && prod !== null && !("deleted" in prod && prod.deleted)
+                ? prod.metadata
+                : undefined;
+            return {
+              slug: meta?.slug || undefined,
+              variantId: meta?.variantId || undefined,
+              variantLabel: meta?.variantLabel || undefined,
+              name: item.description || "Keycap set",
+              qty: item.quantity ?? 1,
+              unitPriceCents: item.price?.unit_amount ?? 0,
+            };
+          });
 
           viewProps = {
             paid: session.payment_status === "paid",

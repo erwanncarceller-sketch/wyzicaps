@@ -3,10 +3,11 @@
 import Link from "next/link";
 import { useEffect } from "react";
 import { clear } from "@/app/components/cart/cart-store";
-import { useTracking } from "@/app/components/catalog-provider";
+import { useCatalog, useTracking } from "@/app/components/catalog-provider";
 import { useLocale } from "@/app/components/locale-provider";
 import type { OrderAddressRecord, OrderItemRecord } from "@/app/lib/order-emails";
 import { UI_COPY, formatLocalizedPrice, parseCurrency } from "@/content/i18n";
+import { getFeedItemId } from "@/content/product-helpers";
 import { hasActiveTrackers, trackPurchaseOnce } from "@/lib/tracking";
 
 export type CheckoutSuccessProps = {
@@ -68,6 +69,7 @@ export function CheckoutSuccess({
 }: CheckoutSuccessProps) {
   const locale = useLocale();
   const tracking = useTracking();
+  const { products: catalogProducts } = useCatalog();
   const orderCurrency = currency ? parseCurrency(currency, locale) : "EUR";
   const copy = UI_COPY[locale].checkoutSuccess;
 
@@ -84,18 +86,26 @@ export function CheckoutSuccess({
     }
     trackPurchaseOnce({
       transactionId,
-      items: items.map((item) => ({
-        id: item.slug && item.variantId ? `${item.slug}-${item.variantId}` : (item.slug || item.name || "item"),
-        name: item.name || "Keycap set",
-        variant: item.variantLabel,
-        price: (item.unitPriceCents ?? 0) / 100,
-        quantity: item.qty ?? 1,
-      })),
+      items: items.map((item) => {
+        const matched = item.slug ? catalogProducts.find((p) => p.slug === item.slug) : undefined;
+        const id = matched
+          ? getFeedItemId(matched, item.variantId)
+          : item.slug && item.variantId
+            ? `${item.slug}-${item.variantId}`
+            : item.slug || item.name || "item";
+        return {
+          id,
+          name: item.name || "Keycap set",
+          variant: item.variantLabel,
+          price: (item.unitPriceCents ?? 0) / 100,
+          quantity: item.qty ?? 1,
+        };
+      }),
       value: totalCents / 100,
       currency: orderCurrency,
       config: tracking,
     });
-  }, [paid, orderNumber, orderRef, totalCents, orderCurrency, items, tracking]);
+  }, [paid, orderNumber, orderRef, totalCents, orderCurrency, items, tracking, catalogProducts]);
 
   const invoiceHref = safeHttpsHref(invoicePdfUrl) || safeHttpsHref(invoiceHostedUrl);
   const trackingHref = safeHttpsHref(trackingUrl);

@@ -12,7 +12,7 @@ const contentSecurityPolicy = [
   "media-src 'self'",
   "font-src 'self'",
   `connect-src 'self'${isDevelopment ? " ws: wss:" : ""} www.googletagmanager.com www.google-analytics.com region1.google-analytics.com analytics.google.com stats.g.doubleclick.net www.google.com www.googleadservices.com googleads.g.doubleclick.net www.facebook.com connect.facebook.net`,
-  "frame-src 'self' bid.g.doubleclick.net td.doubleclick.net www.googletagmanager.com",
+  "frame-src 'self' bid.g.doubleclick.net td.doubleclick.net www.googletagmanager.com www.facebook.com",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self' www.facebook.com",

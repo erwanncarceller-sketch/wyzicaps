@@ -20,6 +20,7 @@ export const DEFAULT_GTM_ID = "GTM-W55CM3WP";
 export const DEFAULT_GOOGLE_ADS_ID = "AW-18633461676";
 export const DEFAULT_GOOGLE_ADS_PURCHASE_LABEL = "Db5cCNbP7ssdEKyfkLVF";
 export const DEFAULT_GA4_ID = "G-T4KTGYBJWM";
+export const DEFAULT_META_PIXEL_ID = "2288038491755101";
 export const CONSENT_COOKIE = "wyzicaps_consent";
 export const OPEN_CONSENT_EVENT = "wyzicaps:open-cookie-settings";
 export const TRACKED_ORDERS_KEY = "wyzicaps:tracked_orders:v1";
@@ -30,6 +31,40 @@ export const META_PIXEL_SCRIPT = "https://connect.facebook.net/en_US/fbevents.js
 const GTAG_SCRIPT_ATTR = "data-wyzicaps-gtag";
 const GTM_SCRIPT_ATTR = "data-wyzicaps-gtm";
 const META_SCRIPT_ATTR = "data-wyzicaps-meta";
+const FBCLID_SESSION_KEY = "wyzicaps:fbclid:v1";
+
+function capturePendingFbclid(): string | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const param = new URLSearchParams(window.location.search).get("fbclid")?.trim();
+    if (param && /^[A-Za-z0-9._-]{8,250}$/.test(param)) {
+      const payload = JSON.stringify({ fbclid: param, ts: Date.now() });
+      window.sessionStorage.setItem(FBCLID_SESSION_KEY, payload);
+      return `fb.1.${Date.now()}.${param}`;
+    }
+    const raw = window.sessionStorage.getItem(FBCLID_SESSION_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as { fbclid?: unknown; ts?: unknown };
+    if (
+      typeof parsed.fbclid === "string" &&
+      /^[A-Za-z0-9._-]{8,250}$/.test(parsed.fbclid) &&
+      typeof parsed.ts === "number"
+    ) {
+      return `fb.1.${parsed.ts}.${parsed.fbclid}`;
+    }
+  } catch {
+    // sessionStorage indisponible.
+  }
+  return null;
+}
+
+function persistFbcCookieIfGranted(fbc: string | null): void {
+  if (!fbc || typeof document === "undefined") return;
+  const hasFbc = document.cookie.split(";").some((c) => c.trim().startsWith("_fbc="));
+  if (!hasFbc) {
+    document.cookie = `_fbc=${fbc}; max-age=7776000; path=/; samesite=lax`;
+  }
+}
 
 type GtagFn = (...args: unknown[]) => void;
 
@@ -226,6 +261,7 @@ export function ensureGoogleConsentMode(config: TrackingConfig, consent: Consent
 
 export function ensureMetaPixel(config: TrackingConfig, consent: ConsentChoice | null): void {
   if (typeof window === "undefined" || typeof document === "undefined") return;
+  const pendingFbc = capturePendingFbclid();
   const pixelId = config.metaPixelId;
   if (!pixelId) return;
 
@@ -235,6 +271,8 @@ export function ensureMetaPixel(config: TrackingConfig, consent: ConsentChoice |
     }
     return;
   }
+
+  persistFbcCookieIfGranted(pendingFbc);
 
   if (!window.fbq) {
     const fbqImpl: FbqFn = function fbq(...args: unknown[]) {

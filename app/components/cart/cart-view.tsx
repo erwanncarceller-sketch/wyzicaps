@@ -11,6 +11,7 @@ import { localizeProduct } from "@/content/product-i18n";
 import { hasActiveTrackers, trackBeginCheckout } from "@/lib/tracking";
 import {
   computeShippingCents,
+  getFeedItemId,
   getVariant,
   getVariantPhoto,
   resolveVariantPricing,
@@ -85,7 +86,7 @@ export function CartView({
     if (hasActiveTrackers(tracking)) {
       trackBeginCheckout({
         items: rows.map((row) => ({
-          id: row.variantId ? `${row.product.slug}-${row.variantId}` : row.product.slug,
+          id: getFeedItemId(row.product, row.variantId),
           name: row.product.name,
           variant: row.variant?.label,
           price: row.unitPriceCents / 100,

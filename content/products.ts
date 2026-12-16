@@ -10,6 +10,7 @@ export {
   UNIVERSES,
   computeShippingCents,
   formatPrice,
+  getFeedItemId,
   getLinePriceCents,
   getMinPriceCents,
   getProductCardPrice,

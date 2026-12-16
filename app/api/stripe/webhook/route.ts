@@ -1,7 +1,9 @@
 import { NextResponse } from "next/server";
 import type Stripe from "stripe";
+import { getTrackingConfig } from "@/app/lib/catalog";
 import { buildOrderNumber, sendOrderConfirmationEmails, type OrderRecord } from "@/app/lib/order-emails";
 import { getStripe } from "@/app/lib/stripe";
+import { sendMetaCapiPurchase } from "@/lib/meta-capi";
 import { client } from "@/sanity/lib/client";
 
 function isProductObject(
@@ -54,7 +56,8 @@ export async function POST(request: Request) {
         _id?: string;
         orderNumber?: string;
         confirmationEmailSentAt?: string;
-      } | null>(`*[_type == "order" && _id == $id][0]{ _id, orderNumber, confirmationEmailSentAt }`, {
+        metaCapiSentAt?: string;
+      } | null>(`*[_type == "order" && _id == $id][0]{ _id, orderNumber, confirmationEmailSentAt, metaCapiSentAt }`, {
         id: `order-${session.id}`,
       }),
     ]);
@@ -160,9 +163,10 @@ export async function POST(request: Request) {
         .commit();
     }
 
+    const origin = (process.env.NEXT_PUBLIC_SITE_URL?.trim() || new URL(request.url).origin).replace(/\/+$/, "");
+
     if (!existingOrder?.confirmationEmailSentAt) {
       try {
-        const origin = (process.env.NEXT_PUBLIC_SITE_URL?.trim() || new URL(request.url).origin).replace(/\/+$/, "");
         const emailResult = await sendOrderConfirmationEmails(orderDoc as OrderRecord, origin);
         if (emailResult.sent) {
           await sanityWrite
@@ -172,6 +176,51 @@ export async function POST(request: Request) {
         }
       } catch (err) {
         console.error("[Stripe Webhook] Order email error:", err instanceof Error ? err.message : err);
+      }
+    }
+
+    if (!existingOrder?.metaCapiSentAt) {
+      try {
+        const trackingConfig = await getTrackingConfig();
+        const capiItems = lineItems.data.map((item) => {
+          const product = isProductObject(item.price?.product) ? item.price.product : undefined;
+          const meta = product?.metadata ?? {};
+          const fallbackId =
+            meta.slug && meta.variantId
+              ? `${meta.slug}-${meta.variantId}`
+              : meta.slug || product?.name || "item";
+          return {
+            id: meta.feedItemId || fallbackId,
+            quantity: item.quantity ?? 1,
+            unitPriceCents: item.price?.unit_amount ?? 0,
+          };
+        });
+        const capiResult = await sendMetaCapiPurchase({
+          pixelId: trackingConfig.metaPixelId,
+          eventId: orderNumber,
+          eventTimeSeconds: session.created,
+          eventSourceUrl: `${origin}/panier/merci`,
+          currency: orderDoc.currency,
+          totalCents: orderDoc.totalCents,
+          items: capiItems,
+          customerEmail: orderDoc.customerEmail,
+          customerPhone: orderDoc.customerPhone,
+          customerName: orderDoc.customerName,
+          city: address?.city ?? undefined,
+          postalCode: address?.postal_code ?? undefined,
+          country: address?.country ?? undefined,
+          fbp: session.metadata?.metaFbp,
+          fbc: session.metadata?.metaFbc,
+          consent: session.metadata?.metaConsent,
+        });
+        if (capiResult.sent) {
+          await sanityWrite
+            .patch(orderDoc._id)
+            .set({ metaCapiSentAt: new Date().toISOString() })
+            .commit();
+        }
+      } catch (err) {
+        console.error("[Stripe Webhook] Meta CAPI error:", err instanceof Error ? err.message : err);
       }
     }
   }

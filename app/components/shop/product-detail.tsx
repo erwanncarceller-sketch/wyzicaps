@@ -13,6 +13,7 @@ import { figureDisplayName, localizeBadge, localizeProduct } from "@/content/pro
 import type { ProductCopy } from "@/content/product-translations";
 import { hasActiveTrackers, trackViewItem } from "@/lib/tracking";
 import {
+  getFeedItemId,
   getVariant,
   getVariantMedia,
   resolveVariantPricing,
@@ -100,7 +101,7 @@ export function ProductDetail({
   const activeLayout = activeVariant?.layout ?? product.layout;
   const activeMedia = getVariantMedia(product, activeVariant);
   const hasVariants = (product.variants?.length ?? 0) > 1;
-  const trackingItemId = activeVariant ? `${product.slug}-${activeVariant.id}` : product.slug;
+  const trackingItemId = getFeedItemId(product, activeVariant?.id);
 
   useEffect(() => {
     if (!hasActiveTrackers(tracking)) return;

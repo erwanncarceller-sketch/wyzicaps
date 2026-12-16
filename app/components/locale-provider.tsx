@@ -41,6 +41,34 @@ export function LocaleProvider({
     initialCurrency ?? defaultCurrencyForLocale(initialLocale)
   );
   const pendingRefreshRef = useRef(false);
+  const syncedSearchRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    const search = window.location.search;
+    if (!search || syncedSearchRef.current === search) return;
+    syncedSearchRef.current = search;
+
+    const params = new URLSearchParams(search);
+    const rawLang = params.get("lang")?.trim().toLowerCase();
+    const rawCurrency = params.get("currency")?.trim().toUpperCase();
+    const urlLocale: Locale | undefined =
+      rawLang === "en" || rawLang === "fr" || rawLang === "de" ? rawLang : undefined;
+    const urlCurrency: Currency | undefined =
+      rawCurrency === "USD" || rawCurrency === "EUR" ? rawCurrency : undefined;
+    if (!urlLocale && !urlCurrency) return;
+
+    const nextLocale = urlLocale ?? locale;
+    const nextCurrency = urlCurrency ?? (urlLocale ? defaultCurrencyForLocale(urlLocale) : currency);
+    document.cookie = `${LOCALE_COOKIE}=${nextLocale}; path=/; max-age=31536000; samesite=lax`;
+    document.cookie = `${CURRENCY_COOKIE}=${nextCurrency}; path=/; max-age=31536000; samesite=lax`;
+    if (nextLocale !== locale || nextCurrency !== currency) {
+      queueMicrotask(() => {
+        setLocale(nextLocale);
+        setCurrency(nextCurrency);
+        router.refresh();
+      });
+    }
+  }, [locale, currency, router]);
 
   useEffect(() => {
     document.documentElement.lang = locale;

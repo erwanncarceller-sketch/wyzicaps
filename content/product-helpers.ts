@@ -113,6 +113,11 @@ export function getVariant(product: Product, variantId?: string): ProductVariant
   return (variantId ? product.variants.find((variant) => variant.id === variantId) : undefined) ?? product.variants[0];
 }
 
+export function getFeedItemId(product: Product, variantId?: string): string {
+  const isMultiVariant = (product.variants?.length ?? 0) > 1;
+  return isMultiVariant && variantId ? `${product.slug}-${variantId}` : product.slug;
+}
+
 export function getVariantMedia(product: Product, variant?: ProductVariant): readonly ProductMedia[] {
   const base = variant?.media && variant.media.length > 0 ? variant.media : (product.photos ?? []);
   const shared = product.sharedMedia ?? [];

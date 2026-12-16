@@ -9,6 +9,7 @@ import type { ProductCopy } from "@/content/product-translations";
 import {
   DEFAULT_SHIPPING_CONFIG,
   computeShippingCents,
+  getFeedItemId,
   getMinPriceCents,
   getVariantMedia,
   getVariantPhoto,
@@ -251,7 +252,7 @@ export function buildMerchantFeedXml({
     const isMultiVariant = variants.length > 1;
 
     for (const variant of variants) {
-      const id = isMultiVariant ? `${raw.slug}-${variant.id}` : raw.slug;
+      const id = getFeedItemId(product, variant.id);
       const primaryPhoto = toAbsoluteUrl(getVariantPhoto(product, variant), cleanSiteUrl);
       if (!primaryPhoto) continue;
 
@@ -267,6 +268,7 @@ export function buildMerchantFeedXml({
 
       const urlParams = new URLSearchParams();
       if (isMultiVariant) urlParams.set("pack", variant.id);
+      if (locale !== "en") urlParams.set("lang", locale);
       if (currency === "EUR") urlParams.set("currency", "eur");
       const variantQuery = urlParams.toString();
       const variantUrl = variantQuery ? `${productUrl}?${variantQuery}` : productUrl;

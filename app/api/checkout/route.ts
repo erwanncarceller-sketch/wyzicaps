@@ -4,7 +4,8 @@ import { getCatalog, getShippingConfig } from "@/app/lib/catalog";
 import { getStripe } from "@/app/lib/stripe";
 import { parseCurrency, type Locale } from "@/content/i18n";
 import { localizeProduct } from "@/content/product-i18n";
-import { computeShippingCents, getLinePriceCents, getVariant, getVariantPhoto } from "@/content/products";
+import { computeShippingCents, getFeedItemId, getLinePriceCents, getVariant, getVariantPhoto } from "@/content/products";
+import { readMetaBrowserSignals } from "@/lib/meta-capi";
 
 type CheckoutItemInput = {
   slug: string;
@@ -107,6 +108,7 @@ export async function POST(request: Request) {
             slug: raw.slug,
             variantId: variant?.id ?? "",
             variantLabel: variant?.label ?? "",
+            feedItemId: getFeedItemId(raw, variant?.id),
           },
         },
       },
@@ -115,6 +117,8 @@ export async function POST(request: Request) {
 
   const shippingCents = computeShippingCents(subtotalCents, shippingConfig[currency]);
   const shippingLabel = shippingCents === 0 ? SHIPPING_LABELS[locale].free : SHIPPING_LABELS[locale].standard;
+
+  const metaSignals = readMetaBrowserSignals(request.headers.get("cookie"));
 
   const sessionParams: Stripe.Checkout.SessionCreateParams = {
     mode: "payment",
@@ -167,6 +171,9 @@ export async function POST(request: Request) {
       currency,
       subtotalCents: String(subtotalCents),
       shippingCents: String(shippingCents),
+      ...(metaSignals.consent ? { metaConsent: metaSignals.consent } : {}),
+      ...(metaSignals.fbp ? { metaFbp: metaSignals.fbp } : {}),
+      ...(metaSignals.fbc ? { metaFbc: metaSignals.fbc } : {}),
     },
     success_url: `${origin}/panier/merci?session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: `${origin}/panier?canceled=1`,

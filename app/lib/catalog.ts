@@ -20,6 +20,7 @@ import {
   DEFAULT_GOOGLE_ADS_ID,
   DEFAULT_GOOGLE_ADS_PURCHASE_LABEL,
   DEFAULT_GTM_ID,
+  DEFAULT_META_PIXEL_ID,
   sanitizeConversionLabel,
   sanitizeGa4Id,
   sanitizeGoogleAdsId,
@@ -543,7 +544,9 @@ export const getTrackingConfig = cache(async (): Promise<TrackingConfig> => {
       DEFAULT_GOOGLE_ADS_PURCHASE_LABEL
   );
   const ga4Id = sanitizeGa4Id(row?.ga4Id || process.env.NEXT_PUBLIC_GA4_ID || DEFAULT_GA4_ID);
-  const metaPixelId = sanitizeMetaPixelId(row?.metaPixelId ?? process.env.NEXT_PUBLIC_META_PIXEL_ID);
+  const metaPixelId = sanitizeMetaPixelId(
+    row?.metaPixelId || process.env.NEXT_PUBLIC_META_PIXEL_ID || DEFAULT_META_PIXEL_ID
+  );
 
   return {
     ...(gtmId ? { gtmId } : {}),

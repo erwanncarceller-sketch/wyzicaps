@@ -92,6 +92,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
     // une navigation ; le retour en haut de la nouvelle page est alors annulé et la page s'ouvre au milieu ou en bas.
     <html lang={locale} data-scroll-behavior="smooth" className={`${cinzel.variable} ${teko.variable}`}>
       <head>
+        <meta name="facebook-domain-verification" content="gej1peymmimmhcv10vgybh4rktycaa" />
         {tracking.gtmId || tracking.googleAdsId || tracking.ga4Id ? (
           <script
             id="wyzicaps-consent-default"
