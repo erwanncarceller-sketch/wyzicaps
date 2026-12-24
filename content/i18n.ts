@@ -411,9 +411,13 @@ export const UI_COPY = {
       cart: "Cart",
       universesTitle: "Universes",
       legalTitle: "Legal",
+      about: "About Us",
+      contact: "Contact Us",
+      shippingPolicy: "Shipping Policy",
+      returnPolicy: "Return & Refund Policy",
       legalNotice: "Legal notice",
       privacy: "Privacy policy",
-      terms: "Terms, Shipping & Returns",
+      terms: "Terms of Sale",
       cookieSettings: "Cookie settings",
       riotDisclaimer: (name: string, fanArt: boolean) =>
         `${name} is a fan project and isn’t endorsed by Riot Games and doesn’t reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. League of Legends, Valorant, and Riot Games are trademarks or registered trademarks of Riot Games, Inc.${
@@ -686,9 +690,13 @@ export const UI_COPY = {
       cart: "Panier",
       universesTitle: "Univers",
       legalTitle: "Légal",
+      about: "À propos",
+      contact: "Contact",
+      shippingPolicy: "Politique de livraison",
+      returnPolicy: "Retours & remboursements",
       legalNotice: "Mentions légales",
       privacy: "Confidentialité",
-      terms: "CGV, Livraison & Retours",
+      terms: "CGV",
       cookieSettings: "Gestion des cookies",
       riotDisclaimer: (name: string, fanArt: boolean) =>
         `${name} est un projet de fan, ni affilié à Riot Games ni approuvé par Riot Games. League of Legends, Valorant, leurs personnages, leurs lieux et leurs illustrations sont des marques et des œuvres de Riot Games, Inc.${
@@ -961,9 +969,13 @@ export const UI_COPY = {
       cart: "Warenkorb",
       universesTitle: "Universen",
       legalTitle: "Rechtliches",
+      about: "Über uns",
+      contact: "Kontakt",
+      shippingPolicy: "Versandbedingungen",
+      returnPolicy: "Rückgabe & Erstattung",
       legalNotice: "Impressum",
       privacy: "Datenschutz",
-      terms: "AGB, Versand & Rückgabe",
+      terms: "AGB",
       cookieSettings: "Cookie-Einstellungen",
       riotDisclaimer: (name: string, fanArt: boolean) =>
         `${name} ist ein Fan-Projekt und steht in keiner Verbindung zu Riot Games und wird nicht von Riot Games unterstützt. League of Legends, Valorant sowie deren Charaktere und Illustrationen sind Marken der Riot Games, Inc.${

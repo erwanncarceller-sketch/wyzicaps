@@ -21,6 +21,8 @@ export async function SiteFooter() {
             <p className="site-footer__demo">{copy.footer.demoNotice}</p>
             <p className="site-footer__demo">
               <a href={`mailto:${LEGAL.publisher.email}`}>{LEGAL.publisher.email}</a>
+              <br />
+              WyZiCorp · {LEGAL.publisher.postalAddress}
             </p>
           </div>
           <nav aria-label={copy.nav.shopAria}>
@@ -40,8 +42,12 @@ export async function SiteFooter() {
           <nav aria-label={copy.nav.legalAria}>
             <h2>{copy.footer.legalTitle}</h2>
             <ul>
-              <li><Link href="/mentions-legales">{copy.footer.legalNotice}</Link></li>
+              <li><Link href="/about">{copy.footer.about}</Link></li>
+              <li><Link href="/contact">{copy.footer.contact}</Link></li>
+              <li><Link href="/cgv#shipping">{copy.footer.shippingPolicy}</Link></li>
+              <li><Link href="/cgv#returns">{copy.footer.returnPolicy}</Link></li>
               <li><Link href="/cgv">{copy.footer.terms}</Link></li>
+              <li><Link href="/mentions-legales">{copy.footer.legalNotice}</Link></li>
               <li><Link href="/confidentialite">{copy.footer.privacy}</Link></li>
               <li><CookiePreferencesLink label={copy.footer.cookieSettings} /></li>
             </ul>

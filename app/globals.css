@@ -3410,6 +3410,57 @@ main:focus {
     grid-template-columns: 1fr;
   }
 }
+/* Page Contact */
+.contact-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+.contact-card {
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: rgb(14 26 43 / 0.6);
+}
+.contact-card h2 {
+  margin: 0 0 1rem;
+}
+.contact-card dl {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+}
+.contact-card dt {
+  margin-bottom: 0.2rem;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.contact-card dd {
+  margin: 0;
+  color: var(--text);
+  line-height: 1.55;
+}
+.contact-card dd a {
+  color: var(--primary);
+}
+.contact-card__note {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+.contact-form {
+  position: relative;
+  display: grid;
+  gap: 1rem;
+}
+@media (max-width: 780px) {
+  .contact-layout {
+    grid-template-columns: 1fr;
+  }
+}
 @media print {
   .site-header,
   .site-footer,

@@ -14,6 +14,14 @@ export const storeSettingsType = defineType({
   ],
   fields: [
     defineField({
+      name: "showCompareAtPrices",
+      title: "Afficher les prix barrés (promos)",
+      type: "boolean",
+      group: "pricingUs",
+      initialValue: false,
+      description: "Laisser désactivé pour Google Merchant Center afin d’éviter les alertes de fausses promotions permanentes.",
+    }),
+    defineField({
       name: "usdSmallPriceCents",
       title: "Prix pack 12 / 14 touches US ($ USD)",
       type: "number",
@@ -35,7 +43,7 @@ export const storeSettingsType = defineType({
       title: "Prix barré (promo) 12 / 14 touches US ($ USD)",
       type: "number",
       group: "pricingUs",
-      initialValue: 6500,
+      initialValue: 0,
       description: "Laisser à 0 pour masquer le prix barré.",
       validation: (Rule) => Rule.required().min(0).integer(),
       options: {
@@ -71,7 +79,7 @@ export const storeSettingsType = defineType({
       title: "Prix barré 30 touches US ($ USD)",
       type: "number",
       group: "pricingUs",
-      initialValue: 7650,
+      initialValue: 0,
       description: "Mettre 0 pour ne pas afficher de prix barré.",
       validation: (Rule) => Rule.required().min(0).integer(),
       options: {
@@ -106,7 +114,7 @@ export const storeSettingsType = defineType({
       title: "Prix barré (promo) 12 / 14 touches Europe (€ EUR)",
       type: "number",
       group: "pricingEu",
-      initialValue: 6000,
+      initialValue: 0,
       description: "Laisser à 0 pour masquer le prix barré.",
       validation: (Rule) => Rule.required().min(0).integer(),
       options: {
@@ -141,7 +149,7 @@ export const storeSettingsType = defineType({
       title: "Prix barré 30 touches Europe (€ EUR)",
       type: "number",
       group: "pricingEu",
-      initialValue: 7100,
+      initialValue: 0,
       description: "Mettre 0 pour ne pas afficher de prix barré.",
       validation: (Rule) => Rule.required().min(0).integer(),
       options: {

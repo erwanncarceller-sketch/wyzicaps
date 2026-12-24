@@ -7,7 +7,7 @@ export const LEGAL = {
     postalAddress: "28 rue de la Visitation, 26200 Montélimar, France",
     registration: "SIRET 108 111 436 00011",
     vatNumber: "TVA non applicable, art. 293 B du CGI",
-    email: `${SITE.email} / wyzicorp@gmail.com`,
+    email: SITE.email,
     phone: "",
     publicationDirector: "",
   },
@@ -19,7 +19,7 @@ export const LEGAL = {
     email: "privacy@vercel.com",
   },
   privacy: {
-    contact: `${SITE.email} / wyzicorp@gmail.com`,
+    contact: SITE.email,
     retention: "Données de commande conservées pendant la durée légale applicable (obligations comptables et garanties), puis supprimées ou anonymisées.",
   },
   tracking: {

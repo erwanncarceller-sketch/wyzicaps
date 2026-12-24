@@ -425,6 +425,7 @@ export async function getCatalogByUniverse(universe: Universe): Promise<readonly
 }
 
 type SanityPricingRow = {
+  showCompareAtPrices?: boolean;
   usdSmallPriceCents?: number;
   usdSmallCompareAtCents?: number;
   usdLargePriceCents?: number;
@@ -451,30 +452,39 @@ export const getPricingConfig = cache(async (): Promise<PricingConfig> => {
     const row = await client
       .withConfig({ useCdn: true })
       .fetch<SanityPricingRow | null>(
-        `*[_type == "storeSettings" && _id == "storeSettings"][0]{ usdSmallPriceCents, usdSmallCompareAtCents, usdLargePriceCents, usdLargeCompareAtCents, eurSmallPriceCents, eurSmallCompareAtCents, eurLargePriceCents, eurLargeCompareAtCents }`,
+        `*[_type == "storeSettings" && _id == "storeSettings"][0]{ showCompareAtPrices, usdSmallPriceCents, usdSmallCompareAtCents, usdLargePriceCents, usdLargeCompareAtCents, eurSmallPriceCents, eurSmallCompareAtCents, eurLargePriceCents, eurLargeCompareAtCents }`,
         {},
         { next: { tags: ["products", "settings"], revalidate: 60 } }
       );
     if (row) {
+      const showCompare = row.showCompareAtPrices === true;
       return {
         USD: {
           smallPack: {
             priceCents: sanitizeCents(row.usdSmallPriceCents, DEFAULT_PRICING_CONFIG.USD.smallPack.priceCents),
-            compareAtCents: sanitizeCents(row.usdSmallCompareAtCents, DEFAULT_PRICING_CONFIG.USD.smallPack.compareAtCents),
+            compareAtCents: showCompare
+              ? sanitizeCents(row.usdSmallCompareAtCents, DEFAULT_PRICING_CONFIG.USD.smallPack.compareAtCents)
+              : 0,
           },
           largePack: {
             priceCents: sanitizeCents(row.usdLargePriceCents, DEFAULT_PRICING_CONFIG.USD.largePack.priceCents),
-            compareAtCents: sanitizeCents(row.usdLargeCompareAtCents, DEFAULT_PRICING_CONFIG.USD.largePack.compareAtCents),
+            compareAtCents: showCompare
+              ? sanitizeCents(row.usdLargeCompareAtCents, DEFAULT_PRICING_CONFIG.USD.largePack.compareAtCents)
+              : 0,
           },
         },
         EUR: {
           smallPack: {
             priceCents: sanitizeCents(row.eurSmallPriceCents, DEFAULT_PRICING_CONFIG.EUR.smallPack.priceCents),
-            compareAtCents: sanitizeCents(row.eurSmallCompareAtCents, DEFAULT_PRICING_CONFIG.EUR.smallPack.compareAtCents),
+            compareAtCents: showCompare
+              ? sanitizeCents(row.eurSmallCompareAtCents, DEFAULT_PRICING_CONFIG.EUR.smallPack.compareAtCents)
+              : 0,
           },
           largePack: {
             priceCents: sanitizeCents(row.eurLargePriceCents, DEFAULT_PRICING_CONFIG.EUR.largePack.priceCents),
-            compareAtCents: sanitizeCents(row.eurLargeCompareAtCents, DEFAULT_PRICING_CONFIG.EUR.largePack.compareAtCents),
+            compareAtCents: showCompare
+              ? sanitizeCents(row.eurLargeCompareAtCents, DEFAULT_PRICING_CONFIG.EUR.largePack.compareAtCents)
+              : 0,
           },
         },
       };

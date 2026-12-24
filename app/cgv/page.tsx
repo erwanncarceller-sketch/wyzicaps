@@ -64,9 +64,9 @@ const COPY: Record<
     shippingTitle: "4. Shipping & delivery",
     shippingUsLabel: "US & International ($ USD)",
     shippingEuLabel: "Europe (€ EUR)",
-    shippingDispatchText: "Orders are dispatched with tracked delivery to the United States, Canada, the United Kingdom, Australia, and Europe. Estimated delivery time: 11–22 days (including order processing and carrier transit). Once your parcel ships, your personal order tracking link updates automatically with your carrier tracking number and tracking URL.",
+    shippingDispatchText: "Orders are dispatched with free tracked delivery ($0.00) to the United States, Canada, the United Kingdom, Australia, and Europe. Processing / handling time: 2–4 business days. Carrier transit time: 9–18 days. Total estimated delivery time: 11–22 days. Once your parcel ships, your personal order tracking link updates automatically with your carrier tracking number and tracking URL.",
     returnsTitle: "5. Right of withdrawal, returns & refunds",
-    returnsText: `In accordance with EU consumer protection rules, you have 14 calendar days from the delivery date to request a return for unused items in their original, undamaged packaging. Contact us first at ${LEGAL.publisher.email} with your order number before shipping items back. Refunds are issued to your original Stripe payment method within 14 days of receiving the returned items.`,
+    returnsText: `In accordance with EU consumer protection rules, you have 14 calendar days from the delivery date to request a return for unused items in their original, undamaged packaging. Contact us first at ${LEGAL.publisher.email} with your order number before shipping items back. Return address: WyZiCorp — Dorthe Logan, ${LEGAL.publisher.postalAddress}. Return shipping costs are paid by the customer for change-of-mind returns, and covered by WyZiCaps for defective, incorrect, or transit-damaged items. Restocking fee: none ($0.00). Refunds are processed to your original Stripe payment method within 5–10 business days (maximum 14 days) after we receive and inspect the returned items.`,
     warrantyTitle: "6. Warranties & customer service",
     warrantyText: `All products benefit from statutory legal warranties against manufacturing defects or transit damage. If an item arrives damaged or incomplete, please email ${LEGAL.publisher.email} with photos of the parcel and keycaps so we can arrange a replacement or refund.`,
   },
@@ -85,9 +85,9 @@ const COPY: Record<
     shippingTitle: "4. Expédition et livraison",
     shippingUsLabel: "États-Unis & International ($ USD)",
     shippingEuLabel: "Europe (€ EUR)",
-    shippingDispatchText: "Les commandes sont expédiées en envoi suivi vers l’Europe, les États-Unis, le Canada, le Royaume-Uni et l’Australie. Délai de livraison estimé : 11 à 22 jours (préparation et transport inclus). Dès la remise au transporteur, vous recevez un e-mail contenant votre numéro et lien de suivi en direct, également accessibles depuis votre page de commande.",
+    shippingDispatchText: "Les commandes sont expédiées en envoi suivi gratuit (0,00 €) vers l’Europe, les États-Unis, le Canada, le Royaume-Uni et l’Australie. Délai de préparation : 2 à 4 jours ouvrés. Délai d’acheminement : 9 à 18 jours. Délai total de livraison estimé : 11 à 22 jours. Dès la remise au transporteur, vous recevez un e-mail contenant votre numéro et lien de suivi en direct, également accessibles depuis votre page de commande.",
     returnsTitle: "5. Droit de rétractation, retours et remboursements",
-    returnsText: `Conformément à la réglementation en vigueur, vous disposez d’un délai de 14 jours calendaires à compter de la réception pour demander le retour d’un pack neuf, non monté et dans son emballage d’origine. Écrivez d’abord à ${LEGAL.publisher.email} avec votre numéro de commande avant tout renvoi. Le remboursement intervient sur le moyen de paiement utilisé lors de la commande sous 14 jours après réception du retour.`,
+    returnsText: `Conformément à la réglementation en vigueur, vous disposez d’un délai de 14 jours calendaires à compter de la réception pour demander le retour d’un pack neuf, non monté et dans son emballage d’origine. Écrivez d’abord à ${LEGAL.publisher.email} avec votre numéro de commande avant tout renvoi. Adresse de retour : WyZiCorp — Dorthe Logan, ${LEGAL.publisher.postalAddress}. Les frais de retour sont à la charge du client en cas de rétractation, et pris en charge par WyZiCaps en cas d’article défectueux, erroné ou endommagé pendant le transport. Frais de restockage : aucun (0,00 €). Le remboursement intervient sur le moyen de paiement Stripe utilisé lors de la commande sous 5 à 10 jours ouvrés (14 jours maximum) après réception et contrôle du retour.`,
     warrantyTitle: "6. Garanties légales et SAV",
     warrantyText: `Les produits bénéficient des garanties légales de conformité et des vices cachés. En cas de colis endommagé ou d’article manquant à la réception, contactez-nous par e-mail à ${LEGAL.publisher.email} avec votre numéro de commande et des photos pour un remplacement ou un remboursement.`,
   },
@@ -106,9 +106,9 @@ const COPY: Record<
     shippingTitle: "4. Versand & Lieferung",
     shippingUsLabel: "USA & International ($ USD)",
     shippingEuLabel: "Europa (€ EUR)",
-    shippingDispatchText: "Bestellungen werden mit Sendungsverfolgung in die USA, nach Kanada, Großbritannien, Australien und Europa versendet. Geschätzte Lieferzeit: 11–22 Tage (inkl. Bearbeitung und Versand). Sobald dein Paket versendet wurde, aktualisiert sich deine persönliche Bestellstatus-Seite automatisch mit dem Tracking-Link.",
+    shippingDispatchText: "Bestellungen werden kostenlos mit Sendungsverfolgung (0,00 €) in die USA, nach Kanada, Großbritannien, Australien und Europa versendet. Bearbeitungszeit: 2–4 Werktage. Laufzeit: 9–18 Tage. Geschätzte Gesamtlieferzeit: 11–22 Tage. Sobald dein Paket versendet wurde, aktualisiert sich deine persönliche Bestellstatus-Seite automatisch mit dem Tracking-Link.",
     returnsTitle: "5. Widerrufsrecht, Rückgabe & Erstattung",
-    returnsText: `Gemäß geltendem EU-Verbraucherrecht hast du ab Lieferung 14 Kalendertage Zeit, unbenutzte Artikel in unbeschädigter Originalverpackung zurückzugeben. Kontaktiere uns vorab unter ${LEGAL.publisher.email} unter Angabe deiner Bestellnummer. Die Rückerstattung erfolgt innerhalb von 14 Tagen nach Wareneingang über die ursprüngliche Stripe-Zahlungsmethode.`,
+    returnsText: `Gemäß geltendem EU-Verbraucherrecht hast du ab Lieferung 14 Kalendertage Zeit, unbenutzte Artikel in unbeschädigter Originalverpackung zurückzugeben. Kontaktiere uns vorab unter ${LEGAL.publisher.email} unter Angabe deiner Bestellnummer. Rücksendeadresse: WyZiCorp — Dorthe Logan, ${LEGAL.publisher.postalAddress}. Die Rücksendekosten trägt der Käufer bei Widerruf; bei defekten, falschen oder beschädigten Artikeln übernimmt WyZiCaps die Kosten. Wiedereinlagerungsgebühr: keine (0,00 €). Die Rückerstattung erfolgt innerhalb von 5–10 Werktagen (maximal 14 Tage) nach Wareneingang auf die ursprüngliche Stripe-Zahlungsmethode.`,
     warrantyTitle: "6. Gewährleistung & Kundenservice",
     warrantyText: `Es gelten die gesetzlichen Mängelhaftungsrechte. Sollte ein Paket beschädigt oder unvollständig ankommen, schreibe uns bitte an ${LEGAL.publisher.email} mit Fotos, damit wir Ersatz oder eine Erstattung veranlassen können.`,
   },
@@ -145,7 +145,7 @@ export default async function TermsShippingPage() {
         <p>{c.pricingText}</p>
       </section>
 
-      <section aria-labelledby="shipping-title">
+      <section id="shipping" aria-labelledby="shipping-title">
         <h2 id="shipping-title">{c.shippingTitle}</h2>
         <dl>
           <div>
@@ -160,7 +160,7 @@ export default async function TermsShippingPage() {
         <p>{c.shippingDispatchText}</p>
       </section>
 
-      <section aria-labelledby="returns-title">
+      <section id="returns" aria-labelledby="returns-title">
         <h2 id="returns-title">{c.returnsTitle}</h2>
         <p>{c.returnsText}</p>
       </section>
