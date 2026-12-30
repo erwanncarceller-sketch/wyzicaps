@@ -228,9 +228,7 @@ export function buildMerchantFeedXml({
 }): string {
   const cleanSiteUrl = siteUrl.replace(/\/+$/, "");
   const shippingCountries =
-    currency === "USD"
-      ? ["US"]
-      : ["FR", "DE", "BE", "LU", "NL", "ES", "IT", "AT", "PT", "IE", "FI"];
+    currency === "USD" ? ["US"] : locale === "de" ? ["DE"] : ["FR"];
 
   const itemXmlParts: string[] = [];
 
