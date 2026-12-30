@@ -92,19 +92,23 @@ export function buildProductJsonLd({
   product,
   siteUrl,
   currency = "USD",
+  locale,
+  selectedVariantId,
   reviews,
 }: {
   product: Product;
   siteUrl: string;
   currency?: Currency;
+  locale?: Locale;
+  selectedVariantId?: string;
   reviews?: readonly JsonLdReview[];
 }) {
   const cleanSiteUrl = siteUrl.replace(/\/+$/, "");
   const productUrl = `${cleanSiteUrl}/boutique/${product.slug}`;
-  const currencyQuery = currency === "EUR" ? "currency=eur" : "";
   const buildVariantUrl = (variantId?: string) => {
     const params = new URLSearchParams();
     if (variantId) params.set("pack", variantId);
+    if (locale && locale !== "en") params.set("lang", locale);
     if (currency === "EUR") params.set("currency", "eur");
     const qs = params.toString();
     return qs ? `${productUrl}?${qs}` : productUrl;
@@ -127,9 +131,22 @@ export function buildProductJsonLd({
   }
 
   const variants = product.variants ?? [];
+  const selectedVariant = selectedVariantId
+    ? variants.find((v) => v.id === selectedVariantId)
+    : undefined;
   const variantPrices = variants.map((v) => resolveVariantPricing(product, v, currency).priceCents);
-  const offers =
-    variants.length > 1
+  const offers = selectedVariant
+    ? {
+        "@type": "Offer",
+        sku: `${product.slug}-${selectedVariant.id}`,
+        name: selectedVariant.label,
+        price: (resolveVariantPricing(product, selectedVariant, currency).priceCents / 100).toFixed(2),
+        priceCurrency: currency,
+        availability: "https://schema.org/InStock",
+        itemCondition: "https://schema.org/NewCondition",
+        url: buildVariantUrl(selectedVariant.id),
+      }
+    : variants.length > 1
       ? {
           "@type": "AggregateOffer",
           priceCurrency: currency,
@@ -159,7 +176,7 @@ export function buildProductJsonLd({
           priceCurrency: currency,
           availability: "https://schema.org/InStock",
           itemCondition: "https://schema.org/NewCondition",
-          url: currencyQuery ? `${productUrl}?${currencyQuery}` : productUrl,
+          url: buildVariantUrl(variants[0]?.id),
         };
 
   const reviewCount = reviews?.length ?? 0;

@@ -4,7 +4,7 @@ import { useState } from "react";
 import { addItem } from "@/app/components/cart/cart-store";
 import { useTracking } from "@/app/components/catalog-provider";
 import { useCurrency, useLocale } from "@/app/components/locale-provider";
-import { UI_COPY, type Currency } from "@/content/i18n";
+import { UI_COPY, type Currency, type Locale } from "@/content/i18n";
 import { hasActiveTrackers, trackAddToCart } from "@/lib/tracking";
 
 type AddToCartButtonProps = {
@@ -15,6 +15,7 @@ type AddToCartButtonProps = {
   itemId?: string;
   priceCents?: number;
   currency?: Currency;
+  locale?: Locale;
 };
 
 export function AddToCartButton({
@@ -25,9 +26,11 @@ export function AddToCartButton({
   itemId,
   priceCents,
   currency: currencyProp,
+  locale: localeProp,
 }: AddToCartButtonProps) {
   const [addedFor, setAddedFor] = useState<string | null>(null);
-  const locale = useLocale();
+  const contextLocale = useLocale();
+  const locale = localeProp ?? contextLocale;
   const contextCurrency = useCurrency();
   const activeCurrency = currencyProp ?? contextCurrency;
   const tracking = useTracking();

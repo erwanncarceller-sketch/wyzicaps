@@ -3,12 +3,13 @@
 import { useState, type FormEvent } from "react";
 import { useLocale } from "@/app/components/locale-provider";
 import type { ProductReview } from "@/app/lib/reviews";
-import { UI_COPY } from "@/content/i18n";
+import { UI_COPY, type Locale } from "@/content/i18n";
 
 type ProductReviewsProps = {
   productSlug: string;
   productName: string;
   initialReviews: readonly ProductReview[];
+  locale?: Locale;
 };
 
 const DATE_LOCALES: Record<"en" | "fr" | "de", string> = {
@@ -29,8 +30,14 @@ function StarGlyphs({ rating, ariaLabel }: { rating: number; ariaLabel: string }
   );
 }
 
-export function ProductReviews({ productSlug, productName, initialReviews }: ProductReviewsProps) {
-  const locale = useLocale();
+export function ProductReviews({
+  productSlug,
+  productName,
+  initialReviews,
+  locale: localeProp,
+}: ProductReviewsProps) {
+  const contextLocale = useLocale();
+  const locale = localeProp ?? contextLocale;
   const copy = UI_COPY[locale].reviews;
   const count = initialReviews.length;
   const average =

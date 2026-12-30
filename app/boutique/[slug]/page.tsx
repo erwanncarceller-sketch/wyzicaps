@@ -10,7 +10,7 @@ import { getCatalog, getCatalogProducts, getShippingConfig } from "@/app/lib/cat
 import { getProductReviews, summarizeReviews } from "@/app/lib/reviews";
 import { cssSized, getCardVisual, getSceneVisual, visualCredit } from "@/app/lib/fan-art";
 import { getCurrency, getLocale } from "@/app/lib/locale-server";
-import { CATEGORIES_COPY, UI_COPY, buildProductFaqItems, parseCurrency } from "@/content/i18n";
+import { CATEGORIES_COPY, UI_COPY, buildProductFaqItems, parseCurrency, type Locale } from "@/content/i18n";
 import { getPageCopy } from "@/content/pages";
 import { figureDisplayName, localizeProduct } from "@/content/product-i18n";
 import { getUniverse, getVariantPhoto, type Product } from "@/content/products";
@@ -77,9 +77,9 @@ export default async function ProductPage({
   searchParams,
 }: {
   params: Promise<Params>;
-  searchParams?: Promise<{ pack?: string; currency?: string }>;
+  searchParams?: Promise<{ pack?: string; currency?: string; lang?: string }>;
 }) {
-  const [{ slug }, resolvedSearchParams, locale, catalog, shipping, reviews] = await Promise.all([
+  const [{ slug }, resolvedSearchParams, cookieLocale, catalog, shipping, reviews] = await Promise.all([
     params,
     searchParams ?? Promise.resolve(undefined),
     getLocale(),
@@ -89,29 +89,40 @@ export default async function ProductPage({
   ]);
   const initialPack = resolvedSearchParams?.pack;
   const queryCurrency = resolvedSearchParams?.currency;
-  const cookieCurrency = await getCurrency(locale);
-  const activeCurrency = queryCurrency ? parseCurrency(queryCurrency, locale) : cookieCurrency;
+  const rawLang = resolvedSearchParams?.lang?.toLowerCase();
+  const queryLocale: Locale | undefined =
+    rawLang === "fr" || rawLang === "de" || rawLang === "en" ? rawLang : undefined;
+  const activeLocale: Locale = queryLocale ?? cookieLocale;
+  const cookieCurrency = await getCurrency(activeLocale);
+  const activeCurrency = queryCurrency ? parseCurrency(queryCurrency, activeLocale) : cookieCurrency;
   const product = catalog.products.find((p) => p.slug === slug);
   if (!product) notFound();
   const reviewSummary = summarizeReviews(reviews);
-  const copy = UI_COPY[locale].product;
+  const copy = UI_COPY[activeLocale].product;
   const universe = getUniverse(product.universe);
-  const categoryLabel = CATEGORIES_COPY[locale][product.category].label;
+  const categoryLabel = CATEGORIES_COPY[activeLocale][product.category].label;
   const visual = getSceneVisual(product);
-  const credit = visualCredit(product, visual, locale);
+  const credit = visualCredit(product, visual, activeLocale);
   const isPrint = product.category === "tableaux";
   const related = relatedTo(product, catalog.products);
-  const localizedProduct = localizeProduct(product, locale, catalog.translations);
-  const homeLabel = getPageCopy("/", locale).label;
-  const universeLabel = getPageCopy(universe.route, locale).label;
+  const localizedProduct = localizeProduct(product, activeLocale, catalog.translations);
+  const homeLabel = getPageCopy("/", activeLocale).label;
+  const universeLabel = getPageCopy(universe.route, activeLocale).label;
   const jsonLd = serializeJsonLd([
-    buildProductJsonLd({ product: localizedProduct, siteUrl, currency: activeCurrency, reviews }),
+    buildProductJsonLd({
+      product: localizedProduct,
+      siteUrl,
+      currency: activeCurrency,
+      locale: activeLocale,
+      selectedVariantId: initialPack,
+      reviews,
+    }),
     buildBreadcrumbJsonLd([
       { name: homeLabel, url: siteUrl },
       { name: universeLabel, url: `${siteUrl}${universe.route}` },
       { name: localizedProduct.name, url: `${siteUrl}/boutique/${localizedProduct.slug}` },
     ]),
-    buildFaqJsonLd(buildProductFaqItems(locale, activeCurrency, shipping[activeCurrency])),
+    buildFaqJsonLd(buildProductFaqItems(activeLocale, activeCurrency, shipping[activeCurrency])),
   ]);
 
   const sceneStyle = {
@@ -130,8 +141,9 @@ export default async function ProductPage({
           productTranslation={catalog.translations[product.slug]}
           universe={universe}
           categoryLabel={categoryLabel}
-          figureName={figureDisplayName(product.figure, locale)}
+          figureName={figureDisplayName(product.figure, activeLocale)}
           initialPack={initialPack}
+          initialLocale={queryLocale}
           initialCurrency={queryCurrency ? activeCurrency : undefined}
           isPrint={isPrint}
           hasFigure={Boolean(visual.figure)}
@@ -144,15 +156,16 @@ export default async function ProductPage({
           productSlug={product.slug}
           productName={localizedProduct.name}
           initialReviews={reviews}
+          locale={queryLocale}
         />
-        <ProductFaq currency={activeCurrency} />
+        <ProductFaq currency={activeCurrency} locale={queryLocale} />
         {related.length > 0 ? (
           <div className="shell">
             <section className="section section--tight" aria-labelledby="related-title">
               <h2 id="related-title">{copy.relatedTitle}</h2>
               <ul className="product-grid">
                 {related.map((item) => (
-                  <li key={item.slug}><ProductCard product={item} visual={getCardVisual(item)} locale={locale} currency={activeCurrency} translations={catalog.translations} /></li>
+                  <li key={item.slug}><ProductCard product={item} visual={getCardVisual(item)} locale={activeLocale} currency={activeCurrency} translations={catalog.translations} /></li>
                 ))}
               </ul>
             </section>

@@ -2,10 +2,14 @@
 
 import { useShipping } from "@/app/components/catalog-provider";
 import { useCurrency, useLocale } from "@/app/components/locale-provider";
-import { UI_COPY, buildProductFaqItems, type Currency } from "@/content/i18n";
+import { UI_COPY, buildProductFaqItems, type Currency, type Locale } from "@/content/i18n";
 
-export function ProductFaq({ currency: currencyProp }: { currency?: Currency } = {}) {
-  const locale = useLocale();
+export function ProductFaq({
+  currency: currencyProp,
+  locale: localeProp,
+}: { currency?: Currency; locale?: Locale } = {}) {
+  const contextLocale = useLocale();
+  const locale = localeProp ?? contextLocale;
   const contextCurrency = useCurrency();
   const activeCurrency = currencyProp ?? contextCurrency;
   const shippingConfig = useShipping();

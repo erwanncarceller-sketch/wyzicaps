@@ -28,6 +28,7 @@ type ProductDetailProps = {
   categoryLabel?: string;
   figureName: string;
   initialPack?: string;
+  initialLocale?: Locale;
   initialCurrency?: Currency;
   isPrint: boolean;
   hasFigure: boolean;
@@ -68,13 +69,15 @@ export function ProductDetail({
   isPrint,
   hasFigure,
   initialPack,
+  initialLocale,
   initialCurrency,
   printImage,
   sceneStyle,
   credit,
   reviewSummary
 }: ProductDetailProps) {
-  const locale = useLocale();
+  const contextLocale = useLocale();
+  const locale = initialLocale ?? contextLocale;
   const contextCurrency = useCurrency();
   const currency = initialCurrency ?? contextCurrency;
   const shippingConfig = useShipping();
@@ -208,6 +211,7 @@ export function ProductDetail({
                 itemId={trackingItemId}
                 priceCents={activePricing.priceCents}
                 currency={currency}
+                locale={locale}
               />
             </div>
             <div className={isPrint ? "product-page__visual product-page__visual--print" : "product-page__visual"}>
