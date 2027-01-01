@@ -58,6 +58,7 @@ export function AddToCartButton({
               },
               value,
               currency: activeCurrency,
+              config: tracking,
             });
           }
         }}

@@ -94,6 +94,7 @@ export function CartView({
         })),
         value: (subtotal + shipping) / 100,
         currency,
+        config: tracking,
       });
     }
     try {

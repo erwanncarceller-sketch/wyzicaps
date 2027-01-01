@@ -7,6 +7,7 @@ import { useTracking } from "@/app/components/catalog-provider";
 import { useLocale } from "@/app/components/locale-provider";
 import { UI_COPY } from "@/content/i18n";
 import {
+  CONSENT_CHANGE_EVENT,
   OPEN_CONSENT_EVENT,
   ensureGoogleConsentMode,
   ensureMetaPixel,
@@ -16,8 +17,6 @@ import {
   writeStoredConsent,
   type ConsentChoice,
 } from "@/lib/tracking";
-
-const CONSENT_CHANGE_EVENT = "wyzicaps:consent-changed";
 
 function subscribeConsent(callback: () => void) {
   window.addEventListener(CONSENT_CHANGE_EVENT, callback);

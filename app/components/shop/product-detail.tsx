@@ -1,7 +1,7 @@
 "use client";
 
 import type { CSSProperties } from "react";
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { AddToCartButton } from "@/app/components/cart/add-to-cart-button";
 import { useCatalog, useShipping, useTracking } from "@/app/components/catalog-provider";
@@ -11,7 +11,7 @@ import { ProductZoom } from "@/app/components/shop/product-zoom";
 import { CATEGORIES_COPY, UI_COPY, UNIVERSES_COPY, formatLocalizedPrice, type Currency, type Locale } from "@/content/i18n";
 import { figureDisplayName, localizeBadge, localizeProduct } from "@/content/product-i18n";
 import type { ProductCopy } from "@/content/product-translations";
-import { hasActiveTrackers, trackViewItem } from "@/lib/tracking";
+import { CONSENT_CHANGE_EVENT, hasActiveTrackers, readStoredConsent, trackViewItem } from "@/lib/tracking";
 import {
   getFeedItemId,
   getVariant,
@@ -62,6 +62,11 @@ function specsOf(product: Product, universe: UniverseInfo, figureName: string, l
 
 const emptySubscribe = () => () => {};
 
+function subscribeConsent(callback: () => void) {
+  window.addEventListener(CONSENT_CHANGE_EVENT, callback);
+  return () => window.removeEventListener(CONSENT_CHANGE_EVENT, callback);
+}
+
 export function ProductDetail({
   product: rawProduct,
   productTranslation,
@@ -105,9 +110,18 @@ export function ProductDetail({
   const activeMedia = getVariantMedia(product, activeVariant);
   const hasVariants = (product.variants?.length ?? 0) > 1;
   const trackingItemId = getFeedItemId(product, activeVariant?.id);
+  const consent = useSyncExternalStore(subscribeConsent, readStoredConsent, () => null);
+  const lastGaViewKeyRef = useRef<string | null>(null);
+  const lastMetaViewKeyRef = useRef<string | null>(null);
 
   useEffect(() => {
     if (!hasActiveTrackers(tracking)) return;
+    const viewKey = `${trackingItemId}:${currency}`;
+    const shouldTrackGa = lastGaViewKeyRef.current !== viewKey;
+    const shouldTrackMeta = consent === "granted" && lastMetaViewKeyRef.current !== viewKey;
+    if (!shouldTrackGa && !shouldTrackMeta) return;
+    if (shouldTrackGa) lastGaViewKeyRef.current = viewKey;
+    if (shouldTrackMeta) lastMetaViewKeyRef.current = viewKey;
     trackViewItem({
       item: {
         id: trackingItemId,
@@ -118,8 +132,10 @@ export function ProductDetail({
       },
       value: activePricing.priceCents / 100,
       currency,
+      config: tracking,
+      skipGtag: !shouldTrackGa,
     });
-  }, [tracking, trackingItemId, product.name, activeVariant?.label, activePricing.priceCents, currency]);
+  }, [tracking, trackingItemId, product.name, activeVariant?.label, activePricing.priceCents, currency, consent]);
 
   return (
     <>

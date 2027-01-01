@@ -22,6 +22,7 @@ export const DEFAULT_GOOGLE_ADS_PURCHASE_LABEL = "Db5cCNbP7ssdEKyfkLVF";
 export const DEFAULT_GA4_ID = "G-T4KTGYBJWM";
 export const DEFAULT_META_PIXEL_ID = "2288038491755101";
 export const CONSENT_COOKIE = "wyzicaps_consent";
+export const CONSENT_CHANGE_EVENT = "wyzicaps:consent-changed";
 export const OPEN_CONSENT_EVENT = "wyzicaps:open-cookie-settings";
 export const TRACKED_ORDERS_KEY = "wyzicaps:tracked_orders:v1";
 export const GTAG_SCRIPT_BASE = "https://www.googletagmanager.com/gtag/js";
@@ -327,26 +328,45 @@ function toGaItems(items: readonly TrackingItem[]) {
   }));
 }
 
+function toMetaContents(items: readonly TrackingItem[]) {
+  return items.map((item) => ({
+    id: item.id,
+    quantity: item.quantity,
+    item_price: Number(item.price.toFixed(2)),
+  }));
+}
+
+function ensureMetaReady(config?: TrackingConfig): boolean {
+  if (typeof window === "undefined" || readStoredConsent() !== "granted") return false;
+  ensureMetaPixel(config ?? { metaPixelId: DEFAULT_META_PIXEL_ID }, "granted");
+  return typeof window.fbq === "function";
+}
+
 export function trackViewItem({
   item,
   value,
   currency,
+  config,
+  skipGtag = false,
 }: {
   item: TrackingItem;
   value: number;
   currency: "USD" | "EUR";
+  config?: TrackingConfig;
+  skipGtag?: boolean;
 }): void {
   if (typeof window === "undefined") return;
-  if (window.gtag) {
+  if (!skipGtag && window.gtag) {
     window.gtag("event", "view_item", {
       currency,
       value: Number(value.toFixed(2)),
       items: toGaItems([item]),
     });
   }
-  if (typeof window.fbq === "function" && readStoredConsent() === "granted") {
+  if (ensureMetaReady(config) && typeof window.fbq === "function") {
     window.fbq("track", "ViewContent", {
       content_ids: [item.id],
+      contents: toMetaContents([item]),
       content_name: item.name,
       content_type: "product",
       value: Number(value.toFixed(2)),
@@ -359,10 +379,12 @@ export function trackAddToCart({
   item,
   value,
   currency,
+  config,
 }: {
   item: TrackingItem;
   value: number;
   currency: "USD" | "EUR";
+  config?: TrackingConfig;
 }): void {
   if (typeof window === "undefined") return;
   if (window.gtag) {
@@ -372,9 +394,10 @@ export function trackAddToCart({
       items: toGaItems([item]),
     });
   }
-  if (typeof window.fbq === "function" && readStoredConsent() === "granted") {
+  if (ensureMetaReady(config) && typeof window.fbq === "function") {
     window.fbq("track", "AddToCart", {
       content_ids: [item.id],
+      contents: toMetaContents([item]),
       content_name: item.name,
       content_type: "product",
       value: Number(value.toFixed(2)),
@@ -387,10 +410,12 @@ export function trackBeginCheckout({
   items,
   value,
   currency,
+  config,
 }: {
   items: readonly TrackingItem[];
   value: number;
   currency: "USD" | "EUR";
+  config?: TrackingConfig;
 }): void {
   if (typeof window === "undefined") return;
   if (window.gtag) {
@@ -400,9 +425,10 @@ export function trackBeginCheckout({
       items: toGaItems(items),
     });
   }
-  if (typeof window.fbq === "function" && readStoredConsent() === "granted") {
+  if (ensureMetaReady(config) && typeof window.fbq === "function") {
     window.fbq("track", "InitiateCheckout", {
       content_ids: items.map((i) => i.id),
+      contents: toMetaContents(items),
       content_type: "product",
       num_items: items.reduce((sum, i) => sum + i.quantity, 0),
       value: Number(value.toFixed(2)),
@@ -454,12 +480,13 @@ export function trackPurchaseOnce({
     }
   }
 
-  if (typeof window.fbq === "function" && readStoredConsent() === "granted") {
+  if (ensureMetaReady(config) && typeof window.fbq === "function") {
     window.fbq(
       "track",
       "Purchase",
       {
         content_ids: items.map((i) => i.id),
+        contents: toMetaContents(items),
         content_type: "product",
         num_items: items.reduce((sum, i) => sum + i.quantity, 0),
         value: cleanValue,
