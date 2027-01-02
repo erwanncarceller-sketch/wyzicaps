@@ -3196,6 +3196,3126 @@ export const PRODUCTS: readonly Product[] = [
     ],
     art: { kind: "set", colors: ["#1B1726","#F2EFF5","#D946EF"], mods: "#4C1D95", accent: true }
   },
+  {
+    slug: "faucheur-du-neant",
+    name: "Set Kha'Zix · Faucheur du Néant",
+    universe: "lol",
+    category: "sets",
+    figure: "Khazix",
+    tagline: "Faucheur du Néant — set de 12 touches illustrées inspiré de Kha'Zix.",
+    description: [
+      "Le Set Kha'Zix · Faucheur du Néant habille votre clavier de touches PBT illustrées aux couleurs de Kha'Zix.",
+      "Pack de 12 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/faucheur-du-neant.webp",
+    photos: [
+      { src: "/products/faucheur-du-neant.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/faucheur-du-neant-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/faucheur-du-neant.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/faucheur-du-neant-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#1B1726","#F2EFF5","#D946EF"], mods: "#4C1D95", accent: true }
+  },
+  {
+    slug: "fierte-de-nazumah",
+    name: "Set K'Santé · Fierté de Nazumah",
+    universe: "lol",
+    category: "sets",
+    figure: "KSante",
+    tagline: "Fierté de Nazumah — set de 12 touches illustrées inspiré de K'Santé.",
+    description: [
+      "Le Set K'Santé · Fierté de Nazumah habille votre clavier de touches PBT illustrées aux couleurs de K'Santé.",
+      "Pack de 12 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/fierte-de-nazumah.webp",
+    photos: [
+      { src: "/products/fierte-de-nazumah.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/fierte-de-nazumah-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/fierte-de-nazumah.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/fierte-de-nazumah-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#1B2026","#EEF1F4","#60A5FA"], mods: "#334155", accent: true }
+  },
+  {
+    slug: "manipulatrice",
+    name: "Set LeBlanc · Manipulatrice",
+    universe: "lol",
+    category: "sets",
+    figure: "Leblanc",
+    tagline: "Manipulatrice — set de 12 touches illustrées inspiré de LeBlanc.",
+    description: [
+      "Le Set LeBlanc · Manipulatrice habille votre clavier de touches PBT illustrées aux couleurs de LeBlanc.",
+      "Pack de 12 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/manipulatrice.webp",
+    photos: [
+      { src: "/products/manipulatrice.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/manipulatrice-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/manipulatrice.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/manipulatrice-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#1B1726","#F2EFF5","#D946EF"], mods: "#4C1D95", accent: true }
+  },
+  {
+    slug: "aube-radieuse",
+    name: "Set Leona · Aube radieuse",
+    universe: "lol",
+    category: "sets",
+    figure: "Leona",
+    tagline: "Aube radieuse — set de 12 touches illustrées inspiré de Leona.",
+    description: [
+      "Le Set Leona · Aube radieuse habille votre clavier de touches PBT illustrées aux couleurs de Leona.",
+      "Pack de 12 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/aube-radieuse.webp",
+    photos: [
+      { src: "/products/aube-radieuse.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/aube-radieuse-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/aube-radieuse.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/aube-radieuse-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#1B2026","#EEF1F4","#60A5FA"], mods: "#334155", accent: true }
+  },
+  {
+    slug: "fleur-timide",
+    name: "Set Lillia · Fleur timide",
+    universe: "lol",
+    category: "sets",
+    figure: "Lillia",
+    tagline: "Fleur timide — set de 12 touches illustrées inspiré de Lillia.",
+    description: [
+      "Le Set Lillia · Fleur timide habille votre clavier de touches PBT illustrées aux couleurs de Lillia.",
+      "Pack de 12 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/fleur-timide.webp",
+    photos: [
+      { src: "/products/fleur-timide.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/fleur-timide-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/fleur-timide.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/fleur-timide-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#241A1A","#F4EFEA","#E56B3F"], mods: "#7C2D12", accent: true }
+  },
+  {
+    slug: "sorciere-de-glace",
+    name: "Set Lissandra · Sorcière de glace",
+    universe: "lol",
+    category: "sets",
+    figure: "Lissandra",
+    tagline: "Sorcière de glace — set de 12 touches illustrées inspiré de Lissandra.",
+    description: [
+      "Le Set Lissandra · Sorcière de glace habille votre clavier de touches PBT illustrées aux couleurs de Lissandra.",
+      "Pack de 12 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/sorciere-de-glace.webp",
+    photos: [
+      { src: "/products/sorciere-de-glace.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/sorciere-de-glace-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/sorciere-de-glace.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/sorciere-de-glace-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#161C2E","#EEF2F9","#38BDF8"], mods: "#4338CA", accent: true }
+  },
+  {
+    slug: "purificateur",
+    name: "Set Lucian · Purificateur",
+    universe: "lol",
+    category: "sets",
+    figure: "Lucian",
+    tagline: "Purificateur — set de 12 touches illustrées inspiré de Lucian.",
+    description: [
+      "Le Set Lucian · Purificateur habille votre clavier de touches PBT illustrées aux couleurs de Lucian.",
+      "Pack de 12 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/purificateur.webp",
+    photos: [
+      { src: "/products/purificateur.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/purificateur-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/purificateur.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/purificateur-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#211E28","#F4F0E8","#F59E0B"], mods: "#92400E", accent: true }
+  },
+  {
+    slug: "sorciere-feerique",
+    name: "Set Lulu · Sorcière féérique",
+    universe: "lol",
+    category: "sets",
+    figure: "Lulu",
+    tagline: "Sorcière féérique — set de 12 touches illustrées inspiré de Lulu.",
+    description: [
+      "Le Set Lulu · Sorcière féérique habille votre clavier de touches PBT illustrées aux couleurs de Lulu.",
+      "Pack de 12 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/sorciere-feerique.webp",
+    photos: [
+      { src: "/products/sorciere-feerique.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/sorciere-feerique-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/sorciere-feerique.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/sorciere-feerique-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#162426","#EFF5F4","#2DD4BF"], mods: "#0F766E", accent: true }
+  },
+  {
+    slug: "eclat-du-monolithe",
+    name: "Set Malphite · Éclat du monolithe",
+    universe: "lol",
+    category: "sets",
+    figure: "Malphite",
+    tagline: "Éclat du monolithe — set de 12 touches illustrées inspiré de Malphite.",
+    description: [
+      "Le Set Malphite · Éclat du monolithe habille votre clavier de touches PBT illustrées aux couleurs de Malphite.",
+      "Pack de 12 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/eclat-du-monolithe.webp",
+    photos: [
+      { src: "/products/eclat-du-monolithe.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/eclat-du-monolithe-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/eclat-du-monolithe.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/eclat-du-monolithe-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#1B2026","#EEF1F4","#60A5FA"], mods: "#334155", accent: true }
+  },
+  {
+    slug: "prophete-du-neant",
+    name: "Set Malzahar · Prophète du Néant",
+    universe: "lol",
+    category: "sets",
+    figure: "Malzahar",
+    tagline: "Prophète du Néant — set de 12 touches illustrées inspiré de Malzahar.",
+    description: [
+      "Le Set Malzahar · Prophète du Néant habille votre clavier de touches PBT illustrées aux couleurs de Malzahar.",
+      "Pack de 12 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/prophete-du-neant.webp",
+    photos: [
+      { src: "/products/prophete-du-neant.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/prophete-du-neant-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/prophete-du-neant.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/prophete-du-neant-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#161C2E","#EEF2F9","#38BDF8"], mods: "#4338CA", accent: true }
+  },
+  {
+    slug: "reflet-de-l-ame",
+    name: "Set Mel · Reflet de l'âme",
+    universe: "lol",
+    category: "sets",
+    figure: "Mel",
+    tagline: "Reflet de l'âme — set de 12 touches illustrées inspiré de Mel.",
+    description: [
+      "Le Set Mel · Reflet de l'âme habille votre clavier de touches PBT illustrées aux couleurs de Mel.",
+      "Pack de 12 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/reflet-de-l-ame.webp",
+    photos: [
+      { src: "/products/reflet-de-l-ame.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/reflet-de-l-ame-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/reflet-de-l-ame.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/reflet-de-l-ame-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#161C2E","#EEF2F9","#38BDF8"], mods: "#4338CA", accent: true }
+  },
+  {
+    slug: "douce-flamme",
+    name: "Set Milio · Douce flamme",
+    universe: "lol",
+    category: "sets",
+    figure: "Milio",
+    tagline: "Douce flamme — set de 12 touches illustrées inspiré de Milio.",
+    description: [
+      "Le Set Milio · Douce flamme habille votre clavier de touches PBT illustrées aux couleurs de Milio.",
+      "Pack de 12 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/douce-flamme.webp",
+    photos: [
+      { src: "/products/douce-flamme.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/douce-flamme-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/douce-flamme.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/douce-flamme-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#162426","#EFF5F4","#2DD4BF"], mods: "#0F766E", accent: true }
+  },
+  {
+    slug: "chasseuse-de-primes",
+    name: "Set Miss Fortune · Chasseuse de primes",
+    universe: "lol",
+    category: "sets",
+    figure: "MissFortune",
+    tagline: "Chasseuse de primes — set de 12 touches illustrées inspiré de Miss Fortune.",
+    description: [
+      "Le Set Miss Fortune · Chasseuse de primes habille votre clavier de touches PBT illustrées aux couleurs de Miss Fortune.",
+      "Pack de 12 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/chasseuse-de-primes.webp",
+    photos: [
+      { src: "/products/chasseuse-de-primes.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/chasseuse-de-primes-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/chasseuse-de-primes.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/chasseuse-de-primes-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#211E28","#F4F0E8","#F59E0B"], mods: "#92400E", accent: true }
+  },
+  {
+    slug: "revenant-de-fer",
+    name: "Set Mordekaiser · Revenant de fer",
+    universe: "lol",
+    category: "sets",
+    figure: "Mordekaiser",
+    tagline: "Revenant de fer — set de 12 touches illustrées inspiré de Mordekaiser.",
+    description: [
+      "Le Set Mordekaiser · Revenant de fer habille votre clavier de touches PBT illustrées aux couleurs de Mordekaiser.",
+      "Pack de 12 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/revenant-de-fer.webp",
+    photos: [
+      { src: "/products/revenant-de-fer.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/revenant-de-fer-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/revenant-de-fer.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/revenant-de-fer-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#241A1A","#F4EFEA","#E56B3F"], mods: "#7C2D12", accent: true }
+  },
+  {
+    slug: "dechue",
+    name: "Set Morgana · Déchue",
+    universe: "lol",
+    category: "sets",
+    figure: "Morgana",
+    tagline: "Déchue — set de 12 touches illustrées inspiré de Morgana.",
+    description: [
+      "Le Set Morgana · Déchue habille votre clavier de touches PBT illustrées aux couleurs de Morgana.",
+      "Pack de 12 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/dechue.webp",
+    photos: [
+      { src: "/products/dechue.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/dechue-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/dechue.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/dechue-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#162426","#EFF5F4","#2DD4BF"], mods: "#0F766E", accent: true }
+  },
+  {
+    slug: "aquamancienne",
+    name: "Set Nami · Aquamancienne",
+    universe: "lol",
+    category: "sets",
+    figure: "Nami",
+    tagline: "Aquamancienne — set de 12 touches illustrées inspiré de Nami.",
+    description: [
+      "Le Set Nami · Aquamancienne habille votre clavier de touches PBT illustrées aux couleurs de Nami.",
+      "Pack de 12 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/aquamancienne.webp",
+    photos: [
+      { src: "/products/aquamancienne.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/aquamancienne-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/aquamancienne.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/aquamancienne-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#162426","#EFF5F4","#2DD4BF"], mods: "#0F766E", accent: true }
+  },
+  {
+    slug: "gardien-des-sables",
+    name: "Set Nasus · Gardien des sables",
+    universe: "lol",
+    category: "sets",
+    figure: "Nasus",
+    tagline: "Gardien des sables — set de 12 touches illustrées inspiré de Nasus.",
+    description: [
+      "Le Set Nasus · Gardien des sables habille votre clavier de touches PBT illustrées aux couleurs de Nasus.",
+      "Pack de 12 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/gardien-des-sables.webp",
+    photos: [
+      { src: "/products/gardien-des-sables.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/gardien-des-sables-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/gardien-des-sables.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/gardien-des-sables-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#241A1A","#F4EFEA","#E56B3F"], mods: "#7C2D12", accent: true }
+  },
+  {
+    slug: "titan-des-profondeurs",
+    name: "Set Nautilus · Titan des profondeurs",
+    universe: "lol",
+    category: "sets",
+    figure: "Nautilus",
+    tagline: "Titan des profondeurs — set de 12 touches illustrées inspiré de Nautilus.",
+    description: [
+      "Le Set Nautilus · Titan des profondeurs habille votre clavier de touches PBT illustrées aux couleurs de Nautilus.",
+      "Pack de 12 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/titan-des-profondeurs.webp",
+    photos: [
+      { src: "/products/titan-des-profondeurs.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/titan-des-profondeurs-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/titan-des-profondeurs.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/titan-des-profondeurs-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#1B2026","#EEF1F4","#60A5FA"], mods: "#334155", accent: true }
+  },
+  {
+    slug: "chasseresse-bestiale",
+    name: "Set Nidalee · Chasseresse bestiale",
+    universe: "lol",
+    category: "sets",
+    figure: "Nidalee",
+    tagline: "Chasseresse bestiale — set de 12 touches illustrées inspiré de Nidalee.",
+    description: [
+      "Le Set Nidalee · Chasseresse bestiale habille votre clavier de touches PBT illustrées aux couleurs de Nidalee.",
+      "Pack de 12 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/chasseresse-bestiale.webp",
+    photos: [
+      { src: "/products/chasseresse-bestiale.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/chasseresse-bestiale-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/chasseresse-bestiale.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/chasseresse-bestiale-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#1B1726","#F2EFF5","#D946EF"], mods: "#4C1D95", accent: true }
+  },
+  {
+    slug: "joie-incarnee",
+    name: "Set Nilah · Joie incarnée",
+    universe: "lol",
+    category: "sets",
+    figure: "Nilah",
+    tagline: "Joie incarnée — set de 12 touches illustrées inspiré de Nilah.",
+    description: [
+      "Le Set Nilah · Joie incarnée habille votre clavier de touches PBT illustrées aux couleurs de Nilah.",
+      "Pack de 12 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/joie-incarnee.webp",
+    photos: [
+      { src: "/products/joie-incarnee.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/joie-incarnee-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/joie-incarnee.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/joie-incarnee-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#241A1A","#F4EFEA","#E56B3F"], mods: "#7C2D12", accent: true }
+  },
+  {
+    slug: "eternel-cauchemar",
+    name: "Set Nocturne · Éternel cauchemar",
+    universe: "lol",
+    category: "sets",
+    figure: "Nocturne",
+    tagline: "Éternel cauchemar — set de 12 touches illustrées inspiré de Nocturne.",
+    description: [
+      "Le Set Nocturne · Éternel cauchemar habille votre clavier de touches PBT illustrées aux couleurs de Nocturne.",
+      "Pack de 12 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/eternel-cauchemar.webp",
+    photos: [
+      { src: "/products/eternel-cauchemar.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/eternel-cauchemar-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/eternel-cauchemar.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/eternel-cauchemar-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#241A1A","#F4EFEA","#E56B3F"], mods: "#7C2D12", accent: true }
+  },
+  {
+    slug: "le-garcon-et-son-yeti",
+    name: "Set Nunu et Willump · Le Garçon et son yéti",
+    universe: "lol",
+    category: "sets",
+    figure: "Nunu",
+    tagline: "Le Garçon et son yéti — set de 12 touches illustrées inspiré de Nunu et Willump.",
+    description: [
+      "Le Set Nunu et Willump · Le Garçon et son yéti habille votre clavier de touches PBT illustrées aux couleurs de Nunu et Willump.",
+      "Pack de 12 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/le-garcon-et-son-yeti.webp",
+    photos: [
+      { src: "/products/le-garcon-et-son-yeti.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/le-garcon-et-son-yeti-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/le-garcon-et-son-yeti.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/le-garcon-et-son-yeti-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#1B2026","#EEF1F4","#60A5FA"], mods: "#334155", accent: true }
+  },
+  {
+    slug: "berzerker",
+    name: "Set Olaf · Berzerker",
+    universe: "lol",
+    category: "sets",
+    figure: "Olaf",
+    tagline: "Berzerker — set de 12 touches illustrées inspiré de Olaf.",
+    description: [
+      "Le Set Olaf · Berzerker habille votre clavier de touches PBT illustrées aux couleurs de Olaf.",
+      "Pack de 12 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/berzerker.webp",
+    photos: [
+      { src: "/products/berzerker.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/berzerker-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/berzerker.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/berzerker-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#241A1A","#F4EFEA","#E56B3F"], mods: "#7C2D12", accent: true }
+  },
+  {
+    slug: "demoiselle-mecanique",
+    name: "Set Orianna · Demoiselle mécanique",
+    universe: "lol",
+    category: "sets",
+    figure: "Orianna",
+    tagline: "Demoiselle mécanique — set de 12 touches illustrées inspiré de Orianna.",
+    description: [
+      "Le Set Orianna · Demoiselle mécanique habille votre clavier de touches PBT illustrées aux couleurs de Orianna.",
+      "Pack de 12 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/demoiselle-mecanique.webp",
+    photos: [
+      { src: "/products/demoiselle-mecanique.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/demoiselle-mecanique-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/demoiselle-mecanique.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/demoiselle-mecanique-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#161C2E","#EEF2F9","#38BDF8"], mods: "#4338CA", accent: true }
+  },
+  {
+    slug: "lance-eternelle",
+    name: "Set Pantheon · Lance éternelle",
+    universe: "lol",
+    category: "sets",
+    figure: "Pantheon",
+    tagline: "Lance éternelle — set de 12 touches illustrées inspiré de Pantheon.",
+    description: [
+      "Le Set Pantheon · Lance éternelle habille votre clavier de touches PBT illustrées aux couleurs de Pantheon.",
+      "Pack de 12 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/lance-eternelle.webp",
+    photos: [
+      { src: "/products/lance-eternelle.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/lance-eternelle-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/lance-eternelle.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/lance-eternelle-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#241A1A","#F4EFEA","#E56B3F"], mods: "#7C2D12", accent: true }
+  },
+  {
+    slug: "eventreur-des-abysses",
+    name: "Set Pyke · Éventreur des abysses",
+    universe: "lol",
+    category: "sets",
+    figure: "Pyke",
+    tagline: "Éventreur des abysses — set de 12 touches illustrées inspiré de Pyke.",
+    description: [
+      "Le Set Pyke · Éventreur des abysses habille votre clavier de touches PBT illustrées aux couleurs de Pyke.",
+      "Pack de 12 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/eventreur-des-abysses.webp",
+    photos: [
+      { src: "/products/eventreur-des-abysses.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/eventreur-des-abysses-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/eventreur-des-abysses.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/eventreur-des-abysses-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#162426","#EFF5F4","#2DD4BF"], mods: "#0F766E", accent: true }
+  },
+  {
+    slug: "cameleon-curieux",
+    name: "Set Neeko · Caméléon curieux",
+    universe: "lol",
+    category: "sets",
+    figure: "Neeko",
+    tagline: "Caméléon curieux — set de 12 touches illustrées inspiré de Neeko.",
+    description: [
+      "Le Set Neeko · Caméléon curieux habille votre clavier de touches PBT illustrées aux couleurs de Neeko.",
+      "Pack de 12 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/cameleon-curieux.webp",
+    photos: [
+      { src: "/products/cameleon-curieux.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/cameleon-curieux-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/cameleon-curieux.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/cameleon-curieux-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#161C2E","#EEF2F9","#38BDF8"], mods: "#4338CA", accent: true }
+  },
+  {
+    slug: "imperatrice-des-elements",
+    name: "Set Qiyana · Impératrice des éléments",
+    universe: "lol",
+    category: "sets",
+    figure: "Qiyana",
+    tagline: "Impératrice des éléments — set de 12 touches illustrées inspiré de Qiyana.",
+    description: [
+      "Le Set Qiyana · Impératrice des éléments habille votre clavier de touches PBT illustrées aux couleurs de Qiyana.",
+      "Pack de 12 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/imperatrice-des-elements.webp",
+    photos: [
+      { src: "/products/imperatrice-des-elements.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/imperatrice-des-elements-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/imperatrice-des-elements.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/imperatrice-des-elements-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#1B1726","#F2EFF5","#D946EF"], mods: "#4C1D95", accent: true }
+  },
+  {
+    slug: "charmeur",
+    name: "Set Rakan · Charmeur",
+    universe: "lol",
+    category: "sets",
+    figure: "Rakan",
+    tagline: "Charmeur — set de 12 touches illustrées inspiré de Rakan.",
+    description: [
+      "Le Set Rakan · Charmeur habille votre clavier de touches PBT illustrées aux couleurs de Rakan.",
+      "Pack de 12 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/charmeur.webp",
+    photos: [
+      { src: "/products/charmeur.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/charmeur-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/charmeur.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/charmeur-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#162426","#EFF5F4","#2DD4BF"], mods: "#0F766E", accent: true }
+  },
+  {
+    slug: "tatou-blinde",
+    name: "Set Rammus · Tatou blindé",
+    universe: "lol",
+    category: "sets",
+    figure: "Rammus",
+    tagline: "Tatou blindé — set de 12 touches illustrées inspiré de Rammus.",
+    description: [
+      "Le Set Rammus · Tatou blindé habille votre clavier de touches PBT illustrées aux couleurs de Rammus.",
+      "Pack de 12 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/tatou-blinde.webp",
+    photos: [
+      { src: "/products/tatou-blinde.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/tatou-blinde-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/tatou-blinde.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/tatou-blinde-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#1B2026","#EEF1F4","#60A5FA"], mods: "#334155", accent: true }
+  },
+  {
+    slug: "cavaliere-de-fer",
+    name: "Set Rell · Cavalière de fer",
+    universe: "lol",
+    category: "sets",
+    figure: "Rell",
+    tagline: "Cavalière de fer — set de 12 touches illustrées inspiré de Rell.",
+    description: [
+      "Le Set Rell · Cavalière de fer habille votre clavier de touches PBT illustrées aux couleurs de Rell.",
+      "Pack de 12 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/cavaliere-de-fer.webp",
+    photos: [
+      { src: "/products/cavaliere-de-fer.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/cavaliere-de-fer-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/cavaliere-de-fer.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/cavaliere-de-fer-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#1B2026","#EEF1F4","#60A5FA"], mods: "#334155", accent: true }
+  },
+  {
+    slug: "devoreur-des-sables",
+    name: "Set Renekton · Dévoreur des sables",
+    universe: "lol",
+    category: "sets",
+    figure: "Renekton",
+    tagline: "Dévoreur des sables — set de 12 touches illustrées inspiré de Renekton.",
+    description: [
+      "Le Set Renekton · Dévoreur des sables habille votre clavier de touches PBT illustrées aux couleurs de Renekton.",
+      "Pack de 12 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/devoreur-des-sables.webp",
+    photos: [
+      { src: "/products/devoreur-des-sables.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/devoreur-des-sables-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/devoreur-des-sables.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/devoreur-des-sables-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#241A1A","#F4EFEA","#E56B3F"], mods: "#7C2D12", accent: true }
+  },
+  {
+    slug: "fier-traqueur",
+    name: "Set Rengar · Fier traqueur",
+    universe: "lol",
+    category: "sets",
+    figure: "Rengar",
+    tagline: "Fier traqueur — set de 12 touches illustrées inspiré de Rengar.",
+    description: [
+      "Le Set Rengar · Fier traqueur habille votre clavier de touches PBT illustrées aux couleurs de Rengar.",
+      "Pack de 12 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/fier-traqueur.webp",
+    photos: [
+      { src: "/products/fier-traqueur.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/fier-traqueur-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/fier-traqueur.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/fier-traqueur-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#1B1726","#F2EFF5","#D946EF"], mods: "#4C1D95", accent: true }
+  },
+  {
+    slug: "exilee-brisee",
+    name: "Set Riven · Exilée brisée",
+    universe: "lol",
+    category: "sets",
+    figure: "Riven",
+    tagline: "Exilée brisée — set de 12 touches illustrées inspiré de Riven.",
+    description: [
+      "Le Set Riven · Exilée brisée habille votre clavier de touches PBT illustrées aux couleurs de Riven.",
+      "Pack de 12 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/exilee-brisee.webp",
+    photos: [
+      { src: "/products/exilee-brisee.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/exilee-brisee-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/exilee-brisee.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/exilee-brisee-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#241A1A","#F4EFEA","#E56B3F"], mods: "#7C2D12", accent: true }
+  },
+  {
+    slug: "menace-mecanisee",
+    name: "Set Rumble · Menace mécanisée",
+    universe: "lol",
+    category: "sets",
+    figure: "Rumble",
+    tagline: "Menace mécanisée — set de 12 touches illustrées inspiré de Rumble.",
+    description: [
+      "Le Set Rumble · Menace mécanisée habille votre clavier de touches PBT illustrées aux couleurs de Rumble.",
+      "Pack de 12 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/menace-mecanisee.webp",
+    photos: [
+      { src: "/products/menace-mecanisee.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/menace-mecanisee-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/menace-mecanisee.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/menace-mecanisee-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#241A1A","#F4EFEA","#E56B3F"], mods: "#7C2D12", accent: true }
+  },
+  {
+    slug: "mage-runique",
+    name: "Set Ryze · Mage runique",
+    universe: "lol",
+    category: "sets",
+    figure: "Ryze",
+    tagline: "Mage runique — set de 12 touches illustrées inspiré de Ryze.",
+    description: [
+      "Le Set Ryze · Mage runique habille votre clavier de touches PBT illustrées aux couleurs de Ryze.",
+      "Pack de 12 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/mage-runique.webp",
+    photos: [
+      { src: "/products/mage-runique.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/mage-runique-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/mage-runique.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/mage-runique-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#161C2E","#EEF2F9","#38BDF8"], mods: "#4338CA", accent: true }
+  },
+  {
+    slug: "rose-du-desert",
+    name: "Set Samira · Rose du désert",
+    universe: "lol",
+    category: "sets",
+    figure: "Samira",
+    tagline: "Rose du désert — set de 12 touches illustrées inspiré de Samira.",
+    description: [
+      "Le Set Samira · Rose du désert habille votre clavier de touches PBT illustrées aux couleurs de Samira.",
+      "Pack de 12 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/rose-du-desert.webp",
+    photos: [
+      { src: "/products/rose-du-desert.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/rose-du-desert-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/rose-du-desert.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/rose-du-desert-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#211E28","#F4F0E8","#F59E0B"], mods: "#92400E", accent: true }
+  },
+  {
+    slug: "fureur-du-nord",
+    name: "Set Sejuani · Fureur du nord",
+    universe: "lol",
+    category: "sets",
+    figure: "Sejuani",
+    tagline: "Fureur du nord — set de 12 touches illustrées inspiré de Sejuani.",
+    description: [
+      "Le Set Sejuani · Fureur du nord habille votre clavier de touches PBT illustrées aux couleurs de Sejuani.",
+      "Pack de 12 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/fureur-du-nord.webp",
+    photos: [
+      { src: "/products/fureur-du-nord.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/fureur-du-nord-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/fureur-du-nord.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/fureur-du-nord-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#1B2026","#EEF1F4","#60A5FA"], mods: "#334155", accent: true }
+  },
+  {
+    slug: "redemptrice",
+    name: "Set Senna · Rédemptrice",
+    universe: "lol",
+    category: "sets",
+    figure: "Senna",
+    tagline: "Rédemptrice — set de 12 touches illustrées inspiré de Senna.",
+    description: [
+      "Le Set Senna · Rédemptrice habille votre clavier de touches PBT illustrées aux couleurs de Senna.",
+      "Pack de 12 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/redemptrice.webp",
+    photos: [
+      { src: "/products/redemptrice.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/redemptrice-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/redemptrice.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/redemptrice-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#162426","#EFF5F4","#2DD4BF"], mods: "#0F766E", accent: true }
+  },
+  {
+    slug: "chanteuse-reveuse",
+    name: "Set Séraphine · Chanteuse rêveuse",
+    universe: "lol",
+    category: "sets",
+    figure: "Seraphine",
+    tagline: "Chanteuse rêveuse — set de 12 touches illustrées inspiré de Séraphine.",
+    description: [
+      "Le Set Séraphine · Chanteuse rêveuse habille votre clavier de touches PBT illustrées aux couleurs de Séraphine.",
+      "Pack de 12 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/chanteuse-reveuse.webp",
+    photos: [
+      { src: "/products/chanteuse-reveuse.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/chanteuse-reveuse-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/chanteuse-reveuse.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/chanteuse-reveuse-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#162426","#EFF5F4","#2DD4BF"], mods: "#0F766E", accent: true }
+  },
+  {
+    slug: "patron",
+    name: "Set Sett · Patron",
+    universe: "lol",
+    category: "sets",
+    figure: "Sett",
+    tagline: "Patron — set de 12 touches illustrées inspiré de Sett.",
+    description: [
+      "Le Set Sett · Patron habille votre clavier de touches PBT illustrées aux couleurs de Sett.",
+      "Pack de 12 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/patron.webp",
+    photos: [
+      { src: "/products/patron.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/patron-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/patron.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/patron-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#241A1A","#F4EFEA","#E56B3F"], mods: "#7C2D12", accent: true }
+  },
+  {
+    slug: "il-du-crepuscule",
+    name: "Set Shen · Œil du crépuscule",
+    universe: "lol",
+    category: "sets",
+    figure: "Shen",
+    tagline: "Œil du crépuscule — set de 12 touches illustrées inspiré de Shen.",
+    description: [
+      "Le Set Shen · Œil du crépuscule habille votre clavier de touches PBT illustrées aux couleurs de Shen.",
+      "Pack de 12 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/il-du-crepuscule.webp",
+    photos: [
+      { src: "/products/il-du-crepuscule.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/il-du-crepuscule-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/il-du-crepuscule.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/il-du-crepuscule-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#1B2026","#EEF1F4","#60A5FA"], mods: "#334155", accent: true }
+  },
+  {
+    slug: "chimiste-fou",
+    name: "Set Singed · Chimiste fou",
+    universe: "lol",
+    category: "sets",
+    figure: "Singed",
+    tagline: "Chimiste fou — set de 12 touches illustrées inspiré de Singed.",
+    description: [
+      "Le Set Singed · Chimiste fou habille votre clavier de touches PBT illustrées aux couleurs de Singed.",
+      "Pack de 12 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/chimiste-fou.webp",
+    photos: [
+      { src: "/products/chimiste-fou.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/chimiste-fou-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/chimiste-fou.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/chimiste-fou-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#1B2026","#EEF1F4","#60A5FA"], mods: "#334155", accent: true }
+  },
+  {
+    slug: "colosse-mort-vivant",
+    name: "Set Sion · Colosse mort-vivant",
+    universe: "lol",
+    category: "sets",
+    figure: "Sion",
+    tagline: "Colosse mort-vivant — set de 12 touches illustrées inspiré de Sion.",
+    description: [
+      "Le Set Sion · Colosse mort-vivant habille votre clavier de touches PBT illustrées aux couleurs de Sion.",
+      "Pack de 12 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/colosse-mort-vivant.webp",
+    photos: [
+      { src: "/products/colosse-mort-vivant.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/colosse-mort-vivant-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/colosse-mort-vivant.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/colosse-mort-vivant-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#1B2026","#EEF1F4","#60A5FA"], mods: "#334155", accent: true }
+  },
+  {
+    slug: "mercenaire-du-desert",
+    name: "Set Sivir · Mercenaire du désert",
+    universe: "lol",
+    category: "sets",
+    figure: "Sivir",
+    tagline: "Mercenaire du désert — set de 12 touches illustrées inspiré de Sivir.",
+    description: [
+      "Le Set Sivir · Mercenaire du désert habille votre clavier de touches PBT illustrées aux couleurs de Sivir.",
+      "Pack de 12 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/mercenaire-du-desert.webp",
+    photos: [
+      { src: "/products/mercenaire-du-desert.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/mercenaire-du-desert-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/mercenaire-du-desert.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/mercenaire-du-desert-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#211E28","#F4F0E8","#F59E0B"], mods: "#92400E", accent: true }
+  },
+  {
+    slug: "dragonnet-flamboyant",
+    name: "Set Smolder · Dragonnet flamboyant",
+    universe: "lol",
+    category: "sets",
+    figure: "Smolder",
+    tagline: "Dragonnet flamboyant — set de 14 touches illustrées inspiré de Smolder.",
+    description: [
+      "Le Set Smolder · Dragonnet flamboyant habille votre clavier de touches PBT illustrées aux couleurs de Smolder.",
+      "Pack de 14 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "14 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(14, "lol"),
+    photo: "/products/dragonnet-flamboyant.webp",
+    photos: [
+      { src: "/products/dragonnet-flamboyant.webp", label: "Clavier complet (14 touches)", width: 1024, height: 768 },
+      { src: "/products/dragonnet-flamboyant-details.webp", label: "Détail des 14 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "14-touches",
+        label: "Pack 14 touches",
+        keyCount: 14,
+        priceCents: 2900,
+        layout: "14 touches · ISO-FR / ANSI",
+        includes: packIncludes(14, "lol"),
+        media: [
+          { src: "/products/dragonnet-flamboyant.webp", label: "Clavier complet (14 touches)", width: 1024, height: 768 },
+          { src: "/products/dragonnet-flamboyant-details.webp", label: "Détail des 14 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#211E28","#F4F0E8","#F59E0B"], mods: "#92400E", accent: true }
+  },
+  {
+    slug: "virtuose-de-la-harpe",
+    name: "Set Sona · Virtuose de la harpe",
+    universe: "lol",
+    category: "sets",
+    figure: "Sona",
+    tagline: "Virtuose de la harpe — set de 12 touches illustrées inspiré de Sona.",
+    description: [
+      "Le Set Sona · Virtuose de la harpe habille votre clavier de touches PBT illustrées aux couleurs de Sona.",
+      "Pack de 12 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/virtuose-de-la-harpe.webp",
+    photos: [
+      { src: "/products/virtuose-de-la-harpe.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/virtuose-de-la-harpe-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/virtuose-de-la-harpe.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/virtuose-de-la-harpe-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#162426","#EFF5F4","#2DD4BF"], mods: "#0F766E", accent: true }
+  },
+  {
+    slug: "enfant-des-etoiles",
+    name: "Set Soraka · Enfant des étoiles",
+    universe: "lol",
+    category: "sets",
+    figure: "Soraka",
+    tagline: "Enfant des étoiles — set de 12 touches illustrées inspiré de Soraka.",
+    description: [
+      "Le Set Soraka · Enfant des étoiles habille votre clavier de touches PBT illustrées aux couleurs de Soraka.",
+      "Pack de 12 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/enfant-des-etoiles.webp",
+    photos: [
+      { src: "/products/enfant-des-etoiles.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/enfant-des-etoiles-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/enfant-des-etoiles.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/enfant-des-etoiles-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#162426","#EFF5F4","#2DD4BF"], mods: "#0F766E", accent: true }
+  },
+  {
+    slug: "grand-general-noxien",
+    name: "Set Swain · Grand général noxien",
+    universe: "lol",
+    category: "sets",
+    figure: "Swain",
+    tagline: "Grand général noxien — set de 12 touches illustrées inspiré de Swain.",
+    description: [
+      "Le Set Swain · Grand général noxien habille votre clavier de touches PBT illustrées aux couleurs de Swain.",
+      "Pack de 12 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/grand-general-noxien.webp",
+    photos: [
+      { src: "/products/grand-general-noxien.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/grand-general-noxien-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/grand-general-noxien.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/grand-general-noxien-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#161C2E","#EEF2F9","#38BDF8"], mods: "#4338CA", accent: true }
+  },
+  {
+    slug: "revolutionnaire-dechaine",
+    name: "Set Sylas · Révolutionnaire déchaîné",
+    universe: "lol",
+    category: "sets",
+    figure: "Sylas",
+    tagline: "Révolutionnaire déchaîné — set de 12 touches illustrées inspiré de Sylas.",
+    description: [
+      "Le Set Sylas · Révolutionnaire déchaîné habille votre clavier de touches PBT illustrées aux couleurs de Sylas.",
+      "Pack de 12 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/revolutionnaire-dechaine.webp",
+    photos: [
+      { src: "/products/revolutionnaire-dechaine.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/revolutionnaire-dechaine-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/revolutionnaire-dechaine.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/revolutionnaire-dechaine-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#161C2E","#EEF2F9","#38BDF8"], mods: "#4338CA", accent: true }
+  },
+  {
+    slug: "souveraine-obscure",
+    name: "Set Syndra · Souveraine obscure",
+    universe: "lol",
+    category: "sets",
+    figure: "Syndra",
+    tagline: "Souveraine obscure — set de 12 touches illustrées inspiré de Syndra.",
+    description: [
+      "Le Set Syndra · Souveraine obscure habille votre clavier de touches PBT illustrées aux couleurs de Syndra.",
+      "Pack de 12 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/souveraine-obscure.webp",
+    photos: [
+      { src: "/products/souveraine-obscure.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/souveraine-obscure-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/souveraine-obscure.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/souveraine-obscure-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#161C2E","#EEF2F9","#38BDF8"], mods: "#4338CA", accent: true }
+  },
+  {
+    slug: "lame-des-tenebres",
+    name: "Set Talon · Lame des ténèbres",
+    universe: "lol",
+    category: "sets",
+    figure: "Talon",
+    tagline: "Lame des ténèbres — set de 12 touches illustrées inspiré de Talon.",
+    description: [
+      "Le Set Talon · Lame des ténèbres habille votre clavier de touches PBT illustrées aux couleurs de Talon.",
+      "Pack de 12 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/lame-des-tenebres.webp",
+    photos: [
+      { src: "/products/lame-des-tenebres.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/lame-des-tenebres-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/lame-des-tenebres.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/lame-des-tenebres-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#1B1726","#F2EFF5","#D946EF"], mods: "#4C1D95", accent: true }
+  },
+  {
+    slug: "bouclier-de-valoran",
+    name: "Set Taric · Bouclier de Valoran",
+    universe: "lol",
+    category: "sets",
+    figure: "Taric",
+    tagline: "Bouclier de Valoran — set de 12 touches illustrées inspiré de Taric.",
+    description: [
+      "Le Set Taric · Bouclier de Valoran habille votre clavier de touches PBT illustrées aux couleurs de Taric.",
+      "Pack de 12 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/bouclier-de-valoran.webp",
+    photos: [
+      { src: "/products/bouclier-de-valoran.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/bouclier-de-valoran-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/bouclier-de-valoran.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/bouclier-de-valoran-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#162426","#EFF5F4","#2DD4BF"], mods: "#0F766E", accent: true }
+  },
+  {
+    slug: "eclaireur-de-bandle",
+    name: "Set Teemo · Éclaireur de Bandle",
+    universe: "lol",
+    category: "sets",
+    figure: "Teemo",
+    tagline: "Éclaireur de Bandle — set de 12 touches illustrées inspiré de Teemo.",
+    description: [
+      "Le Set Teemo · Éclaireur de Bandle habille votre clavier de touches PBT illustrées aux couleurs de Teemo.",
+      "Pack de 12 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/eclaireur-de-bandle.webp",
+    photos: [
+      { src: "/products/eclaireur-de-bandle.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/eclaireur-de-bandle-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/eclaireur-de-bandle.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/eclaireur-de-bandle-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#211E28","#F4F0E8","#F59E0B"], mods: "#92400E", accent: true }
+  },
+  {
+    slug: "roi-des-trolls",
+    name: "Set Trundle · Roi des trolls",
+    universe: "lol",
+    category: "sets",
+    figure: "Trundle",
+    tagline: "Roi des trolls — set de 12 touches illustrées inspiré de Trundle.",
+    description: [
+      "Le Set Trundle · Roi des trolls habille votre clavier de touches PBT illustrées aux couleurs de Trundle.",
+      "Pack de 12 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/roi-des-trolls.webp",
+    photos: [
+      { src: "/products/roi-des-trolls.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/roi-des-trolls-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/roi-des-trolls.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/roi-des-trolls-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#241A1A","#F4EFEA","#E56B3F"], mods: "#7C2D12", accent: true }
+  },
+  {
+    slug: "canonniere-yordle",
+    name: "Set Tristana · Canonnière yordle",
+    universe: "lol",
+    category: "sets",
+    figure: "Tristana",
+    tagline: "Canonnière yordle — set de 12 touches illustrées inspiré de Tristana.",
+    description: [
+      "Le Set Tristana · Canonnière yordle habille votre clavier de touches PBT illustrées aux couleurs de Tristana.",
+      "Pack de 12 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/canonniere-yordle.webp",
+    photos: [
+      { src: "/products/canonniere-yordle.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/canonniere-yordle-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/canonniere-yordle.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/canonniere-yordle-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#211E28","#F4F0E8","#F59E0B"], mods: "#92400E", accent: true }
+  },
+  {
+    slug: "roi-barbare",
+    name: "Set Tryndamere · Roi barbare",
+    universe: "lol",
+    category: "sets",
+    figure: "Tryndamere",
+    tagline: "Roi barbare — set de 12 touches illustrées inspiré de Tryndamere.",
+    description: [
+      "Le Set Tryndamere · Roi barbare habille votre clavier de touches PBT illustrées aux couleurs de Tryndamere.",
+      "Pack de 12 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/roi-barbare.webp",
+    photos: [
+      { src: "/products/roi-barbare.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/roi-barbare-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/roi-barbare.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/roi-barbare-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#241A1A","#F4EFEA","#E56B3F"], mods: "#7C2D12", accent: true }
+  },
+  {
+    slug: "maitre-des-cartes",
+    name: "Set Twisted Fate · Maître des cartes",
+    universe: "lol",
+    category: "sets",
+    figure: "TwistedFate",
+    tagline: "Maître des cartes — set de 12 touches illustrées inspiré de Twisted Fate.",
+    description: [
+      "Le Set Twisted Fate · Maître des cartes habille votre clavier de touches PBT illustrées aux couleurs de Twisted Fate.",
+      "Pack de 12 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/maitre-des-cartes.webp",
+    photos: [
+      { src: "/products/maitre-des-cartes.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/maitre-des-cartes-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/maitre-des-cartes.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/maitre-des-cartes-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#161C2E","#EEF2F9","#38BDF8"], mods: "#4338CA", accent: true }
+  },
+  {
+    slug: "semeur-de-peste",
+    name: "Set Twitch · Semeur de peste",
+    universe: "lol",
+    category: "sets",
+    figure: "Twitch",
+    tagline: "Semeur de peste — set de 12 touches illustrées inspiré de Twitch.",
+    description: [
+      "Le Set Twitch · Semeur de peste habille votre clavier de touches PBT illustrées aux couleurs de Twitch.",
+      "Pack de 12 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/semeur-de-peste.webp",
+    photos: [
+      { src: "/products/semeur-de-peste.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/semeur-de-peste-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/semeur-de-peste.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/semeur-de-peste-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#211E28","#F4F0E8","#F59E0B"], mods: "#92400E", accent: true }
+  },
+  {
+    slug: "broyeur",
+    name: "Set Urgot · Broyeur",
+    universe: "lol",
+    category: "sets",
+    figure: "Urgot",
+    tagline: "Broyeur — set de 12 touches illustrées inspiré de Urgot.",
+    description: [
+      "Le Set Urgot · Broyeur habille votre clavier de touches PBT illustrées aux couleurs de Urgot.",
+      "Pack de 12 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/broyeur.webp",
+    photos: [
+      { src: "/products/broyeur.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/broyeur-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/broyeur.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/broyeur-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#241A1A","#F4EFEA","#E56B3F"], mods: "#7C2D12", accent: true }
+  },
+  {
+    slug: "fleche-de-la-vengeance",
+    name: "Set Varus · Flèche de la vengeance",
+    universe: "lol",
+    category: "sets",
+    figure: "Varus",
+    tagline: "Flèche de la vengeance — set de 12 touches illustrées inspiré de Varus.",
+    description: [
+      "Le Set Varus · Flèche de la vengeance habille votre clavier de touches PBT illustrées aux couleurs de Varus.",
+      "Pack de 12 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/fleche-de-la-vengeance.webp",
+    photos: [
+      { src: "/products/fleche-de-la-vengeance.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/fleche-de-la-vengeance-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/fleche-de-la-vengeance.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/fleche-de-la-vengeance-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#211E28","#F4F0E8","#F59E0B"], mods: "#92400E", accent: true }
+  },
+  {
+    slug: "chasseresse-nocturne",
+    name: "Set Vayne · Chasseresse nocturne",
+    universe: "lol",
+    category: "sets",
+    figure: "Vayne",
+    tagline: "Chasseresse nocturne — set de 12 touches illustrées inspiré de Vayne.",
+    description: [
+      "Le Set Vayne · Chasseresse nocturne habille votre clavier de touches PBT illustrées aux couleurs de Vayne.",
+      "Pack de 12 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/chasseresse-nocturne.webp",
+    photos: [
+      { src: "/products/chasseresse-nocturne.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/chasseresse-nocturne-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/chasseresse-nocturne.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/chasseresse-nocturne-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#211E28","#F4F0E8","#F59E0B"], mods: "#92400E", accent: true }
+  },
+  {
+    slug: "il-du-neant",
+    name: "Set Vel'Koz · Œil du Néant",
+    universe: "lol",
+    category: "sets",
+    figure: "Velkoz",
+    tagline: "Œil du Néant — set de 12 touches illustrées inspiré de Vel'Koz.",
+    description: [
+      "Le Set Vel'Koz · Œil du Néant habille votre clavier de touches PBT illustrées aux couleurs de Vel'Koz.",
+      "Pack de 12 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/il-du-neant.webp",
+    photos: [
+      { src: "/products/il-du-neant.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/il-du-neant-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/il-du-neant.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/il-du-neant-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#161C2E","#EEF2F9","#38BDF8"], mods: "#4338CA", accent: true }
+  },
+  {
+    slug: "ombre-du-desespoir",
+    name: "Set Vex · Ombre du désespoir",
+    universe: "lol",
+    category: "sets",
+    figure: "Vex",
+    tagline: "Ombre du désespoir — set de 12 touches illustrées inspiré de Vex.",
+    description: [
+      "Le Set Vex · Ombre du désespoir habille votre clavier de touches PBT illustrées aux couleurs de Vex.",
+      "Pack de 12 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/ombre-du-desespoir.webp",
+    photos: [
+      { src: "/products/ombre-du-desespoir.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/ombre-du-desespoir-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/ombre-du-desespoir.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/ombre-du-desespoir-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#161C2E","#EEF2F9","#38BDF8"], mods: "#4338CA", accent: true }
+  },
+  {
+    slug: "heraut-de-l-arcane",
+    name: "Set Viktor · Héraut de l'arcane",
+    universe: "lol",
+    category: "sets",
+    figure: "Viktor",
+    tagline: "Héraut de l'arcane — set de 12 touches illustrées inspiré de Viktor.",
+    description: [
+      "Le Set Viktor · Héraut de l'arcane habille votre clavier de touches PBT illustrées aux couleurs de Viktor.",
+      "Pack de 12 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/heraut-de-l-arcane.webp",
+    photos: [
+      { src: "/products/heraut-de-l-arcane.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/heraut-de-l-arcane-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/heraut-de-l-arcane.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/heraut-de-l-arcane-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#161C2E","#EEF2F9","#38BDF8"], mods: "#4338CA", accent: true }
+  },
+  {
+    slug: "saigneur-pourpre",
+    name: "Set Vladimir · Saigneur pourpre",
+    universe: "lol",
+    category: "sets",
+    figure: "Vladimir",
+    tagline: "Saigneur pourpre — set de 12 touches illustrées inspiré de Vladimir.",
+    description: [
+      "Le Set Vladimir · Saigneur pourpre habille votre clavier de touches PBT illustrées aux couleurs de Vladimir.",
+      "Pack de 12 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/saigneur-pourpre.webp",
+    photos: [
+      { src: "/products/saigneur-pourpre.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/saigneur-pourpre-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/saigneur-pourpre.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/saigneur-pourpre-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#161C2E","#EEF2F9","#38BDF8"], mods: "#4338CA", accent: true }
+  },
+  {
+    slug: "tempete-impitoyable",
+    name: "Set Volibear · Tempête impitoyable",
+    universe: "lol",
+    category: "sets",
+    figure: "Volibear",
+    tagline: "Tempête impitoyable — set de 12 touches illustrées inspiré de Volibear.",
+    description: [
+      "Le Set Volibear · Tempête impitoyable habille votre clavier de touches PBT illustrées aux couleurs de Volibear.",
+      "Pack de 12 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/tempete-impitoyable.webp",
+    photos: [
+      { src: "/products/tempete-impitoyable.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/tempete-impitoyable-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/tempete-impitoyable.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/tempete-impitoyable-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#241A1A","#F4EFEA","#E56B3F"], mods: "#7C2D12", accent: true }
+  },
+  {
+    slug: "fureur-dechainee-de-zaun",
+    name: "Set Warwick · Fureur déchaînée de Zaun",
+    universe: "lol",
+    category: "sets",
+    figure: "Warwick",
+    tagline: "Fureur déchaînée de Zaun — set de 12 touches illustrées inspiré de Warwick.",
+    description: [
+      "Le Set Warwick · Fureur déchaînée de Zaun habille votre clavier de touches PBT illustrées aux couleurs de Warwick.",
+      "Pack de 12 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/fureur-dechainee-de-zaun.webp",
+    photos: [
+      { src: "/products/fureur-dechainee-de-zaun.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/fureur-dechainee-de-zaun-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/fureur-dechainee-de-zaun.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/fureur-dechainee-de-zaun-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#241A1A","#F4EFEA","#E56B3F"], mods: "#7C2D12", accent: true }
+  },
+  {
+    slug: "roi-des-singes",
+    name: "Set Wukong · Roi des singes",
+    universe: "lol",
+    category: "sets",
+    figure: "MonkeyKing",
+    tagline: "Roi des singes — set de 12 touches illustrées inspiré de Wukong.",
+    description: [
+      "Le Set Wukong · Roi des singes habille votre clavier de touches PBT illustrées aux couleurs de Wukong.",
+      "Pack de 12 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/roi-des-singes.webp",
+    photos: [
+      { src: "/products/roi-des-singes.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/roi-des-singes-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/roi-des-singes.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/roi-des-singes-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#241A1A","#F4EFEA","#E56B3F"], mods: "#7C2D12", accent: true }
+  },
+  {
+    slug: "rebelle",
+    name: "Set Xayah · Rebelle",
+    universe: "lol",
+    category: "sets",
+    figure: "Xayah",
+    tagline: "Rebelle — set de 12 touches illustrées inspiré de Xayah.",
+    description: [
+      "Le Set Xayah · Rebelle habille votre clavier de touches PBT illustrées aux couleurs de Xayah.",
+      "Pack de 12 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/rebelle.webp",
+    photos: [
+      { src: "/products/rebelle.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/rebelle-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/rebelle.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/rebelle-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#211E28","#F4F0E8","#F59E0B"], mods: "#92400E", accent: true }
+  },
+  {
+    slug: "mage-supreme",
+    name: "Set Xerath · Mage suprême",
+    universe: "lol",
+    category: "sets",
+    figure: "Xerath",
+    tagline: "Mage suprême — set de 12 touches illustrées inspiré de Xerath.",
+    description: [
+      "Le Set Xerath · Mage suprême habille votre clavier de touches PBT illustrées aux couleurs de Xerath.",
+      "Pack de 12 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/mage-supreme.webp",
+    photos: [
+      { src: "/products/mage-supreme.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/mage-supreme-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/mage-supreme.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/mage-supreme-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#161C2E","#EEF2F9","#38BDF8"], mods: "#4338CA", accent: true }
+  },
+  {
+    slug: "senechal-de-demacia",
+    name: "Set Xin Zhao · Sénéchal de Demacia",
+    universe: "lol",
+    category: "sets",
+    figure: "XinZhao",
+    tagline: "Sénéchal de Demacia — set de 12 touches illustrées inspiré de Xin Zhao.",
+    description: [
+      "Le Set Xin Zhao · Sénéchal de Demacia habille votre clavier de touches PBT illustrées aux couleurs de Xin Zhao.",
+      "Pack de 12 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/senechal-de-demacia.webp",
+    photos: [
+      { src: "/products/senechal-de-demacia.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/senechal-de-demacia-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/senechal-de-demacia.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/senechal-de-demacia-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#241A1A","#F4EFEA","#E56B3F"], mods: "#7C2D12", accent: true }
+  },
+  {
+    slug: "inoublie",
+    name: "Set Yone · Inoublié",
+    universe: "lol",
+    category: "sets",
+    figure: "Yone",
+    tagline: "Inoublié — set de 12 touches illustrées inspiré de Yone.",
+    description: [
+      "Le Set Yone · Inoublié habille votre clavier de touches PBT illustrées aux couleurs de Yone.",
+      "Pack de 12 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/inoublie.webp",
+    photos: [
+      { src: "/products/inoublie.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/inoublie-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/inoublie.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/inoublie-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#241A1A","#F4EFEA","#E56B3F"], mods: "#7C2D12", accent: true }
+  },
+  {
+    slug: "berger-des-ames",
+    name: "Set Yorick · Berger des âmes",
+    universe: "lol",
+    category: "sets",
+    figure: "Yorick",
+    tagline: "Berger des âmes — set de 12 touches illustrées inspiré de Yorick.",
+    description: [
+      "Le Set Yorick · Berger des âmes habille votre clavier de touches PBT illustrées aux couleurs de Yorick.",
+      "Pack de 12 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/berger-des-ames.webp",
+    photos: [
+      { src: "/products/berger-des-ames.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/berger-des-ames-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/berger-des-ames.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/berger-des-ames-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#241A1A","#F4EFEA","#E56B3F"], mods: "#7C2D12", accent: true }
+  },
+  {
+    slug: "gardienne-du-grimoire",
+    name: "Set Yuumi · Gardienne du Grimoire",
+    universe: "lol",
+    category: "sets",
+    figure: "Yuumi",
+    tagline: "Gardienne du Grimoire — set de 12 touches illustrées inspiré de Yuumi.",
+    description: [
+      "Le Set Yuumi · Gardienne du Grimoire habille votre clavier de touches PBT illustrées aux couleurs de Yuumi.",
+      "Pack de 12 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/gardienne-du-grimoire.webp",
+    photos: [
+      { src: "/products/gardienne-du-grimoire.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/gardienne-du-grimoire-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/gardienne-du-grimoire.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/gardienne-du-grimoire-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#162426","#EFF5F4","#2DD4BF"], mods: "#0F766E", accent: true }
+  },
+  {
+    slug: "arme-secrete",
+    name: "Set Zac · Arme secrète",
+    universe: "lol",
+    category: "sets",
+    figure: "Zac",
+    tagline: "Arme secrète — set de 12 touches illustrées inspiré de Zac.",
+    description: [
+      "Le Set Zac · Arme secrète habille votre clavier de touches PBT illustrées aux couleurs de Zac.",
+      "Pack de 12 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/arme-secrete.webp",
+    photos: [
+      { src: "/products/arme-secrete.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/arme-secrete-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/arme-secrete.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/arme-secrete-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#1B2026","#EEF1F4","#60A5FA"], mods: "#334155", accent: true }
+  },
+  {
+    slug: "expert-des-hexplosifs",
+    name: "Set Ziggs · Expert des Hexplosifs",
+    universe: "lol",
+    category: "sets",
+    figure: "Ziggs",
+    tagline: "Expert des Hexplosifs — set de 12 touches illustrées inspiré de Ziggs.",
+    description: [
+      "Le Set Ziggs · Expert des Hexplosifs habille votre clavier de touches PBT illustrées aux couleurs de Ziggs.",
+      "Pack de 12 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/expert-des-hexplosifs.webp",
+    photos: [
+      { src: "/products/expert-des-hexplosifs.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/expert-des-hexplosifs-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/expert-des-hexplosifs.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/expert-des-hexplosifs-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#161C2E","#EEF2F9","#38BDF8"], mods: "#4338CA", accent: true }
+  },
+  {
+    slug: "gardien-du-temps",
+    name: "Set Zilean · Gardien du Temps",
+    universe: "lol",
+    category: "sets",
+    figure: "Zilean",
+    tagline: "Gardien du Temps — set de 12 touches illustrées inspiré de Zilean.",
+    description: [
+      "Le Set Zilean · Gardien du Temps habille votre clavier de touches PBT illustrées aux couleurs de Zilean.",
+      "Pack de 12 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/gardien-du-temps.webp",
+    photos: [
+      { src: "/products/gardien-du-temps.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/gardien-du-temps-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/gardien-du-temps.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/gardien-du-temps-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#162426","#EFF5F4","#2DD4BF"], mods: "#0F766E", accent: true }
+  },
+  {
+    slug: "manifestation-du-crepuscule",
+    name: "Set Zoé · Manifestation du Crépuscule",
+    universe: "lol",
+    category: "sets",
+    figure: "Zoe",
+    tagline: "Manifestation du Crépuscule — set de 12 touches illustrées inspiré de Zoé.",
+    description: [
+      "Le Set Zoé · Manifestation du Crépuscule habille votre clavier de touches PBT illustrées aux couleurs de Zoé.",
+      "Pack de 12 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/manifestation-du-crepuscule.webp",
+    photos: [
+      { src: "/products/manifestation-du-crepuscule.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/manifestation-du-crepuscule-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/manifestation-du-crepuscule.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/manifestation-du-crepuscule-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#161C2E","#EEF2F9","#38BDF8"], mods: "#4338CA", accent: true }
+  },
+  {
+    slug: "dame-aux-ronces",
+    name: "Set Zyra · Dame aux ronces",
+    universe: "lol",
+    category: "sets",
+    figure: "Zyra",
+    tagline: "Dame aux ronces — set de 12 touches illustrées inspiré de Zyra.",
+    description: [
+      "Le Set Zyra · Dame aux ronces habille votre clavier de touches PBT illustrées aux couleurs de Zyra.",
+      "Pack de 12 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/dame-aux-ronces.webp",
+    photos: [
+      { src: "/products/dame-aux-ronces.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/dame-aux-ronces-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/dame-aux-ronces.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/dame-aux-ronces-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#161C2E","#EEF2F9","#38BDF8"], mods: "#4338CA", accent: true }
+  },
   // Valorant : jeux de touches
   {
     slug: "set-vent-arriere",

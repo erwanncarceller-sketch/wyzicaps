@@ -5,9 +5,9 @@ import type { ProductCopy } from "@/content/product-translations";
 export type ProductTranslationsMap = Readonly<Record<string, { readonly en: ProductCopy; readonly de: ProductCopy }>>;
 
 const FIGURE_LABELS: Record<Locale, Record<string, string>> = {
-  en: { MasterYi: "Master Yi", LeeSin: "Lee Sin", AurelionSol: "Aurelion Sol", Chogath: "Cho’Gath", DrMundo: "Dr. Mundo", TahmKench: "Tahm Kench", Kaisa: "Kai’Sa", JarvanIV: "Jarvan IV" },
-  fr: { MasterYi: "Maître Yi", LeeSin: "Lee Sin", AurelionSol: "Aurelion Sol", Chogath: "Cho’Gath", DrMundo: "Dr. Mundo", TahmKench: "Tahm Kench", Kaisa: "Kai’Sa", JarvanIV: "Jarvan IV" },
-  de: { MasterYi: "Master Yi", LeeSin: "Lee Sin", AurelionSol: "Aurelion Sol", Chogath: "Cho’Gath", DrMundo: "Dr. Mundo", TahmKench: "Tahm Kench", Kaisa: "Kai’Sa", JarvanIV: "Jarvan IV" },
+  en: { MasterYi: "Master Yi", LeeSin: "Lee Sin", AurelionSol: "Aurelion Sol", Chogath: "Cho’Gath", DrMundo: "Dr. Mundo", TahmKench: "Tahm Kench", XinZhao: "Xin Zhao", MonkeyKing: "Wukong", Velkoz: "Vel’Koz", TwistedFate: "Twisted Fate", Nunu: "Nunu & Willump", MissFortune: "Miss Fortune", Leblanc: "LeBlanc", KSante: "K’Sante", Khazix: "Kha’Zix", Kaisa: "Kai’Sa", JarvanIV: "Jarvan IV" },
+  fr: { MasterYi: "Maître Yi", LeeSin: "Lee Sin", AurelionSol: "Aurelion Sol", Chogath: "Cho’Gath", DrMundo: "Dr. Mundo", TahmKench: "Tahm Kench", XinZhao: "Xin Zhao", MonkeyKing: "Wukong", Velkoz: "Vel’Koz", TwistedFate: "Twisted Fate", Nunu: "Nunu & Willump", MissFortune: "Miss Fortune", Leblanc: "LeBlanc", KSante: "K’Sante", Khazix: "Kha’Zix", Kaisa: "Kai’Sa", JarvanIV: "Jarvan IV" },
+  de: { MasterYi: "Master Yi", LeeSin: "Lee Sin", AurelionSol: "Aurelion Sol", Chogath: "Cho’Gath", DrMundo: "Dr. Mundo", TahmKench: "Tahm Kench", XinZhao: "Xin Zhao", MonkeyKing: "Wukong", Velkoz: "Vel’Koz", TwistedFate: "Twisted Fate", Nunu: "Nunu & Willump", MissFortune: "Miss Fortune", Leblanc: "LeBlanc", KSante: "K’Sante", Khazix: "Kha’Zix", Kaisa: "Kai’Sa", JarvanIV: "Jarvan IV" },
 };
 
 export function figureDisplayName(figure: string, locale: Locale = DEFAULT_LOCALE): string {
