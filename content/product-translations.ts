@@ -1985,7 +1985,7 @@ export const PRODUCT_TRANSLATIONS: Readonly<Record<string, { readonly en: Produc
       ],
     },
   },
-  "il-du-crepuscule": {
+  "oeil-du-crepuscule": {
     en: {
       name: "Shen Set · The Eye of Twilight",
       tagline: "The Eye of Twilight — 12-key custom illustrated PBT keycap set for Shen.",

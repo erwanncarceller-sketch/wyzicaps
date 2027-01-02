@@ -4796,7 +4796,7 @@ export const PRODUCTS: readonly Product[] = [
     art: { kind: "set", colors: ["#241A1A","#F4EFEA","#E56B3F"], mods: "#7C2D12", accent: true }
   },
   {
-    slug: "il-du-crepuscule",
+    slug: "oeil-du-crepuscule",
     name: "Set Shen · Œil du crépuscule",
     universe: "lol",
     category: "sets",
@@ -4813,10 +4813,10 @@ export const PRODUCTS: readonly Product[] = [
     layout: "12 touches · ISO-FR / ANSI",
     compatibility: MX,
     includes: packIncludes(12, "lol"),
-    photo: "/products/il-du-crepuscule.webp",
+    photo: "/products/oeil-du-crepuscule.webp",
     photos: [
-      { src: "/products/il-du-crepuscule.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
-      { src: "/products/il-du-crepuscule-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+      { src: "/products/oeil-du-crepuscule.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/oeil-du-crepuscule-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
     ],
     variants: [
       {
@@ -4827,8 +4827,8 @@ export const PRODUCTS: readonly Product[] = [
         layout: "12 touches · ISO-FR / ANSI",
         includes: packIncludes(12, "lol"),
         media: [
-          { src: "/products/il-du-crepuscule.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
-          { src: "/products/il-du-crepuscule-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+          { src: "/products/oeil-du-crepuscule.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/oeil-du-crepuscule-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
         ]
       }
     ],
