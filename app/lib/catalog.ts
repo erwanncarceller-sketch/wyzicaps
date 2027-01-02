@@ -181,6 +181,8 @@ function resolvePackPricingFromGrid(
   };
 }
 
+const STATIC_BY_SLUG = new Map(PRODUCTS.map((p) => [p.slug, p]));
+
 function mapSanityProduct(
   row: SanityProductRow,
   pricingConfig: PricingConfig
@@ -196,8 +198,11 @@ function mapSanityProduct(
     const keyCount = v.keyCount ?? 14;
     const id = v.keyCount ? `${v.keyCount}-touches` : (v.id || "14-touches");
     const resolvedPrices = resolvePackPricingFromGrid(keyCount, v, pricingConfig);
-    const kbdUrl = optimizeSanityImage(v.keyboardImage?.asset?.url, 1080) ?? v.fallbackKbdSrc;
-    const detUrl = optimizeSanityImage(v.detailsImage?.asset?.url, 1080) ?? v.fallbackDetailsSrc;
+    const staticProd = STATIC_BY_SLUG.get(slug);
+    const staticVar = staticProd?.variants?.find((sv) => sv.id === id) ?? staticProd?.variants?.[0];
+    const staticImgs = (staticVar?.media ?? staticProd?.photos ?? []).filter((m) => m.kind !== "video");
+    const kbdUrl = optimizeSanityImage(v.keyboardImage?.asset?.url, 1080) ?? v.fallbackKbdSrc ?? staticImgs[0]?.src;
+    const detUrl = optimizeSanityImage(v.detailsImage?.asset?.url, 1080) ?? v.fallbackDetailsSrc ?? staticImgs[1]?.src;
     const kbdDims = v.keyboardImage?.asset?.metadata?.dimensions;
     const detDims = v.detailsImage?.asset?.metadata?.dimensions;
 
