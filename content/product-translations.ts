@@ -671,6 +671,114 @@ export const PRODUCT_TRANSLATIONS: Readonly<Record<string, { readonly en: Produc
       ],
     },
   },
+  "ombre-d-acier": {
+    en: {
+      name: "Camille Set · The Steel Shadow",
+      tagline: "Hextech slate, steel blade-legs, and crimson highlights for Camille.",
+      description: [
+        "The Camille Set · The Steel Shadow pairs sleek slate-charcoal housing and crisp ivory keys with Camille’s sharp Hextech ability artwork.",
+        "12-key pack compatible with ISO and ANSI layouts, crafted in 1.5 mm dye-sub PBT on OEM profile.",
+      ],
+    },
+    de: {
+      name: "Camille Set · Der stählerne Schatten",
+      tagline: "Hextech-Schiefer, Stahlklingen und Karmin-Akzente für Camille.",
+      description: [
+        "Das Camille Set · Der stählerne Schatten verbindet edles Schiefergrau und helle Alphas mit Camilles präzisen Hextech-Motiven.",
+        "12-Tasten-Pack kompatibel mit ISO-DE & ANSI aus 1,5 mm sublimiertem PBT im OEM-Profil.",
+      ],
+    },
+  },
+  "terreur-du-neant": {
+    en: {
+      name: "Cho’Gath Set · The Terror of the Void",
+      tagline: "Crimson carapace, Void purple, and monstrous claws for Cho’Gath.",
+      description: [
+        "The Cho’Gath Set · The Terror of the Void brings towering Void energy with deep burgundy accents, purple spell caps, and a fiery spacebar.",
+        "12-key pack compatible with ISO and ANSI layouts, crafted in 1.5 mm dye-sub PBT on OEM profile.",
+      ],
+    },
+    de: {
+      name: "Cho’Gath Set · Der Schrecken der Leere",
+      tagline: "Karminroter Panzer, Leeren-Purpur und gewaltige Klauen für Cho’Gath.",
+      description: [
+        "Das Cho’Gath Set · Der Schrecken der Leere bringt die rohe Kraft der Leere mit dunklem Burgund, violetten Zaubern und feuriger Leertaste.",
+        "12-Tasten-Pack kompatibel mit ISO-DE & ANSI aus 1,5 mm sublimiertem PBT im OEM-Profil.",
+      ],
+    },
+  },
+  "artilleur-temeraire": {
+    en: {
+      name: "Corki Set · The Daring Bombardier",
+      tagline: "Aviation bronze, amber missiles, and explosive flair for Corki.",
+      description: [
+        "The Corki Set · The Daring Bombardier delivers warm retro-aviation styling with matte bronze framing, off-white alphas, and Corki’s explosive kit.",
+        "12-key pack compatible with ISO and ANSI layouts, crafted in 1.5 mm dye-sub PBT on OEM profile.",
+      ],
+    },
+    de: {
+      name: "Corki Set · Der kühne Bombenschütze",
+      tagline: "Flieger-Bronze, bernsteinfarbene Raketen und explosive Power für Corki.",
+      description: [
+        "Das Corki Set · Der kühne Bombenschütze sorgt mit mattem Bronze-Design, hellen Alphas und Corkis explosiven Motiven für Retro-Flieger-Look.",
+        "12-Tasten-Pack kompatibel mit ISO-DE & ANSI aus 1,5 mm sublimiertem PBT im OEM-Profil.",
+      ],
+    },
+  },
+  "mepris-de-la-lune": {
+    en: {
+      name: "Diana Set · Scorn of the Moon",
+      tagline: "Lunar silver, aurora cyan, and midnight indigo crescents for Diana.",
+      description: [
+        "The Diana Set · Scorn of the Moon wraps your keyboard in cool Lunari silver, polar cyan glow, and Diana’s curved crescent artwork.",
+        "12-key pack compatible with ISO and ANSI layouts, crafted in 1.5 mm dye-sub PBT on OEM profile.",
+      ],
+    },
+    de: {
+      name: "Diana Set · Der Hohn des Mondes",
+      tagline: "Mondsilber, Aurora-Cyan und mitternächtliches Indigo für Diana.",
+      description: [
+        "Das Diana Set · Der Hohn des Mondes hüllt deine Tastatur in kühles Lunari-Silber, polares Cyan-Leuchten und Dianas Sichel-Motive.",
+        "12-Tasten-Pack kompatibel mit ISO-DE & ANSI aus 1,5 mm sublimiertem PBT im OEM-Profil.",
+      ],
+    },
+  },
+  "fou-de-zaun": {
+    en: {
+      name: "Dr. Mundo Set · The Madman of Zaun",
+      tagline: "Zaun violet, toxic neon green, and heavy cleaver art for Dr. Mundo.",
+      description: [
+        "The Dr. Mundo Set · The Madman of Zaun shakes up your setup with dark violet charcoal, chemical green highlights, and Dr. Mundo’s wild humor.",
+        "12-key pack compatible with ISO and ANSI layouts, crafted in 1.5 mm dye-sub PBT on OEM profile.",
+      ],
+    },
+    de: {
+      name: "Dr. Mundo Set · Der Irre von Zhaun",
+      tagline: "Zhaun-Violett, Giftgrün und Fleischerbeil-Motive für Dr. Mundo.",
+      description: [
+        "Das Dr. Mundo Set · Der Irre von Zhaun bringt frische Energie mit dunklem Violett, leuchtendem Grün und Dr. Mundos chaotischem Stil.",
+        "12-Tasten-Pack kompatibel mit ISO-DE & ANSI aus 1,5 mm sublimiertem PBT im OEM-Profil.",
+      ],
+    },
+  },
+  "roi-des-rivieres": {
+    en: {
+      name: "Tahm Kench Set · The River King",
+      tagline: "Swamp slate, dark river teal, and demonic gold for Tahm Kench.",
+      description: [
+        "The Tahm Kench Set · The River King dresses your board in brooding swamp slate, crisp ivory keys, and Tahm Kench’s dark-and-gold artwork.",
+        "12-key pack compatible with ISO and ANSI layouts, crafted in 1.5 mm dye-sub PBT on OEM profile.",
+      ],
+    },
+    de: {
+      name: "Tahm Kench Set · Der Flusskönig",
+      tagline: "Sumpf-Schiefer, dunkles Türkis und dämonisches Gold für Tahm Kench.",
+      description: [
+        "Das Tahm Kench Set · Der Flusskönig verleiht deinem Setup düsteres Sumpf-Schiefer, helle Alphas und goldene Tahm-Kench-Illustrationen.",
+        "12-Tasten-Pack kompatibel mit ISO-DE & ANSI aus 1,5 mm sublimiertem PBT im OEM-Profil.",
+      ],
+    },
+  },
   "tableau-renarde-neuf-queues": {
     en: {
       name: "Wall Art · “The Nine-Tailed Fox” (Ahri)",

@@ -4,7 +4,7 @@
   "usage": "Démo locale non commerciale uniquement. Images non versionnées (public/fan-art/ est ignoré par git) ; scripts/release-check.mjs bloque la publication tant que enabled vaut true.",
   "lol": {
     "source": "Data Dragon (Riot Games) : illustrations officielles des champions",
-    "champions": ["Kayn", "Veigar", "Ahri", "Jinx", "Zaahen", "MasterYi", "Viego", "Darius", "Akali", "Shaco", "Naafiri", "Graves", "Yunara", "Aurora", "Briar", "Lux", "Thresh", "Yasuo", "Zed", "LeeSin", "Katarina", "Ezreal", "Aatrox", "Akshan", "Alistar", "Ambessa", "Amumu", "Anivia", "Annie", "Aphelios", "Ashe", "AurelionSol", "Azir", "Bard", "Blitzcrank", "Brand", "Caitlyn"]
+    "champions": ["Kayn", "Veigar", "Ahri", "Jinx", "Zaahen", "MasterYi", "Viego", "Darius", "Akali", "Shaco", "Naafiri", "Graves", "Yunara", "Aurora", "Briar", "Lux", "Thresh", "Yasuo", "Zed", "LeeSin", "Katarina", "Ezreal", "Aatrox", "Akshan", "Alistar", "Ambessa", "Amumu", "Anivia", "Annie", "Aphelios", "Ashe", "AurelionSol", "Azir", "Bard", "Blitzcrank", "Brand", "Caitlyn", "Camille", "Chogath", "Corki", "Diana", "DrMundo", "TahmKench"]
   },
   "valorant": {
     "source": "valorant-api.com (API communautaire, non officielle) : portraits des agents et illustrations des cartes",

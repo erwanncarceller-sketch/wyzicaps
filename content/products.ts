@@ -1939,6 +1939,240 @@ export const PRODUCTS: readonly Product[] = [
     ],
     art: { kind: "set", colors: ["#241F3B", "#F3F0F7", "#C89B3C"], mods: "#4E3A78", accent: true }
   },
+  {
+    slug: "ombre-d-acier",
+    name: "Set Camille · Ombre d’acier",
+    universe: "lol",
+    category: "sets",
+    figure: "Camille",
+    tagline: "Ardoise Hextech, lames d’acier et reflets pourpre de Camille.",
+    description: [
+      "Le Set Camille · Ombre d’acier habille votre clavier de gris ardoise, de touches ivoire et des illustrations acérées de Camille.",
+      "Pack de 12 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/ombre-d-acier.webp",
+    photos: [
+      { src: "/products/ombre-d-acier.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/ombre-d-acier-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/ombre-d-acier.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/ombre-d-acier-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#1D222B", "#F1F3F6", "#D94452"], mods: "#3E5D8A", accent: true }
+  },
+  {
+    slug: "terreur-du-neant",
+    name: "Set Cho’Gath · Terreur du Néant",
+    universe: "lol",
+    category: "sets",
+    figure: "Chogath",
+    tagline: "Carapace carmin, pourpre du Néant et griffes monumentales de Cho’Gath.",
+    description: [
+      "Le Set Cho’Gath · Terreur du Néant impose la puissance brute du Néant avec des accents bordeaux, des sorts violets et une barre d’espace incandescente de Cho’Gath.",
+      "Pack de 12 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/terreur-du-neant.webp",
+    photos: [
+      { src: "/products/terreur-du-neant.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/terreur-du-neant-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/terreur-du-neant.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/terreur-du-neant-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#1F141A", "#F2ECEF", "#C82D4A"], mods: "#562C5E", accent: true }
+  },
+  {
+    slug: "artilleur-temeraire",
+    name: "Set Corki · Artilleur téméraire",
+    universe: "lol",
+    category: "sets",
+    figure: "Corki",
+    tagline: "Bronze d’aviation, missiles ambre et esprit explosif de Corki.",
+    description: [
+      "Le Set Corki · Artilleur téméraire apporte une touche rétro-aviation chaleureuse avec du bronze mat, des touches ivoire et les gadgets explosifs de Corki.",
+      "Pack de 12 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/artilleur-temeraire.webp",
+    photos: [
+      { src: "/products/artilleur-temeraire.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/artilleur-temeraire-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/artilleur-temeraire.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/artilleur-temeraire-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#2B2620", "#F5F1E9", "#F59E0B"], mods: "#7A5B32", accent: true }
+  },
+  {
+    slug: "mepris-de-la-lune",
+    name: "Set Diana · Mépris de la lune",
+    universe: "lol",
+    category: "sets",
+    figure: "Diana",
+    tagline: "Argent lunaire, aurore cyan et croissants d’indigo de Diana.",
+    description: [
+      "Le Set Diana · Mépris de la lune plonge votre bureau dans la lueur argentée des Lunaris, avec des bleus polaires, du gris nuit et la lame courbe de Diana.",
+      "Pack de 12 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/mepris-de-la-lune.webp",
+    photos: [
+      { src: "/products/mepris-de-la-lune.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/mepris-de-la-lune-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/mepris-de-la-lune.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/mepris-de-la-lune-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#181E2B", "#F0F4F8", "#38BDF8"], mods: "#4C3E72", accent: true }
+  },
+  {
+    slug: "fou-de-zaun",
+    name: "Set Dr. Mundo · Fou de Zaun",
+    universe: "lol",
+    category: "sets",
+    figure: "DrMundo",
+    tagline: "Violet Zaun, néon toxique vert et hachoir médical de Dr. Mundo.",
+    description: [
+      "Le Set Dr. Mundo · Fou de Zaun secoue votre setup avec du charbon violet, des touches chimiques vert acide et l’humour déjanté de Dr. Mundo.",
+      "Pack de 12 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/fou-de-zaun.webp",
+    photos: [
+      { src: "/products/fou-de-zaun.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/fou-de-zaun-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/fou-de-zaun.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/fou-de-zaun-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#1D1824", "#F2F0F5", "#A855F7"], mods: "#22C55E", accent: true }
+  },
+  {
+    slug: "roi-des-rivieres",
+    name: "Set Tahm Kench · Roi des rivières",
+    universe: "lol",
+    category: "sets",
+    figure: "TahmKench",
+    tagline: "Ardoise des marais, turquoise sombre et or démoniaque de Tahm Kench.",
+    description: [
+      "Le Set Tahm Kench · Roi des rivières habille votre clavier d’un gris marais sobre, de touches ivoire et des illustrations sombres et dorées de Tahm Kench.",
+      "Pack de 12 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/roi-des-rivieres.webp",
+    photos: [
+      { src: "/products/roi-des-rivieres.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/roi-des-rivieres-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/roi-des-rivieres.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/roi-des-rivieres-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#1B2220", "#EFF2EE", "#D98A36"], mods: "#1F5E5B", accent: true }
+  },
   // Valorant : jeux de touches
   {
     slug: "set-vent-arriere",
