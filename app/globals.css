@@ -249,62 +249,85 @@ main:focus {
 .promo-banner {
   position: relative;
   z-index: 41;
-  background: linear-gradient(90deg, #0E1A2B 0%, #152136 50%, #0E1A2B 100%);
-  border-bottom: 1px solid rgb(200 170 110 / 0.32);
-  color: var(--text);
-  font-size: 0.85rem;
+  overflow: hidden;
+  border-bottom: 1px solid rgb(7 11 20 / 0.35);
+  background: linear-gradient(90deg, #B8934E 0%, #DFC387 50%, #B8934E 100%);
+  box-shadow: 0 4px 20px rgb(200 170 110 / 0.28);
+  color: #070B14;
+  font-size: 0.92rem;
+  font-weight: 700;
   line-height: 1.35;
+}
+.promo-banner::before {
+  position: absolute;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  background: linear-gradient(110deg, transparent 35%, rgb(255 255 255 / 0.28) 50%, transparent 65%);
+  transform: translateX(-100%);
+  animation: promo-sheen 6s ease-in-out infinite;
+}
+@keyframes promo-sheen {
+  0%, 70% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
 }
 .promo-banner__inner {
   position: relative;
+  z-index: 1;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 0.45rem 0.75rem;
-  padding-block: 0.45rem;
-  padding-right: 2.25rem;
+  gap: 0.5rem 0.85rem;
+  padding-block: 0.6rem;
+  padding-right: 2.5rem;
   text-align: center;
 }
 .promo-banner__text {
   margin: 0;
-  color: var(--text);
+  color: #070B14;
+  font-weight: 700;
 }
 .promo-banner__badge {
   display: inline-block;
-  margin-right: 0.45rem;
-  padding: 0.12rem 0.45rem;
+  margin-right: 0.5rem;
+  padding: 0.16rem 0.55rem;
   border-radius: 999px;
-  background: #C8AA6E;
-  color: #070B14;
-  font-size: 0.72rem;
+  background: #070B14;
+  color: #DFC387;
+  font-size: 0.76rem;
   font-weight: 800;
   letter-spacing: 0.06em;
-  vertical-align: 0.05em;
+  vertical-align: 0.04em;
 }
 .promo-banner__code {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  padding: 0.22rem 0.65rem;
-  border: 1px solid rgb(200 170 110 / 0.65);
+  gap: 0.4rem;
+  padding: 0.28rem 0.8rem;
+  border: 1.5px solid #070B14;
   border-radius: var(--radius-sm);
-  background: rgb(200 170 110 / 0.14);
+  background: #070B14;
+  box-shadow: 0 2px 8px rgb(7 11 20 / 0.25);
   color: #F0E6D2;
   font-family: var(--font-mono);
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
+  font-size: 0.84rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
   cursor: pointer;
-  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 150ms ease;
 }
 .promo-banner__code:hover {
-  border-color: #C8AA6E;
-  background: rgb(200 170 110 / 0.24);
+  background: #0E1A2B;
+  transform: translateY(-1px);
 }
 .promo-banner__code[data-copied] {
   border-color: #0AC8B9;
-  background: rgb(10 200 185 / 0.16);
+  background: #070B14;
   color: #0AC8B9;
 }
 .promo-banner__close {
@@ -320,28 +343,41 @@ main:focus {
   border: 0;
   border-radius: var(--radius-sm);
   background: transparent;
-  color: var(--muted);
-  font-size: 1.15rem;
+  color: rgb(7 11 20 / 0.75);
+  font-size: 1.2rem;
+  font-weight: 700;
   line-height: 1;
   cursor: pointer;
   transform: translateY(-50%);
 }
 .promo-banner__close:hover {
-  color: var(--text);
+  background: rgb(7 11 20 / 0.12);
+  color: #070B14;
+}
+.promo-banner :is(button):focus-visible {
+  outline: 3px solid #070B14;
+  outline-offset: 2px;
 }
 @media (max-width: 640px) {
   .promo-banner {
-    font-size: 0.8rem;
+    font-size: 0.84rem;
   }
   .promo-banner__inner {
-    gap: 0.35rem 0.55rem;
-    padding-block: 0.4rem;
-    padding-right: 2rem;
+    gap: 0.4rem 0.6rem;
+    padding-block: 0.5rem;
+    padding-right: 2.1rem;
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  .promo-banner::before {
+    animation: none;
+    opacity: 0;
+  }
   .promo-banner__code {
     transition: none;
+  }
+  .promo-banner__code:hover {
+    transform: none;
   }
 }
 
