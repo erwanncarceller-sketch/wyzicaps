@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import type { ReactNode } from "react";
@@ -119,6 +120,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
             <TrackingConsent />
           </CatalogProvider>
         </LocaleProvider>
+        <Analytics />
       </body>
     </html>
   );
