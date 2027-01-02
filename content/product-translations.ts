@@ -581,6 +581,96 @@ export const PRODUCT_TRANSLATIONS: Readonly<Record<string, { readonly en: Produc
       ],
     },
   },
+  "empereur-des-sables": {
+    en: {
+      name: "Azir Set · Emperor of the Sands",
+      tagline: "Shuriman imperial gold, royal purple, and sand soldiers for Azir.",
+      description: [
+        "The Azir Set · Emperor of the Sands brings gleaming Shuriman gold, deep purple accents, and Azir’s signature ability artwork to your keyboard.",
+        "12-key pack compatible with ISO and ANSI layouts, crafted in 1.5 mm dye-sub PBT on OEM profile.",
+      ],
+    },
+    de: {
+      name: "Azir Set · Imperator der Sande",
+      tagline: "Shurima-Gold, Königspurpur und Sandsoldaten für Azir.",
+      description: [
+        "Das Azir Set · Imperator der Sande bringt strahlendes Shurima-Gold, tiefe Purpur-Akzente und Azirs Fähigkeiten auf deine Tastatur.",
+        "12-Tasten-Pack kompatibel mit ISO-DE & ANSI aus 1,5 mm sublimiertem PBT im OEM-Profil.",
+      ],
+    },
+  },
+  "gardien-errant": {
+    en: {
+      name: "Bard Set · The Wandering Caretaker",
+      tagline: "Cosmic gold, emerald forest, and mystic chimes for Bard.",
+      description: [
+        "The Bard Set · The Wandering Caretaker pairs warm amber gold and forest green with illustrated keys inspired by Bard’s cosmic horn and Meeps.",
+        "12-key pack compatible with ISO and ANSI layouts, crafted in 1.5 mm dye-sub PBT on OEM profile.",
+      ],
+    },
+    de: {
+      name: "Bard Set · Der wandelnde Beschützer",
+      tagline: "Kosmisches Gold, Waldgrün und mystische Glocken für Bard.",
+      description: [
+        "Das Bard Set · Der wandelnde Beschützer verbindet warmes Gold und sattes Waldgrün mit Illustrationen rund um Bards Horn und die Meeps.",
+        "12-Tasten-Pack kompatibel mit ISO-DE & ANSI aus 1,5 mm sublimiertem PBT im OEM-Profil.",
+      ],
+    },
+  },
+  "golem-de-vapeur": {
+    en: {
+      name: "Blitzcrank Set · The Great Steam Golem",
+      tagline: "Brushed steel, electric blue arcs, and brass fists for Blitzcrank.",
+      description: [
+        "The Blitzcrank Set · The Great Steam Golem charges your keyboard with gunmetal steel, brass highlights, and Blitzcrank’s lightning abilities.",
+        "12-key pack compatible with ISO and ANSI layouts, crafted in 1.5 mm dye-sub PBT on OEM profile.",
+      ],
+    },
+    de: {
+      name: "Blitzcrank Set · Der große Dampfgolem",
+      tagline: "Gebürsteter Stahl, Blitzblau und Messingfäuste für Blitzcrank.",
+      description: [
+        "Das Blitzcrank Set · Der große Dampfgolem lädt deine Tastatur mit Stahlgrau, Messing-Akzenten und Blitzcranks Blitzfähigkeiten auf.",
+        "12-Tasten-Pack kompatibel mit ISO-DE & ANSI aus 1,5 mm sublimiertem PBT im OEM-Profil.",
+      ],
+    },
+  },
+  "vengeance-flamboyante": {
+    en: {
+      name: "Brand Set · The Burning Vengeance",
+      tagline: "Violet flames, molten magma, and fiery spells for Brand (12 or 14-key packs).",
+      description: [
+        "The Brand Set · The Burning Vengeance ignites your setup with crisp ivory alphas, obsidian dark caps, and Brand’s violet-magma artwork.",
+        "Available in 12-key or 14-key packs, compatible with ISO and ANSI layouts, crafted in 1.5 mm dye-sub PBT on OEM profile.",
+      ],
+    },
+    de: {
+      name: "Brand Set · Die brennende Vergeltung",
+      tagline: "Violette Flammen, glühendes Magma und feurige Zauber für Brand (12- oder 14-Tasten-Pack).",
+      description: [
+        "Das Brand Set · Die brennende Vergeltung entzündet dein Setup mit hellen Alphas, Obsidian-Schwarz und Brands violetten Magma-Motiven.",
+        "Erhältlich als 12- oder 14-Tasten-Pack, kompatibel mit ISO-DE & ANSI aus 1,5 mm sublimiertem PBT im OEM-Profil.",
+      ],
+    },
+  },
+  "sherif-de-piltover": {
+    en: {
+      name: "Caitlyn Set · The Sheriff of Piltover",
+      tagline: "Piltover indigo, Hextech brass, and precision rifle art for Caitlyn.",
+      description: [
+        "The Caitlyn Set · The Sheriff of Piltover dresses your keyboard in refined indigo, off-white alphas, and Caitlyn’s signature illustrations.",
+        "12-key pack compatible with ISO and ANSI layouts, crafted in 1.5 mm dye-sub PBT on OEM profile.",
+      ],
+    },
+    de: {
+      name: "Caitlyn Set · Der Sheriff von Piltover",
+      tagline: "Piltover-Indigo, Hextech-Messing und Präzisionsgewehr für Caitlyn.",
+      description: [
+        "Das Caitlyn Set · Der Sheriff von Piltover kleidet deine Tastatur in edles Indigo, helle Alphas und Caitlyns charakteristische Motive.",
+        "12-Tasten-Pack kompatibel mit ISO-DE & ANSI aus 1,5 mm sublimiertem PBT im OEM-Profil.",
+      ],
+    },
+  },
   "tableau-renarde-neuf-queues": {
     en: {
       name: "Wall Art · “The Nine-Tailed Fox” (Ahri)",

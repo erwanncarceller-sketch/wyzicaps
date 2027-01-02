@@ -1732,6 +1732,213 @@ export const PRODUCTS: readonly Product[] = [
     ],
     art: { kind: "set", colors: ["#101836", "#F4EEFA", "#FFB74D"], mods: "#2A4694", accent: true }
   },
+  {
+    slug: "empereur-des-sables",
+    name: "Set Azir · Empereur des sables",
+    universe: "lol",
+    category: "sets",
+    figure: "Azir",
+    tagline: "Or impérial de Shurima, pourpre royal et soldats de sable d’Azir.",
+    description: [
+      "Le Set Azir · Empereur des sables pare votre clavier d’or shurimien, de touches pourpres profondes et des sorts emblématiques d’Azir.",
+      "Pack de 12 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/empereur-des-sables.webp",
+    photos: [
+      { src: "/products/empereur-des-sables.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/empereur-des-sables-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/empereur-des-sables.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/empereur-des-sables-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#2B1F2E", "#F5F0E6", "#D4A349"], mods: "#4E2A5C", accent: true }
+  },
+  {
+    slug: "gardien-errant",
+    name: "Set Bard · Gardien errant",
+    universe: "lol",
+    category: "sets",
+    figure: "Bard",
+    tagline: "Or cosmique, forêt émeraude et carillons mystiques de Bard.",
+    description: [
+      "Le Set Bard · Gardien errant associe chaleur dorée, vert forêt et touches illustrées autour du cor cosmique et des Meeps de Bard.",
+      "Pack de 12 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/gardien-errant.webp",
+    photos: [
+      { src: "/products/gardien-errant.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/gardien-errant-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/gardien-errant.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/gardien-errant-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#1F241F", "#F4EFE6", "#E5A83B"], mods: "#7A3E2B", accent: true }
+  },
+  {
+    slug: "golem-de-vapeur",
+    name: "Set Blitzcrank · Golem de vapeur",
+    universe: "lol",
+    category: "sets",
+    figure: "Blitzcrank",
+    tagline: "Acier brossé, arcs électriques bleus et poing mécanique de Blitzcrank.",
+    description: [
+      "Le Set Blitzcrank · Golem de vapeur électrise votre clavier en gris acier, laiton doré et éclairs bleus inspirés de Blitzcrank.",
+      "Pack de 12 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/golem-de-vapeur.webp",
+    photos: [
+      { src: "/products/golem-de-vapeur.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/golem-de-vapeur-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/golem-de-vapeur.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/golem-de-vapeur-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#1B2530", "#EEF2F6", "#3BB3E6"], mods: "#C89B3C", accent: true }
+  },
+  {
+    slug: "vengeance-flamboyante",
+    name: "Set Brand · Vengeance flamboyante",
+    universe: "lol",
+    category: "sets",
+    figure: "Brand",
+    tagline: "Flammes violettes, magma incandescent et sorts ardents de Brand (packs 12 ou 14 touches).",
+    description: [
+      "Le Set Brand · Vengeance flamboyante embrase votre bureau avec des alphas ivoire contrastés, du noir obsidienne et les flammes violet-magma de Brand.",
+      "Disponible en packs de 12 ou 14 touches, compatibles ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/vengeance-flamboyante.webp",
+    photos: [
+      { src: "/products/vengeance-flamboyante.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/vengeance-flamboyante-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/vengeance-flamboyante.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/vengeance-flamboyante-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      },
+      {
+        id: "14-touches",
+        label: "Pack 14 touches",
+        keyCount: 14,
+        priceCents: 2900,
+        layout: "14 touches · ISO-FR / ANSI",
+        includes: packIncludes(14, "lol"),
+        media: [
+          { src: "/products/vengeance-flamboyante-14.webp", label: "Clavier complet (14 touches)", width: 1024, height: 768 },
+          { src: "/products/vengeance-flamboyante-14-details.webp", label: "Détail des 14 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#1B1424", "#F4EFEA", "#FF6D2A"], mods: "#9C42F4", accent: true }
+  },
+  {
+    slug: "sherif-de-piltover",
+    name: "Set Caitlyn · Shérif de Piltover",
+    universe: "lol",
+    category: "sets",
+    figure: "Caitlyn",
+    tagline: "Indigo de Piltover, laiton Hextech et fusil de précision de Caitlyn.",
+    description: [
+      "Le Set Caitlyn · Shérif de Piltover habille votre clavier d’un indigo élégant, de touches ivoire et des illustrations signatures de Caitlyn.",
+      "Pack de 12 touches, compatible ISO-FR (AZERTY) et ANSI (QWERTY) en PBT sublimé de 1,5 mm sur profil OEM."
+    ],
+    priceCents: 2900,
+    badge: "Nouveau",
+    material: "PBT sublimation (dye-sub), 1,5 mm",
+    profile: "OEM",
+    layout: "12 touches · ISO-FR / ANSI",
+    compatibility: MX,
+    includes: packIncludes(12, "lol"),
+    photo: "/products/sherif-de-piltover.webp",
+    photos: [
+      { src: "/products/sherif-de-piltover.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+      { src: "/products/sherif-de-piltover-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+    ],
+    variants: [
+      {
+        id: "12-touches",
+        label: "Pack 12 touches",
+        keyCount: 12,
+        priceCents: 2900,
+        layout: "12 touches · ISO-FR / ANSI",
+        includes: packIncludes(12, "lol"),
+        media: [
+          { src: "/products/sherif-de-piltover.webp", label: "Clavier complet (12 touches)", width: 1024, height: 768 },
+          { src: "/products/sherif-de-piltover-details.webp", label: "Détail des 12 touches", width: 794, height: 794 }
+        ]
+      }
+    ],
+    art: { kind: "set", colors: ["#241F3B", "#F3F0F7", "#C89B3C"], mods: "#4E3A78", accent: true }
+  },
   // Valorant : jeux de touches
   {
     slug: "set-vent-arriere",

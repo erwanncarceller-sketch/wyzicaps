@@ -74,7 +74,7 @@ export type CatalogData = {
   source: "sanity" | "fallback";
 };
 
-const CATALOG_QUERY = `*[_type == "product" && inStock != false] | order(order asc) {
+const CATALOG_QUERY = `*[_type == "product"] | order(order asc) {
   "slug": slug.current,
   order,
   universe,
@@ -314,6 +314,31 @@ function mapSanityProduct(
   };
 }
 
+function resolveStaticProduct(p: Product, pricingConfig: PricingConfig): Product {
+  const variants = p.variants?.map((v) => ({
+    ...v,
+    ...resolvePackPricingFromGrid(v.keyCount, v, pricingConfig),
+  }));
+  const first = variants?.[0];
+  const rootResolved = resolvePackPricingFromGrid(first?.keyCount ?? 14, { priceCents: p.priceCents }, pricingConfig);
+  return {
+    ...p,
+    priceCents: first?.priceCents ?? rootResolved.priceCents,
+    usdPriceCents: first?.usdPriceCents ?? rootResolved.usdPriceCents,
+    ...(first?.compareAtPriceCents
+      ? { compareAtPriceCents: first.compareAtPriceCents }
+      : rootResolved.compareAtPriceCents
+        ? { compareAtPriceCents: rootResolved.compareAtPriceCents }
+        : {}),
+    ...(first?.usdCompareAtPriceCents
+      ? { usdCompareAtPriceCents: first.usdCompareAtPriceCents }
+      : rootResolved.usdCompareAtPriceCents
+        ? { usdCompareAtPriceCents: rootResolved.usdCompareAtPriceCents }
+        : {}),
+    ...(variants ? { variants } : {}),
+  };
+}
+
 export const getCatalog = cache(async (): Promise<CatalogData> => {
   const pricingConfig = await getPricingConfig();
   try {
@@ -327,12 +352,22 @@ export const getCatalog = cache(async (): Promise<CatalogData> => {
     if (Array.isArray(rows) && rows.length > 0) {
       const products: Product[] = [];
       const translations: Record<string, { en: ProductCopy; de: ProductCopy }> = {};
+      const sanitySlugs = new Set<string>();
       for (const row of rows) {
+        const slug = row.slug?.trim();
+        if (slug) sanitySlugs.add(slug);
+        if (row.inStock === false) continue;
         const mapped = mapSanityProduct(row, pricingConfig);
         if (mapped) {
           products.push(mapped.product);
           translations[mapped.product.slug] = mapped.translation;
         }
+      }
+      for (const p of PRODUCTS) {
+        if (sanitySlugs.has(p.slug)) continue;
+        products.push(resolveStaticProduct(p, pricingConfig));
+        const tr = PRODUCT_TRANSLATIONS[p.slug];
+        if (tr) translations[p.slug] = tr;
       }
       if (products.length > 0) {
         return { products, translations, source: "sanity" };
@@ -341,30 +376,7 @@ export const getCatalog = cache(async (): Promise<CatalogData> => {
   } catch (err) {
     console.warn("[Sanity] Fallback to static catalog:", err instanceof Error ? err.message : err);
   }
-  const fallbackProducts: Product[] = PRODUCTS.map((p) => {
-    const variants = p.variants?.map((v) => ({
-      ...v,
-      ...resolvePackPricingFromGrid(v.keyCount, v, pricingConfig),
-    }));
-    const first = variants?.[0];
-    const rootResolved = resolvePackPricingFromGrid(first?.keyCount ?? 14, { priceCents: p.priceCents }, pricingConfig);
-    return {
-      ...p,
-      priceCents: first?.priceCents ?? rootResolved.priceCents,
-      usdPriceCents: first?.usdPriceCents ?? rootResolved.usdPriceCents,
-      ...(first?.compareAtPriceCents
-        ? { compareAtPriceCents: first.compareAtPriceCents }
-        : rootResolved.compareAtPriceCents
-          ? { compareAtPriceCents: rootResolved.compareAtPriceCents }
-          : {}),
-      ...(first?.usdCompareAtPriceCents
-        ? { usdCompareAtPriceCents: first.usdCompareAtPriceCents }
-        : rootResolved.usdCompareAtPriceCents
-          ? { usdCompareAtPriceCents: rootResolved.usdCompareAtPriceCents }
-          : {}),
-      ...(variants ? { variants } : {}),
-    };
-  });
+  const fallbackProducts: Product[] = PRODUCTS.map((p) => resolveStaticProduct(p, pricingConfig));
   return { products: fallbackProducts, translations: PRODUCT_TRANSLATIONS, source: "fallback" };
 });
 
