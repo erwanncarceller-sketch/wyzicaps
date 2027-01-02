@@ -245,6 +245,106 @@ main:focus {
   font-size: clamp(1.05rem, 1.6vw, 1.3rem);
 }
 
+/* Bandeau promo de lancement (socle) */
+.promo-banner {
+  position: relative;
+  z-index: 41;
+  background: linear-gradient(90deg, #0E1A2B 0%, #152136 50%, #0E1A2B 100%);
+  border-bottom: 1px solid rgb(200 170 110 / 0.32);
+  color: var(--text);
+  font-size: 0.85rem;
+  line-height: 1.35;
+}
+.promo-banner__inner {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem 0.75rem;
+  padding-block: 0.45rem;
+  padding-right: 2.25rem;
+  text-align: center;
+}
+.promo-banner__text {
+  margin: 0;
+  color: var(--text);
+}
+.promo-banner__badge {
+  display: inline-block;
+  margin-right: 0.45rem;
+  padding: 0.12rem 0.45rem;
+  border-radius: 999px;
+  background: #C8AA6E;
+  color: #070B14;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  vertical-align: 0.05em;
+}
+.promo-banner__code {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.22rem 0.65rem;
+  border: 1px solid rgb(200 170 110 / 0.65);
+  border-radius: var(--radius-sm);
+  background: rgb(200 170 110 / 0.14);
+  color: #F0E6D2;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+.promo-banner__code:hover {
+  border-color: #C8AA6E;
+  background: rgb(200 170 110 / 0.24);
+}
+.promo-banner__code[data-copied] {
+  border-color: #0AC8B9;
+  background: rgb(10 200 185 / 0.16);
+  color: #0AC8B9;
+}
+.promo-banner__close {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  display: inline-flex;
+  min-width: 2rem;
+  min-height: 2rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--muted);
+  font-size: 1.15rem;
+  line-height: 1;
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+.promo-banner__close:hover {
+  color: var(--text);
+}
+@media (max-width: 640px) {
+  .promo-banner {
+    font-size: 0.8rem;
+  }
+  .promo-banner__inner {
+    gap: 0.35rem 0.55rem;
+    padding-block: 0.4rem;
+    padding-right: 2rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .promo-banner__code {
+    transition: none;
+  }
+}
+
 /* En-tête (socle) */
 .site-header {
   position: sticky;
