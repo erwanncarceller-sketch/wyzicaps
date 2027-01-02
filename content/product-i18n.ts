@@ -5,9 +5,9 @@ import type { ProductCopy } from "@/content/product-translations";
 export type ProductTranslationsMap = Readonly<Record<string, { readonly en: ProductCopy; readonly de: ProductCopy }>>;
 
 const FIGURE_LABELS: Record<Locale, Record<string, string>> = {
-  en: { MasterYi: "Master Yi", LeeSin: "Lee Sin", AurelionSol: "Aurelion Sol", Chogath: "Cho’Gath", DrMundo: "Dr. Mundo", TahmKench: "Tahm Kench" },
-  fr: { MasterYi: "Maître Yi", LeeSin: "Lee Sin", AurelionSol: "Aurelion Sol", Chogath: "Cho’Gath", DrMundo: "Dr. Mundo", TahmKench: "Tahm Kench" },
-  de: { MasterYi: "Master Yi", LeeSin: "Lee Sin", AurelionSol: "Aurelion Sol", Chogath: "Cho’Gath", DrMundo: "Dr. Mundo", TahmKench: "Tahm Kench" },
+  en: { MasterYi: "Master Yi", LeeSin: "Lee Sin", AurelionSol: "Aurelion Sol", Chogath: "Cho’Gath", DrMundo: "Dr. Mundo", TahmKench: "Tahm Kench", Kaisa: "Kai’Sa", JarvanIV: "Jarvan IV" },
+  fr: { MasterYi: "Maître Yi", LeeSin: "Lee Sin", AurelionSol: "Aurelion Sol", Chogath: "Cho’Gath", DrMundo: "Dr. Mundo", TahmKench: "Tahm Kench", Kaisa: "Kai’Sa", JarvanIV: "Jarvan IV" },
+  de: { MasterYi: "Master Yi", LeeSin: "Lee Sin", AurelionSol: "Aurelion Sol", Chogath: "Cho’Gath", DrMundo: "Dr. Mundo", TahmKench: "Tahm Kench", Kaisa: "Kai’Sa", JarvanIV: "Jarvan IV" },
 };
 
 export function figureDisplayName(figure: string, locale: Locale = DEFAULT_LOCALE): string {

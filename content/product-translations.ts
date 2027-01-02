@@ -959,6 +959,294 @@ export const PRODUCT_TRANSLATIONS: Readonly<Record<string, { readonly en: Produc
       ],
     },
   },
+  "colosse": {
+    en: {
+      name: "Galio Set · The Colossus",
+      tagline: "The Colossus — 12-key custom illustrated PBT keycap set for Galio.",
+      description: [
+        "The Galio Set · The Colossus brings custom illustrated PBT keycaps inspired by Galio to your mechanical keyboard.",
+        "12-key pack compatible with ISO and ANSI layouts, crafted in 1.5 mm dye-sub PBT on OEM profile."
+      ],
+    },
+    de: {
+      name: "Galio Set · Der Koloss",
+      tagline: "Der Koloss — illustriertes 12-Tasten-PBT-Set für Galio.",
+      description: [
+        "Das Galio Set · Der Koloss bringt illustrierte PBT-Keycaps im Stil von Galio auf deine mechanische Tastatur.",
+        "12-Tasten-Pack kompatibel mit ISO-DE & ANSI aus 1,5 mm sublimiertem PBT im OEM-Profil."
+      ],
+    },
+  },
+  "fleau-des-mers": {
+    en: {
+      name: "Gangplank Set · The Saltwater Scourge",
+      tagline: "The Saltwater Scourge — 12-key custom illustrated PBT keycap set for Gangplank.",
+      description: [
+        "The Gangplank Set · The Saltwater Scourge brings custom illustrated PBT keycaps inspired by Gangplank to your mechanical keyboard.",
+        "12-key pack compatible with ISO and ANSI layouts, crafted in 1.5 mm dye-sub PBT on OEM profile."
+      ],
+    },
+    de: {
+      name: "Gangplank Set · Die Salzwassergeißel",
+      tagline: "Die Salzwassergeißel — illustriertes 12-Tasten-PBT-Set für Gangplank.",
+      description: [
+        "Das Gangplank Set · Die Salzwassergeißel bringt illustrierte PBT-Keycaps im Stil von Gangplank auf deine mechanische Tastatur.",
+        "12-Tasten-Pack kompatibel mit ISO-DE & ANSI aus 1,5 mm sublimiertem PBT im OEM-Profil."
+      ],
+    },
+  },
+  "force-de-demacia": {
+    en: {
+      name: "Garen Set · The Might of Demacia",
+      tagline: "The Might of Demacia — 12-key custom illustrated PBT keycap set for Garen.",
+      description: [
+        "The Garen Set · The Might of Demacia brings custom illustrated PBT keycaps inspired by Garen to your mechanical keyboard.",
+        "12-key pack compatible with ISO and ANSI layouts, crafted in 1.5 mm dye-sub PBT on OEM profile."
+      ],
+    },
+    de: {
+      name: "Garen Set · Die Macht von Demacia",
+      tagline: "Die Macht von Demacia — illustriertes 12-Tasten-PBT-Set für Garen.",
+      description: [
+        "Das Garen Set · Die Macht von Demacia bringt illustrierte PBT-Keycaps im Stil von Garen auf deine mechanische Tastatur.",
+        "12-Tasten-Pack kompatibel mit ISO-DE & ANSI aus 1,5 mm sublimiertem PBT im OEM-Profil."
+      ],
+    },
+  },
+  "pretresse-du-kraken": {
+    en: {
+      name: "Illaoi Set · The Kraken Priestess",
+      tagline: "The Kraken Priestess — 12-key custom illustrated PBT keycap set for Illaoi.",
+      description: [
+        "The Illaoi Set · The Kraken Priestess brings custom illustrated PBT keycaps inspired by Illaoi to your mechanical keyboard.",
+        "12-key pack compatible with ISO and ANSI layouts, crafted in 1.5 mm dye-sub PBT on OEM profile."
+      ],
+    },
+    de: {
+      name: "Illaoi Set · Die Krakenpriesterin",
+      tagline: "Die Krakenpriesterin — illustriertes 12-Tasten-PBT-Set für Illaoi.",
+      description: [
+        "Das Illaoi Set · Die Krakenpriesterin bringt illustrierte PBT-Keycaps im Stil von Illaoi auf deine mechanische Tastatur.",
+        "12-Tasten-Pack kompatibel mit ISO-DE & ANSI aus 1,5 mm sublimiertem PBT im OEM-Profil."
+      ],
+    },
+  },
+  "danseuse-des-lames": {
+    en: {
+      name: "Irelia Set · The Blade Dancer",
+      tagline: "The Blade Dancer — 12-key custom illustrated PBT keycap set for Irelia.",
+      description: [
+        "The Irelia Set · The Blade Dancer brings custom illustrated PBT keycaps inspired by Irelia to your mechanical keyboard.",
+        "12-key pack compatible with ISO and ANSI layouts, crafted in 1.5 mm dye-sub PBT on OEM profile."
+      ],
+    },
+    de: {
+      name: "Irelia Set · Die Klingentänzerin",
+      tagline: "Die Klingentänzerin — illustriertes 12-Tasten-PBT-Set für Irelia.",
+      description: [
+        "Das Irelia Set · Die Klingentänzerin bringt illustrierte PBT-Keycaps im Stil von Irelia auf deine mechanische Tastatur.",
+        "12-Tasten-Pack kompatibel mit ISO-DE & ANSI aus 1,5 mm sublimiertem PBT im OEM-Profil."
+      ],
+    },
+  },
+  "aine-de-la-foret": {
+    en: {
+      name: "Ivern Set · The Green Father",
+      tagline: "The Green Father — 12-key custom illustrated PBT keycap set for Ivern.",
+      description: [
+        "The Ivern Set · The Green Father brings custom illustrated PBT keycaps inspired by Ivern to your mechanical keyboard.",
+        "12-key pack compatible with ISO and ANSI layouts, crafted in 1.5 mm dye-sub PBT on OEM profile."
+      ],
+    },
+    de: {
+      name: "Ivern Set · Der Hüter der Haine",
+      tagline: "Der Hüter der Haine — illustriertes 12-Tasten-PBT-Set für Ivern.",
+      description: [
+        "Das Ivern Set · Der Hüter der Haine bringt illustrierte PBT-Keycaps im Stil von Ivern auf deine mechanische Tastatur.",
+        "12-Tasten-Pack kompatibel mit ISO-DE & ANSI aus 1,5 mm sublimiertem PBT im OEM-Profil."
+      ],
+    },
+  },
+  "avatar-de-l-air": {
+    en: {
+      name: "Janna Set · The Storm's Fury",
+      tagline: "The Storm's Fury — 12-key custom illustrated PBT keycap set for Janna.",
+      description: [
+        "The Janna Set · The Storm's Fury brings custom illustrated PBT keycaps inspired by Janna to your mechanical keyboard.",
+        "12-key pack compatible with ISO and ANSI layouts, crafted in 1.5 mm dye-sub PBT on OEM profile."
+      ],
+    },
+    de: {
+      name: "Janna Set · Die Wut des Sturms",
+      tagline: "Die Wut des Sturms — illustriertes 12-Tasten-PBT-Set für Janna.",
+      description: [
+        "Das Janna Set · Die Wut des Sturms bringt illustrierte PBT-Keycaps im Stil von Janna auf deine mechanische Tastatur.",
+        "12-Tasten-Pack kompatibel mit ISO-DE & ANSI aus 1,5 mm sublimiertem PBT im OEM-Profil."
+      ],
+    },
+  },
+  "exemple-demacien": {
+    en: {
+      name: "Jarvan IV Set · The Exemplar of Demacia",
+      tagline: "The Exemplar of Demacia — 12-key custom illustrated PBT keycap set for Jarvan IV.",
+      description: [
+        "The Jarvan IV Set · The Exemplar of Demacia brings custom illustrated PBT keycaps inspired by Jarvan IV to your mechanical keyboard.",
+        "12-key pack compatible with ISO and ANSI layouts, crafted in 1.5 mm dye-sub PBT on OEM profile."
+      ],
+    },
+    de: {
+      name: "Jarvan IV. Set · Das Vorbild von Demacia",
+      tagline: "Das Vorbild von Demacia — illustriertes 12-Tasten-PBT-Set für Jarvan IV..",
+      description: [
+        "Das Jarvan IV. Set · Das Vorbild von Demacia bringt illustrierte PBT-Keycaps im Stil von Jarvan IV. auf deine mechanische Tastatur.",
+        "12-Tasten-Pack kompatibel mit ISO-DE & ANSI aus 1,5 mm sublimiertem PBT im OEM-Profil."
+      ],
+    },
+  },
+  "maitre-d-armes": {
+    en: {
+      name: "Jax Set · Grandmaster at Arms",
+      tagline: "Grandmaster at Arms — 12-key custom illustrated PBT keycap set for Jax.",
+      description: [
+        "The Jax Set · Grandmaster at Arms brings custom illustrated PBT keycaps inspired by Jax to your mechanical keyboard.",
+        "12-key pack compatible with ISO and ANSI layouts, crafted in 1.5 mm dye-sub PBT on OEM profile."
+      ],
+    },
+    de: {
+      name: "Jax Set · Der Großmeister der Waffen",
+      tagline: "Der Großmeister der Waffen — illustriertes 12-Tasten-PBT-Set für Jax.",
+      description: [
+        "Das Jax Set · Der Großmeister der Waffen bringt illustrierte PBT-Keycaps im Stil von Jax auf deine mechanische Tastatur.",
+        "12-Tasten-Pack kompatibel mit ISO-DE & ANSI aus 1,5 mm sublimiertem PBT im OEM-Profil."
+      ],
+    },
+  },
+  "protecteur-du-futur": {
+    en: {
+      name: "Jayce Set · The Defender of Tomorrow",
+      tagline: "The Defender of Tomorrow — 12-key custom illustrated PBT keycap set for Jayce.",
+      description: [
+        "The Jayce Set · The Defender of Tomorrow brings custom illustrated PBT keycaps inspired by Jayce to your mechanical keyboard.",
+        "12-key pack compatible with ISO and ANSI layouts, crafted in 1.5 mm dye-sub PBT on OEM profile."
+      ],
+    },
+    de: {
+      name: "Jayce Set · Der Verteidiger von Morgen",
+      tagline: "Der Verteidiger von Morgen — illustriertes 12-Tasten-PBT-Set für Jayce.",
+      description: [
+        "Das Jayce Set · Der Verteidiger von Morgen bringt illustrierte PBT-Keycaps im Stil von Jayce auf deine mechanische Tastatur.",
+        "12-Tasten-Pack kompatibel mit ISO-DE & ANSI aus 1,5 mm sublimiertem PBT im OEM-Profil."
+      ],
+    },
+  },
+  "virtuose": {
+    en: {
+      name: "Jhin Set · The Virtuoso",
+      tagline: "The Virtuoso — 12-key custom illustrated PBT keycap set for Jhin.",
+      description: [
+        "The Jhin Set · The Virtuoso brings custom illustrated PBT keycaps inspired by Jhin to your mechanical keyboard.",
+        "12-key pack compatible with ISO and ANSI layouts, crafted in 1.5 mm dye-sub PBT on OEM profile."
+      ],
+    },
+    de: {
+      name: "Jhin Set · Der Virtuose",
+      tagline: "Der Virtuose — illustriertes 12-Tasten-PBT-Set für Jhin.",
+      description: [
+        "Das Jhin Set · Der Virtuose bringt illustrierte PBT-Keycaps im Stil von Jhin auf deine mechanische Tastatur.",
+        "12-Tasten-Pack kompatibel mit ISO-DE & ANSI aus 1,5 mm sublimiertem PBT im OEM-Profil."
+      ],
+    },
+  },
+  "fille-du-neant": {
+    en: {
+      name: "Kai'Sa Set · Daughter of the Void",
+      tagline: "Daughter of the Void — 12-key custom illustrated PBT keycap set for Kai'Sa.",
+      description: [
+        "The Kai'Sa Set · Daughter of the Void brings custom illustrated PBT keycaps inspired by Kai'Sa to your mechanical keyboard.",
+        "12-key pack compatible with ISO and ANSI layouts, crafted in 1.5 mm dye-sub PBT on OEM profile."
+      ],
+    },
+    de: {
+      name: "Kai'Sa Set · Tochter der Leere",
+      tagline: "Tochter der Leere — illustriertes 12-Tasten-PBT-Set für Kai'Sa.",
+      description: [
+        "Das Kai'Sa Set · Tochter der Leere bringt illustrierte PBT-Keycaps im Stil von Kai'Sa auf deine mechanische Tastatur.",
+        "12-Tasten-Pack kompatibel mit ISO-DE & ANSI aus 1,5 mm sublimiertem PBT im OEM-Profil."
+      ],
+    },
+  },
+  "lance-de-la-vengeance": {
+    en: {
+      name: "Kalista Set · The Spear of Vengeance",
+      tagline: "The Spear of Vengeance — 12-key custom illustrated PBT keycap set for Kalista.",
+      description: [
+        "The Kalista Set · The Spear of Vengeance brings custom illustrated PBT keycaps inspired by Kalista to your mechanical keyboard.",
+        "12-key pack compatible with ISO and ANSI layouts, crafted in 1.5 mm dye-sub PBT on OEM profile."
+      ],
+    },
+    de: {
+      name: "Kalista Set · Der Speer der Rache",
+      tagline: "Der Speer der Rache — illustriertes 12-Tasten-PBT-Set für Kalista.",
+      description: [
+        "Das Kalista Set · Der Speer der Rache bringt illustrierte PBT-Keycaps im Stil von Kalista auf deine mechanische Tastatur.",
+        "12-Tasten-Pack kompatibel mit ISO-DE & ANSI aus 1,5 mm sublimiertem PBT im OEM-Profil."
+      ],
+    },
+  },
+  "sagesse-incarnee": {
+    en: {
+      name: "Karma Set · The Enlightened One",
+      tagline: "The Enlightened One — 12-key custom illustrated PBT keycap set for Karma.",
+      description: [
+        "The Karma Set · The Enlightened One brings custom illustrated PBT keycaps inspired by Karma to your mechanical keyboard.",
+        "12-key pack compatible with ISO and ANSI layouts, crafted in 1.5 mm dye-sub PBT on OEM profile."
+      ],
+    },
+    de: {
+      name: "Karma Set · Die Erleuchtete",
+      tagline: "Die Erleuchtete — illustriertes 12-Tasten-PBT-Set für Karma.",
+      description: [
+        "Das Karma Set · Die Erleuchtete bringt illustrierte PBT-Keycaps im Stil von Karma auf deine mechanische Tastatur.",
+        "12-Tasten-Pack kompatibel mit ISO-DE & ANSI aus 1,5 mm sublimiertem PBT im OEM-Profil."
+      ],
+    },
+  },
+  "liche": {
+    en: {
+      name: "Karthus Set · The Deathsinger",
+      tagline: "The Deathsinger — 14-key custom illustrated PBT keycap set for Karthus.",
+      description: [
+        "The Karthus Set · The Deathsinger brings custom illustrated PBT keycaps inspired by Karthus to your mechanical keyboard.",
+        "14-key pack compatible with ISO and ANSI layouts, crafted in 1.5 mm dye-sub PBT on OEM profile."
+      ],
+    },
+    de: {
+      name: "Karthus Set · Der Todessänger",
+      tagline: "Der Todessänger — illustriertes 14-Tasten-PBT-Set für Karthus.",
+      description: [
+        "Das Karthus Set · Der Todessänger bringt illustrierte PBT-Keycaps im Stil von Karthus auf deine mechanische Tastatur.",
+        "14-Tasten-Pack kompatibel mit ISO-DE & ANSI aus 1,5 mm sublimiertem PBT im OEM-Profil."
+      ],
+    },
+  },
+  "chasseur-du-neant": {
+    en: {
+      name: "Kassadin Set · The Void Walker",
+      tagline: "The Void Walker — 12-key custom illustrated PBT keycap set for Kassadin.",
+      description: [
+        "The Kassadin Set · The Void Walker brings custom illustrated PBT keycaps inspired by Kassadin to your mechanical keyboard.",
+        "12-key pack compatible with ISO and ANSI layouts, crafted in 1.5 mm dye-sub PBT on OEM profile."
+      ],
+    },
+    de: {
+      name: "Kassadin Set · Der Leerengänger",
+      tagline: "Der Leerengänger — illustriertes 12-Tasten-PBT-Set für Kassadin.",
+      description: [
+        "Das Kassadin Set · Der Leerengänger bringt illustrierte PBT-Keycaps im Stil von Kassadin auf deine mechanische Tastatur.",
+        "12-Tasten-Pack kompatibel mit ISO-DE & ANSI aus 1,5 mm sublimiertem PBT im OEM-Profil."
+      ],
+    },
+  },
   "tableau-renarde-neuf-queues": {
     en: {
       name: "Wall Art · “The Nine-Tailed Fox” (Ahri)",
